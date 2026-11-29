@@ -99,12 +99,19 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
 .story-more{margin-top:10px;background:none;border:0;color:var(--gold);font-family:inherit;font-size:14px;font-weight:700;display:flex;align-items:center;gap:4px;cursor:pointer;padding:0}
 .form-row{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
 .field{position:relative}
-.field>label{display:block;font-size:13.5px;color:var(--muted);margin:0 0 6px 2px;letter-spacing:.02em}
+.field>label:not(.face){display:block;font-size:13.5px;color:var(--muted);margin:0 0 6px 2px;letter-spacing:.02em}
 .face{position:relative;display:flex;align-items:center;justify-content:space-between;background:#0A1120;border:1px solid var(--line);border-radius:13px;
   padding:12px;font-size:16px;font-weight:650;color:var(--ink);letter-spacing:.01em}
 .face svg{opacity:.42;flex:0 0 auto}
 .face input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;cursor:pointer;font-size:18px}
 .face:focus-within{border-color:rgba(245,158,11,.55);box-shadow:0 0 0 3px rgba(245,158,11,.12)}
+/* 이름 입력 — 보이는 글자 필드 */
+.face-text{cursor:text;gap:8px}
+.face-text input{position:static;inset:auto;width:100%;height:auto;min-width:0;opacity:1;border:0;background:transparent;
+  color:var(--ink);font-family:inherit;font-size:16px;font-weight:700;letter-spacing:.01em;line-height:1.35;
+  padding:0;outline:none;cursor:text;-webkit-text-fill-color:var(--ink);-webkit-appearance:none;appearance:none}
+.face-text input::placeholder{color:#5E7189;font-weight:600;opacity:1}
+.face-text svg{opacity:.42;flex:0 0 auto;pointer-events:none}
 .seg{display:flex;gap:4px;background:#0A1120;border:1px solid var(--line);border-radius:11px;padding:3px}
 .seg button{flex:1;background:none;border:0;color:var(--muted);font-family:inherit;font-size:14px;font-weight:700;padding:7px 0;border-radius:8px;cursor:pointer}
 .seg button.on{background:rgba(245,158,11,.16);color:var(--gold2)}
@@ -115,6 +122,7 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
 .chip-btn:active{transform:scale(.97)}
 .greeting{margin:16px 0 14px}
 .greeting .h1{font-size:29px}
+#homeGreeting{overflow-wrap:anywhere}
 .greeting .date{margin-top:8px;font-size:14px;color:var(--muted);letter-spacing:.01em}
 .emblem{position:relative;flex:0 0 auto;width:78px;height:78px}
 .emblem svg{width:100%;height:100%;overflow:visible;position:relative;z-index:1}
@@ -281,6 +289,9 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
 .duo .ch-t{width:62px;height:62px;transform:rotate(6deg)}
 .duo-link{width:26px;height:26px;display:grid;place-items:center;margin:0 2px 6px;filter:drop-shadow(0 3px 10px rgba(244,114,182,.45))}
 .duo-link svg{width:22px;height:22px}
+.duo-names{display:grid;grid-template-columns:70px 30px 62px;gap:2px;justify-content:center;align-items:center;margin-top:2px;font-size:12.5px;font-weight:650;color:#8DA0B8}
+.duo-names span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center;line-height:1.5}
+.duo-names .nm-me{color:#C7D2E0}
 /* reading blocks */
 .read{margin-top:12px}
 .read .rh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
@@ -598,6 +609,14 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
                 <button data-cal="lunar">음력</button>
               </div>
             </div>
+            <div class="field" style="margin-bottom:10px">
+              <label for="userName">이름</label>
+              <label class="face face-text" for="userName">
+                <input id="userName" type="text" value="서제이" placeholder="예: 서제이" aria-label="이름"
+                  maxlength="12" autocomplete="name" enterkeyhint="done" spellcheck="false">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.4" stroke="#EAF0F9" stroke-width="1.7"/><path d="M5.5 20c.6-4 3.3-6 6.5-6s5.9 2 6.5 6" stroke="#EAF0F9" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </label>
+            </div>
             <div class="form-row">
               <div class="field">
                 <label>생년월일</label>
@@ -647,7 +666,7 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
 
           <div class="greeting">
             <div class="kicker">2026. 11. 29 · 일요일</div>
-            <h1 class="h1 serif">서제이님,<br>오늘도 당신의<br>수호신이 함께합니다</h1>
+            <h1 class="h1 serif" id="homeGreeting">서제이님,<br>오늘도 당신의<br>수호신이 함께합니다</h1>
             <div class="date" id="homeDateLine"><span id="homeGz">경신년 · 임오월 · 계유일 · 신시(申時) 생</span><span id="homeGender"> · 남성</span></div>
           </div>
 
@@ -929,6 +948,7 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
               </span>
               <svg class="ch-t"><use id="vDuoRight" href="#ch-tree"/></svg>
             </div>
+            <div class="duo-names" aria-hidden="false"><span class="nm-me" id="duoMeName">서제이</span><span class="nm-gap" aria-hidden="true"></span><span id="duoYouName">상대</span></div>
 
             <h4 id="vTitle">서로의 수호신을<br><span>채워 주는 커플</span>입니다</h4>
             <p class="vsub" id="vSub">내게 없는 나무를 상대가 채우고, 상대는 내 천을귀인 띠입니다.</p>
@@ -978,7 +998,7 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
           </div>
 
           <div class="people">
-            <div class="p"><span class="mini-av">제</span>서제이 (나)</div>
+            <div class="p"><span class="mini-av" id="meAvatar">제</span><span id="meName">서제이 (나)</span></div>
             <div class="p"><span class="mini-av wait">+</span>배우자 · 초대 대기</div>
           </div>
 
@@ -994,7 +1014,7 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
             </div>
             <div style="margin-top:11px;display:flex;align-items:center;gap:8px">
               <span style="font-size:13px;color:#8DA0B8">아기 성씨</span>
-              <span style="font-size:15px;font-weight:800;color:#EAF0F9">서(徐)</span>
+              <span style="font-size:15px;font-weight:800;color:#EAF0F9" id="surNameText">서(徐)</span>
               <span style="margin-left:auto;font-size:13px;color:#64748B" id="candCount">후보 0명</span>
             </div>
           </div>
@@ -1328,11 +1348,11 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
     report: `
       <button class="close" data-close aria-label="닫기"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
       <div class="kicker" style="letter-spacing:.16em;color:#FCD34D">Premium Report · 미리보기 1장</div>
-      <h4 style="margin-top:8px">서하람 · 작명 리포트</h4>
+      <h4 style="margin-top:8px" id="repTitle">서하람 · 작명 리포트</h4>
       <p style="margin:6px 0 14px;font-size:14px;color:#8DA0B8">사주 적합 92점 · 발음오행 木 · 획수 길함</p>
       <div class="rep-line"><span>사주 적합도</span><b>92 / 100 (매우 좋음)</b></div>
       <div class="rep-line"><span>부족한 목(木) 보완</span><b>하(夏) · 람(林) 모두 木</b></div>
-      <div class="rep-line"><span>발음오행</span><b>서(金) → 하(土) → 람(木)</b></div>
+      <div class="rep-line"><span>발음오행</span><b><span id="repSound">서(金)</span> → 하(土) → 람(木)</b></div>
       <div class="rep-line"><span>획수</span><b>총 24획 · 길</b></div>
       <div style="margin-top:16px;padding:14px;border-radius:14px;background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.2)">
         <div style="font-size:13px;letter-spacing:.14em;color:#FCD34D;font-weight:800">조부모님께 드리는 한 장</div>
@@ -1344,6 +1364,7 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
   function openSheet(kind){
     body.innerHTML = TEMPLATES[kind] || '';
     wrap.classList.add('open');
+    if (window.SUHOSHIN_FILL_SHEET) setTimeout(window.SUHOSHIN_FILL_SHEET, 0);
     $('#sheet').scrollTop = 0;
     $$('[data-close]',wrap).forEach(el=>el.addEventListener('click',closeSheet));
     const k=$('#kakaoBtn'); if(k) k.addEventListener('click',()=>{ closeSheet(); toast('카톡 공유 시트를 여는 중 · 시안'); });
@@ -1728,6 +1749,7 @@ window.SAJU = (function () {
 
   /* ---------- 상태 ---------- */
   const state = {
+    name: '서제이',
     birth: { y: 1980, m: 6, d: 29, h: 17, mi: 25, lunar: false },
     gender: 'male',
     partner: { y: 1989, m: 3, d: 14, h: 9, mi: 10, lunar: false },
@@ -2009,28 +2031,75 @@ window.SAJU = (function () {
     renderCouple(all.me, all.other);
     renderFortune(all.me);
     renderNames(all.me);
-    // 공유 카드
-    patchShare(all.me);
+    // 이름·공유 카드
+    applyName(all.me);
   }
 
   function patchShare(r) {
     const card = document.querySelector('.sharecard');
-    if (!card) return;
-    const name = document.getElementById('userName') || { textContent: '서제이' };
+    if (!card || !r) return;
     const nm = card.querySelector('.sc-name');
     const sb = card.querySelector('.sc-sub');
     const ln = card.querySelector('.sc-line');
     const ft = card.querySelector('.sc-foot');
     const use = card.querySelector('.sc-ch use');
-    if (nm) nm.textContent = name.textContent.trim() + '님의 수호신';
+    if (nm) nm.textContent = myName() ? myName() + '님의 수호신' : '당신의 수호신';
     if (sb) sb.textContent = krGz(r.pillars.year) + '년 · ' + r.name.label + ' · 천을귀인 ' + r.cheon.map(b => S.ZODIAC[b]).join('·');
     if (ln) ln.innerHTML = '“' + (DAY_LINE[r.dayElement] || DAY_LINE['금']).q.split('. ')[0] + '.”<br>나는 그 별에게 이름을 붙였다.';
     if (ft) ft.innerHTML = '<span>보완 수호신 · ' + S.ELEM[r.bochan].name + '</span><span>suhoshin.app</span>';
     if (use) use.setAttribute('href', '#' + S.ELEM[r.bochan].icon);
   }
 
+  /* ---------- 이름 연동 ---------- */
+  const SURNAME_HANJA = {
+    서: '徐', 김: '金', 이: '李', 박: '朴', 최: '崔', 정: '鄭', 강: '姜', 조: '趙', 윤: '尹', 장: '張',
+    임: '林', 한: '韓', 오: '吳', 신: '申', 권: '權', 황: '黃', 안: '安', 송: '宋', 전: '全', 홍: '洪',
+    유: '柳', 고: '高', 문: '文', 손: '孫', 양: '梁', 배: '裵', 백: '白', 허: '許', 남: '南', 심: '沈',
+    노: '盧', 하: '河', 곽: '郭', 성: '成', 차: '車', 주: '朱', 우: '禹', 구: '具', 민: '閔', 진: '陳',
+    지: '池', 엄: '嚴', 채: '蔡', 원: '元', 천: '千', 방: '方', 공: '孔', 현: '玄', 함: '咸', 변: '卞',
+    염: '廉', 여: '呂', 추: '秋', 도: '都', 소: '蘇', 석: '石', 선: '宣', 설: '薛', 마: '馬', 길: '吉',
+    연: '延', 위: '魏', 표: '表', 명: '明', 기: '奇', 반: '潘', 왕: '王', 금: '琴', 옥: '玉', 육: '陸',
+    인: '印', 맹: '孟', 제: '諸', 모: '牟', 탁: '卓', 국: '國', 어: '魚', 은: '殷'
+  };
+  const DEFAULT_SURNAME = '서';
+  function myName() { return (state.name || '').trim(); }
+  function dispName() { return myName() || '당신'; }
+  function surnameOf() { const n = myName(); return n ? n.charAt(0) : DEFAULT_SURNAME; }
+  function surnameText() {
+    const s = surnameOf();
+    return SURNAME_HANJA[s] ? s + '(' + SURNAME_HANJA[s] + ')' : s;
+  }
+  function fullNameOf(given) { return surnameOf() + given; }
+
+  function applyName(r) {
+    const nm = myName();
+    const greet = document.getElementById('homeGreeting');
+    if (greet) {
+      greet.innerHTML = nm
+        ? escHtml(nm) + '님,<br>오늘도 당신의<br>수호신이 함께합니다'
+        : '오늘도 당신의<br>수호신이<br>함께합니다';
+      greet.style.fontSize = nm.length > 6 ? '22px' : '';
+    }
+    setT('meName', dispName() + ' (나)');
+    setT('meAvatar', nm ? (nm.length >= 2 ? nm.charAt(1) : nm.charAt(0)) : '나');
+    setT('surNameText', surnameText());
+    setT('duoMeName', dispName());
+    setT('duoYouName', '상대');
+    setT('repTitle', fullNameOf('하람') + ' · 작명 리포트');
+    setT('repSound', surnameOf() + '(金)');
+    patchShare(r || (CUR && CUR.me));
+  }
+  function escHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  window.SUHOSHIN_FILL_SHEET = function () { if (CUR) applyName(CUR.me); };
+
   /* ---------- 입력 연결 ---------- */
   function readOnboarding() {
+    const nEl = document.getElementById('userName');
+    if (nEl) state.name = nEl.value.trim();
     const dEl = document.getElementById('birthDate');
     const tEl = document.getElementById('birthTime');
     const cal = document.querySelector('.seg button[data-cal].on');
@@ -2109,6 +2178,16 @@ window.SAJU = (function () {
     });
     const findBtn = document.getElementById('findBtn');
     if (findBtn) findBtn.addEventListener('click', function () { readOnboarding(); render(); });
+
+    // 이름 입력 → 앱 전체 실시간 반영
+    const nameEl = document.getElementById('userName');
+    if (nameEl) {
+      nameEl.addEventListener('input', function () {
+        state.name = nameEl.value.trim();
+        applyName(CUR ? CUR.me : null);
+        renderNames(CUR ? CUR.me : null);
+      });
+    }
 
     // 궁합 입력
     ['pBirthDate', 'pBirthTime'].forEach(function (id) {
@@ -2421,8 +2500,8 @@ window.SAJU = (function () {
     { n: '서담우', mean: '이야기를 담는 사람', el: '수', feel: ['solid'], g: ['boy'], eng: false, score: 78 },
     { n: '서아영', mean: '맑게 빛남', el: '목', feel: ['soft'], g: ['girl'], eng: true, score: 83 }
   ];
-  const KIN = { '서지후': 1, '서예린': 1, '서준': 1, '서현우': 1 };
-  const AWKWARD = { '서안': 1, '서온': 1, '서윤': 1 };
+  const KIN = { '지후': 1, '예린': 1, '준': 1, '현우': 1 };
+  const AWKWARD = { '안': 1, '온': 1, '윤': 1 };
 
   const nameFilters = {
     dolrim: false, kin: true, surname: true,
@@ -2437,7 +2516,7 @@ window.SAJU = (function () {
     return NAME_POOL.map(function (c) {
       const syl = c.n.length - 1;                 // 성 제외
       const score = Math.min(99, c.score + (c.el === bo ? 4 : 0) + (nameReaction[c.n] === 'like' ? 5 : nameReaction[c.n] === 'nope' ? -8 : 0));
-      return Object.assign({}, c, { syl: syl, adj: score, boost: c.el === bo });
+      return Object.assign({}, c, { syl: syl, adj: score, boost: c.el === bo, given: c.n.slice(1) });
     });
   }
 
@@ -2445,8 +2524,8 @@ window.SAJU = (function () {
     const bo = r ? r.bochan : '목';
     return candidateList(r).filter(function (c) {
       if (nameFilters.dolrim && c.dol) return false;
-      if (nameFilters.kin && KIN[c.n]) return false;
-      if (nameFilters.surname && AWKWARD[c.n]) return false;
+      if (nameFilters.kin && KIN[c.given]) return false;
+      if (nameFilters.surname && AWKWARD[c.given]) return false;
       if (nameFilters.gender && c.g.indexOf(nameFilters.gender) < 0) return false;
       if (nameFilters.length === 'one' && c.syl !== 1) return false;
       if (nameFilters.length === 'two' && c.syl !== 2) return false;
@@ -2467,7 +2546,7 @@ window.SAJU = (function () {
     if (et) et.textContent = bo + '(' + S.EL_HANJA[bo] + ')';
     list.innerHTML = rows.length ? rows.map(function (c) {
       return '<div class="name-card" data-name="' + c.n + '">' +
-        '<div style="flex:1;min-width:0"><div class="nm">' + c.n +
+        '<div style="flex:1;min-width:0"><div class="nm">' + fullNameOf(c.given) +
         (c.boost ? ' <span style="font-size:11.5px;color:#6EE7B7;font-weight:700">+' + bo + '</span>' : '') + '</div>' +
         '<div class="mean">' + c.mean + ' · 발음오행 ' + c.el + ' · 사주 적합 ' + c.adj + '</div></div>' +
         '<div class="reacts">' +
