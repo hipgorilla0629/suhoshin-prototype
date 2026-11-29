@@ -128,16 +128,26 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
 .hj-pick-l .hj-opt{font-size:11px;font-weight:800;color:#64748B;border:1px solid var(--line2);border-radius:999px;padding:1px 6px;margin-left:5px;vertical-align:1px}
 .hj-out{font-family:var(--serif);font-size:15px;font-weight:700;color:#5E7189;letter-spacing:.08em}
 .hj-out.on{color:var(--gold2)}
-.hj-row{display:flex;gap:7px}
-.hj-cell{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:3px}
-.hj-syl{font-size:11.5px;color:#7E90A6;text-align:center;letter-spacing:.04em;font-weight:700}
-.hj-sel{width:100%;min-width:0;height:46px;padding:0 22px 0 8px;border-radius:11px;border:1px solid var(--line);
-  background:#0A1120;color:#F3E2BE;font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:.02em;
-  text-align:center;text-align-last:center;outline:none;-webkit-appearance:none;appearance:none;cursor:pointer;color-scheme:dark;
+/* 한 줄에 1글자: 왼쪽 음절 배지 + 오른쪽 넓은 셀렉트(한자 옆에 음·뜻 상시 표시) */
+.hj-row{display:grid;grid-template-columns:1fr;gap:7px}
+.hj-cell{display:grid;grid-template-columns:31px minmax(0,1fr);align-items:center;gap:8px;min-width:0}
+.hj-syl{width:31px;height:31px;display:grid;place-items:center;border-radius:10px;
+  background:rgba(245,158,11,.10);border:1px solid rgba(245,158,11,.24);color:#FCD34D;
+  font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:.02em}
+.hj-box{position:relative;display:flex;align-items:center;min-width:0;height:48px;border-radius:12px;
+  border:1px solid var(--line);background:#0A1120;overflow:hidden}
+.hj-box::after{content:"";position:absolute;right:12px;top:50%;width:9px;height:6px;margin-top:-3px;pointer-events:none;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6' viewBox='0 0 10 6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23F59E0B' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:right 8px center}
-.hj-sel:focus{border-color:rgba(245,158,11,.55);box-shadow:0 0 0 3px rgba(245,158,11,.12)}
-.hj-sel:disabled{opacity:.55;cursor:default}
+  background-repeat:no-repeat;background-position:center;background-size:9px 6px}
+.hj-box:focus-within{border-color:rgba(245,158,11,.55);box-shadow:0 0 0 3px rgba(245,158,11,.12)}
+.hj-face{display:block;min-width:0;padding:0 30px 0 12px;line-height:1.25;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.hj-face b{font-family:var(--serif);font-size:20px;font-weight:700;color:#F3E2BE;letter-spacing:.02em}
+.hj-face i{font-style:normal;font-size:13px;font-weight:600;color:#9FB0C4;letter-spacing:.01em}
+.hj-face .hj-face-ph{font-family:var(--sans);font-size:14px;font-weight:600;color:#61748B}
+.hj-sel{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer;
+  outline:none;-webkit-appearance:none;appearance:none;background:transparent;color-scheme:dark;-webkit-tap-highlight-color:transparent}
+.hj-sel:disabled{cursor:default}
 .hj-sel option{font-family:var(--sans);font-size:15px;font-weight:600;background:#0F172A;color:#EAF0F9;text-align:left}
 .hj-hint{margin:8px 1px 0;font-size:12px;line-height:1.55;color:#7E90A6}
 .hj-empty{display:block;padding:11px 2px;font-size:12.5px;color:#7E90A6}
@@ -152,9 +162,20 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
 .fam-hj.off{opacity:.55}
 .fam-hj-l{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;color:#8DA0B8;margin:0 2px 4px}
 .fam-hj-l .hj-out{font-size:13px;letter-spacing:.04em}
-.hj-row--sm .hj-sel{height:40px;font-size:17px;border-radius:10px}
-.hj-row--sm .hj-syl{font-size:11px}
+.hj-row--sm{gap:6px}
+.hj-row--sm .hj-cell{grid-template-columns:28px minmax(0,1fr);gap:7px}
+.hj-row--sm .hj-syl{width:28px;height:28px;border-radius:9px;font-size:14px}
+.hj-row--sm .hj-box{height:44px;border-radius:11px}
+.hj-row--sm .hj-face b{font-size:18px}
+.hj-row--sm .hj-face i{font-size:12.5px}
 .hj-row--sm+.hj-hint{font-size:11px;margin-top:6px;line-height:1.45}
+@media (max-width:340px){
+  .hj-face{padding:0 26px 0 10px}
+  .hj-face b{font-size:18px}
+  .hj-face i{font-size:12px}
+  .hj-cell{grid-template-columns:28px minmax(0,1fr);gap:7px}
+  .hj-syl{width:28px;height:28px;border-radius:9px;font-size:14px}
+}
 .face.off{opacity:.55}
 .face.off input{color:#7E90A6;-webkit-text-fill-color:#7E90A6}
 .partner-card{cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -2719,29 +2740,44 @@ window.SAJU = (function () {
     function syls() { return kr ? Array.prototype.slice.call(kr) : []; }
     function value() { return chars.map(function (c) { return c || ''; }).join(''); }
 
+    /* 닫힌 상태에서도 보이는 글자: 徐 (천천히 할 서) */
+    function hjText(ch, mean) { return ch + ' (' + mean + ')'; }
+    function faceHtml(syl, mode, ch) {
+      if (!ch) return '<span class="hj-face-ph">' + (mode === 'custom' ? '한자 1글자 입력' : '한자 선택') + '</span>';
+      return '<b>' + ch + '</b> <i>' + '(' + (mode === 'custom' ? '직접 입력' : hanjaMeaning(syl, ch)) + ')</i>';
+    }
+
     function optionHtml(syl, mode, ch) {
       const list = hanjaChoices(syl);
-      const known = list.filter(function (o) { return o.h === ch; }).length > 0;
       const isCustom = mode === 'custom';
-      let h = '<option value="" label="한자"' + (!ch && !isCustom ? ' selected' : '') + '>한자 선택</option>';
+      let h = '<option value="" label="한자 선택"' + (!ch && !isCustom ? ' selected' : '') + '>한자 선택</option>';
       list.forEach(function (o) {
-        h += '<option value="' + o.h + '" label="' + o.h + '"' + (o.h === ch && !isCustom ? ' selected' : '') + '>' + o.h + ' · ' + o.m + '</option>';
+        const t = hjText(o.h, o.m);
+        h += '<option value="' + o.h + '" label="' + t + '"' + (o.h === ch && !isCustom ? ' selected' : '') + '>' + t + '</option>';
       });
       if (isCustom && ch) {
-        h += '<option value="' + ch + '" label="' + ch + '" selected>' + ch + ' · 직접 입력</option>';
+        const t = hjText(ch, '직접 입력');
+        h += '<option value="' + ch + '" label="' + t + '" selected>' + t + '</option>';
       }
-      h += '<option value="' + HANJA_CUSTOM + '" label="직접"' + (isCustom ? ' selected' : '') + '>직접 입력</option>';
+      h += '<option value="' + HANJA_CUSTOM + '" label="직접 입력"' + (isCustom ? ' selected' : '') + '>직접 입력 (한자 1글자)</option>';
       return h;
     }
 
     function paint() {
       if (!rowEl) return;
       const s = syls();
-      Array.prototype.forEach.call(rowEl.querySelectorAll('select.hj-sel'), function (sel, i) {
+      Array.prototype.forEach.call(rowEl.querySelectorAll('.hj-cell'), function (cell, i) {
         if (i >= s.length) return;
-        sel.innerHTML = optionHtml(s[i], modes[i] || 'pick', chars[i] || '');
-        sel.disabled = disabled;
-        sel.setAttribute('aria-label', s[i] + ' 자 한자 선택');
+        const sel = cell.querySelector('select.hj-sel');
+        const face = cell.querySelector('.hj-face');
+        const mode = modes[i] || 'pick';
+        const ch = chars[i] || '';
+        if (sel) {
+          sel.innerHTML = optionHtml(s[i], mode, ch);
+          sel.disabled = disabled;
+          sel.setAttribute('aria-label', s[i] + ' 자 한자 선택' + (ch ? ', ' + hjText(ch, mode === 'custom' ? '직접 입력' : hanjaMeaning(s[i], ch)) : ''));
+        }
+        if (face) face.innerHTML = faceHtml(s[i], mode, ch);
       });
     }
 
@@ -2754,12 +2790,12 @@ window.SAJU = (function () {
         outEl.classList.toggle('on', !disabled && !!val);
       }
       if (hintEl) {
-        if (disabled) hintEl.textContent = cfg.hintOff || '한문 이름을 쓰지 않기로 했어요.';
-        else if (!s.length) hintEl.textContent = '한글 이름을 넣으면 글자마다 한자를 고를 수 있어요.';
-        else if (!val) hintEl.textContent = '글자마다 한자를 골라 주세요. 목록에 없으면 맨 아래 ‘직접 입력’을 고르세요.';
-        else hintEl.textContent = s.map(function (syl, i) {
-          return chars[i] ? (chars[i] + ' ' + hanjaMeaning(syl, chars[i])) : (syl + ' ?');
-        }).join(' · ');
+        let msg = '';
+        if (disabled) msg = cfg.hintOff || '한문 이름을 쓰지 않기로 했어요.';
+        else if (!s.length) msg = '한글 이름을 넣으면 글자마다 한자를 고를 수 있어요.';
+        else if (!val) msg = '글자마다 한자를 골라 주세요. 목록에 없으면 맨 아래 ‘직접 입력’을 고르세요.';
+        hintEl.textContent = msg;
+        hintEl.hidden = !msg;
       }
       if (customRow) customRow.hidden = !(customIdx >= 0 && !disabled);
     }
@@ -2772,7 +2808,8 @@ window.SAJU = (function () {
       } else {
         rowEl.innerHTML = s.map(function (syl, i) {
           return '<label class="hj-cell"><span class="hj-syl">' + syl + '</span>' +
-            '<select class="hj-sel" data-i="' + i + '"></select></label>';
+            '<span class="hj-box"><span class="hj-face" aria-hidden="true"></span>' +
+            '<select class="hj-sel" data-i="' + i + '"></select></span></label>';
         }).join('');
       }
       paint();
