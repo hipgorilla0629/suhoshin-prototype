@@ -2258,6 +2258,7 @@ window.SAJU = (function () {
     renderFortune(all.me);
     syncFamilyFromMe();
     syncFamilyInputs();
+    if (familyMode) familyNeed = familyNeeds().el;   // 기본정보가 바뀌면 가족 보완 오행도 다시 계산
     renderNames(all.me);
     // 이름·공유 카드
     applyName(all.me);
