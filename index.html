@@ -113,6 +113,15 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
 .face-text input::placeholder{color:#5E7189;font-weight:600;opacity:1}
 .face-text svg{opacity:.42;flex:0 0 auto;pointer-events:none}
 /* ---- 궁합: 상대방 사주 입력 ---- */
+.hj-none{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 11px;border-radius:10px;
+  border:1px solid var(--line2);background:#172032;color:#8FA1B6;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.hj-none .tk{width:13px;height:13px;border-radius:4px;border:1px solid rgba(255,255,255,.28);display:grid;place-items:center;flex:0 0 13px}
+.hj-none .tk svg{opacity:0}
+.hj-none.on{color:#C7F4E2;background:rgba(16,185,129,.10);border-color:rgba(16,185,129,.32)}
+.hj-none.on .tk{background:var(--emerald);border-color:transparent}
+.hj-none.on .tk svg{opacity:1}
+.face.off{opacity:.55}
+.face.off input{color:#7E90A6;-webkit-text-fill-color:#7E90A6}
 .partner-card{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .p-edit{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:68px;min-height:46px;
   padding:0 16px;font-family:inherit;font-size:14.5px;font-weight:800;color:#04231A;
@@ -134,6 +143,25 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
   font-size:15px;font-weight:700;border-radius:9px;cursor:pointer}
 .sheet .pseg button.on{background:rgba(245,158,11,.16);color:var(--gold2)}
 .sheet .prow{display:grid;grid-template-columns:1.3fr 1fr;gap:9px}
+/* ---- 작명: 가족 사주 카드 ---- */
+.fam-block{margin-top:10px;padding:11px;border-radius:15px;background:#0C1424;border:1px solid var(--line2)}
+.fam-head{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.fam-badge{font-size:12.5px;font-weight:800;color:#04231A;background:linear-gradient(135deg,#6EE7B7,#10B981);padding:3px 10px;border-radius:999px;flex:0 0 auto}
+.fam-sum{margin-left:auto;font-size:11.5px;color:#7E90A6;text-align:right;line-height:1.3}
+.fam-row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.fam-field{display:block;min-width:0}
+.fam-field>span{display:block;font-size:12px;color:#8DA0B8;margin:0 0 4px 2px;letter-spacing:.01em}
+.fam-field input{width:100%;min-width:0;height:44px;padding:0 10px;border-radius:12px;border:1px solid var(--line);
+  background:#0A1120;color:#EAF0F9;font-family:inherit;font-size:16px;font-weight:650;outline:none;color-scheme:dark}
+.fam-field input::placeholder{color:#5E7189;font-weight:600;opacity:1}
+.fam-field input:focus{border-color:rgba(245,158,11,.55);box-shadow:0 0 0 3px rgba(245,158,11,.12)}
+.fam-seg{display:flex;gap:4px;background:#0A1120;border:1px solid var(--line);border-radius:11px;padding:3px;margin-top:8px}
+.fam-seg button{flex:1;min-height:38px;background:none;border:0;color:#8DA0B8;font-family:inherit;font-size:14px;font-weight:700;border-radius:8px;cursor:pointer}
+.fam-seg button.on{background:rgba(245,158,11,.16);color:var(--gold2)}
+.fam-result{margin:10px 0 0;font-size:12.5px;line-height:1.6;color:#9FE6C9}
+.nm-hj{font-size:13px;color:#8DA0B8;font-weight:600;letter-spacing:0}
+.nm-hjmean{font-size:13px;color:#9FB0C4;margin-top:2px}
+.name-basis{margin-top:4px;font-size:12.5px;color:#6EE7B7;line-height:1.45}
 .seg{display:flex;gap:4px;background:#0A1120;border:1px solid var(--line);border-radius:11px;padding:3px}
 .seg button{flex:1;background:none;border:0;color:var(--muted);font-family:inherit;font-size:14px;font-weight:700;padding:7px 0;border-radius:8px;cursor:pointer}
 .seg button.on{background:rgba(245,158,11,.16);color:var(--gold2)}
@@ -631,13 +659,28 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
                 <button data-cal="lunar">음력</button>
               </div>
             </div>
-            <div class="field" style="margin-bottom:10px">
-              <label for="userName">이름</label>
-              <label class="face face-text" for="userName">
-                <input id="userName" type="text" value="서제이" placeholder="예: 서제이" aria-label="이름"
-                  maxlength="12" autocomplete="name" enterkeyhint="done" spellcheck="false">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.4" stroke="#EAF0F9" stroke-width="1.7"/><path d="M5.5 20c.6-4 3.3-6 6.5-6s5.9 2 6.5 6" stroke="#EAF0F9" stroke-width="1.7" stroke-linecap="round"/></svg>
-              </label>
+            <div class="form-row" style="margin-bottom:10px;grid-template-columns:1fr 1fr">
+              <div class="field">
+                <label for="userName">이름 (한글)</label>
+                <label class="face face-text" for="userName">
+                  <input id="userName" type="text" value="서제이" placeholder="예: 서제이" aria-label="한글 이름"
+                    maxlength="12" autocomplete="name" enterkeyhint="next" spellcheck="false">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.4" stroke="#EAF0F9" stroke-width="1.7"/><path d="M5.5 20c.6-4 3.3-6 6.5-6s5.9 2 6.5 6" stroke="#EAF0F9" stroke-width="1.7" stroke-linecap="round"/></svg>
+                </label>
+              </div>
+              <div class="field">
+                <label for="userHanja">한문 이름 (선택)</label>
+                <label class="face face-text" for="userHanja" id="userHanjaBox">
+                  <input id="userHanja" type="text" value="" placeholder="예: 徐在伊" aria-label="한문 이름"
+                    maxlength="10" autocomplete="off" enterkeyhint="done" spellcheck="false">
+                </label>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;margin:-2px 0 2px">
+              <button type="button" class="hj-none" id="userHanjaNone" aria-pressed="false">
+                <span class="tk"><svg width="8" height="8" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#04231A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                한문 이름 없음
+              </button>
             </div>
             <div class="form-row">
               <div class="field">
@@ -1001,6 +1044,58 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
           <div class="people">
             <div class="p"><span class="mini-av" id="meAvatar">제</span><span id="meName">서제이 (나)</span></div>
             <div class="p"><span class="mini-av wait">+</span>배우자 · 초대 대기</div>
+          </div>
+
+          <!-- 가족 사주로 짓기 -->
+          <div class="card" style="margin-top:16px;padding:16px" id="familyCard">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <span class="kicker" style="letter-spacing:.14em;color:#6EE7B7">Family Saju</span>
+              <span style="font-size:12.5px;color:#64748B">한자 이름까지</span>
+            </div>
+            <h3 style="margin:8px 0 0;font-family:var(--serif);font-size:19.5px;letter-spacing:-.02em">가족 사주로 짓는 이름</h3>
+            <p style="margin:6px 0 0;font-size:13.5px;line-height:1.62;color:#8DA0B8">아빠·엄마·아이의 사주를 함께 놓아, 가족에게 가장 필요한 기운을 채우는 이름을 고릅니다.</p>
+
+            <div class="fam-block">
+              <div class="fam-head"><span class="fam-badge">아빠</span><span class="fam-sum" id="famDadSum">정보 없음</span></div>
+              <div class="fam-row2">
+                <label class="fam-field"><span>한글 이름</span><input id="famDadKr" type="text" placeholder="서제이" maxlength="12" autocomplete="off" spellcheck="false"></label>
+                <label class="fam-field"><span>한자 이름</span><input id="famDadHj" type="text" placeholder="徐제이" maxlength="12" autocomplete="off" spellcheck="false"></label>
+              </div>
+              <div class="fam-row2">
+                <label class="fam-field"><span>생년월일</span><input id="famDadDate" type="date" aria-label="아빠 생년월일"></label>
+                <label class="fam-field"><span>태어난 시간</span><input id="famDadTime" type="time" aria-label="아빠 태어난 시간"></label>
+              </div>
+              <div class="fam-seg" id="famDadCal"><button type="button" data-famcal="solar" data-fam="dad">양력</button><button type="button" data-famcal="lunar" data-fam="dad">음력</button></div>
+            </div>
+
+            <div class="fam-block">
+              <div class="fam-head"><span class="fam-badge" style="background:linear-gradient(135deg,#FCA5A5,#F472B6)">엄마</span><span class="fam-sum" id="famMomSum">정보 없음</span></div>
+              <div class="fam-row2">
+                <label class="fam-field"><span>한글 이름</span><input id="famMomKr" type="text" placeholder="김하람" maxlength="12" autocomplete="off" spellcheck="false"></label>
+                <label class="fam-field"><span>한자 이름</span><input id="famMomHj" type="text" placeholder="金하람" maxlength="12" autocomplete="off" spellcheck="false"></label>
+              </div>
+              <div class="fam-row2">
+                <label class="fam-field"><span>생년월일</span><input id="famMomDate" type="date" aria-label="엄마 생년월일"></label>
+                <label class="fam-field"><span>태어난 시간</span><input id="famMomTime" type="time" aria-label="엄마 태어난 시간"></label>
+              </div>
+              <div class="fam-seg" id="famMomCal"><button type="button" data-famcal="solar" data-fam="mom">양력</button><button type="button" data-famcal="lunar" data-fam="mom">음력</button></div>
+            </div>
+
+            <div class="fam-block">
+              <div class="fam-head"><span class="fam-badge" style="background:linear-gradient(135deg,#FDE68A,#F59E0B)">아이</span><span class="fam-sum" id="famKidSum">정보 없음</span></div>
+              <div class="fam-seg" id="famKidGender"><button type="button" data-famgender="boy">남아</button><button type="button" data-famgender="girl">여아</button></div>
+              <div class="fam-row2">
+                <label class="fam-field"><span>생년월일 (예정일)</span><input id="famKidDate" type="date" aria-label="아이 생년월일"></label>
+                <label class="fam-field"><span>태어난 시간</span><input id="famKidTime" type="time" aria-label="아이 태어난 시간"></label>
+              </div>
+              <div class="fam-seg" id="famKidCal"><button type="button" data-famcal="solar" data-fam="kid">양력</button><button type="button" data-famcal="lunar" data-fam="kid">음력</button></div>
+            </div>
+
+            <button class="btn btn-em" id="famApply" style="margin-top:14px">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3l2.2 5.6L20 10.8l-5.8 2.2L12 19l-2.2-6L4 10.8l5.8-2.2L12 3z" fill="#04231A"/></svg>
+              가족 기운으로 이름 추천받기
+            </button>
+            <p class="fam-result" id="famResult">아빠·엄마·아이 정보를 넣고 눌러 주세요. 가족 셋의 사주에서 가장 얇은 기운을 채우는 이름을 위로 올립니다.</p>
           </div>
 
           <div class="card tight" style="margin-top:16px">
@@ -1785,6 +1880,8 @@ window.SAJU = (function () {
   /* ---------- 상태 ---------- */
   const state = {
     name: '서제이',
+    hanjaName: '',
+    noHanja: false,
     birth: { y: 1980, m: 6, d: 29, h: 17, mi: 25, lunar: false },
     gender: 'male',
     partner: { name: '', y: 1989, m: 3, d: 14, h: 9, mi: 10, lunar: false, gender: 'female' },
@@ -2074,6 +2171,8 @@ window.SAJU = (function () {
     renderSaju(all.me);
     renderCouple(all.me, all.other);
     renderFortune(all.me);
+    syncFamilyFromMe();
+    syncFamilyInputs();
     renderNames(all.me);
     // 이름·공유 카드
     applyName(all.me);
@@ -2114,6 +2213,7 @@ window.SAJU = (function () {
     return SURNAME_HANJA[s] ? s + '(' + SURNAME_HANJA[s] + ')' : s;
   }
   function fullNameOf(given) { return surnameOf() + given; }
+  function surHjOf() { return SURNAME_HANJA[surnameOf()] || ''; }
 
   function applyName(r) {
     const nm = myName();
@@ -2141,9 +2241,22 @@ window.SAJU = (function () {
   window.SUHOSHIN_FILL_SHEET = function () { if (CUR) applyName(CUR.me); };
 
   /* ---------- 입력 연결 ---------- */
+  function setNoHanja(on) {
+    state.noHanja = !!on;
+    if (on) state.hanjaName = '';
+    const hEl = document.getElementById('userHanja');
+    const box = document.getElementById('userHanjaBox');
+    const btn = document.getElementById('userHanjaNone');
+    if (hEl) { if (on) hEl.value = ''; hEl.disabled = !!on; }
+    if (box) box.classList.toggle('off', !!on);
+    if (btn) { btn.classList.toggle('on', !!on); btn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  }
+
   function readOnboarding() {
     const nEl = document.getElementById('userName');
     if (nEl) state.name = nEl.value.trim();
+    const hEl = document.getElementById('userHanja');
+    if (hEl) state.hanjaName = hEl.value.trim();
     const dEl = document.getElementById('birthDate');
     const tEl = document.getElementById('birthTime');
     const cal = document.querySelector('.seg button[data-cal].on');
@@ -2212,7 +2325,25 @@ window.SAJU = (function () {
     if (nameEl) {
       nameEl.addEventListener('input', function () {
         state.name = nameEl.value.trim();
+        syncFamilyFromMe(); syncFamilyInputs();
         applyName(CUR ? CUR.me : null);
+        renderNames(CUR ? CUR.me : null);
+      });
+    }
+    const hanjaEl = document.getElementById('userHanja');
+    if (hanjaEl) {
+      hanjaEl.addEventListener('input', function () {
+        state.hanjaName = hanjaEl.value.trim();
+        if (state.hanjaName) setNoHanja(false);
+        syncFamilyFromMe(); syncFamilyInputs();
+        renderNames(CUR ? CUR.me : null);
+      });
+    }
+    const hanjaNone = document.getElementById('userHanjaNone');
+    if (hanjaNone) {
+      hanjaNone.addEventListener('click', function () {
+        setNoHanja(!state.noHanja);
+        syncFamilyFromMe(); syncFamilyInputs();
         renderNames(CUR ? CUR.me : null);
       });
     }
@@ -2251,6 +2382,54 @@ window.SAJU = (function () {
       renderNames(CUR ? CUR.me : null);
     });
     bindNameFilters();
+
+    // 작명 — 가족 사주 입력 (아빠·엄마·아이)
+    ['dad', 'mom'].forEach(function (k) {
+      const m = FAM_META[k];
+      ['kr', 'hj'].forEach(function (f) {
+        const el = document.getElementById(m[f]);
+        if (el) el.addEventListener('input', function () {
+          readFamilyField(k, true);
+          if (familyMode) renderNames(CUR ? CUR.me : null);
+        });
+      });
+      [m.date, m.time].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('change', function () {
+          readFamilyField(k);
+          if (familyMode) renderNames(CUR ? CUR.me : null);
+        });
+      });
+      const cal = document.getElementById(m.cal);
+      if (cal) $$('button', cal).forEach(function (b) {
+        b.addEventListener('click', function () {
+          $$('button', cal).forEach(function (x) { x.classList.remove('on'); });
+          b.classList.add('on');
+          readFamilyField(k);
+        });
+      });
+    });
+    ['famKidDate', 'famKidTime'].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('change', function () {
+        readFamilyField('kid');
+        if (familyMode) renderNames(CUR ? CUR.me : null);
+      });
+    });
+    ['famKidCal', 'famKidGender'].forEach(function (id) {
+      const box = document.getElementById(id);
+      if (!box) return;
+      $$('button', box).forEach(function (b) {
+        b.addEventListener('click', function () {
+          $$('button', box).forEach(function (x) { x.classList.remove('on'); });
+          b.classList.add('on');
+          readFamilyField('kid');
+          if (familyMode) renderNames(CUR ? CUR.me : null);
+        });
+      });
+    });
+    const famBtn = document.getElementById('famApply');
+    if (famBtn) famBtn.addEventListener('click', function (e) { e.preventDefault(); applyFamily(); });
 
     // 관계 유형 칩 → 궁합 재렌더 (기존 핸들러 이후 실행)
     $$('.chip[data-rel]').forEach(function (c) {
@@ -2495,35 +2674,185 @@ window.SAJU = (function () {
 
   /* ---------- 작명 후보 ---------- */
   const NAME_POOL = [
-    { n: '서하람', mean: '하늘이 내린 나무', el: '목', feel: ['chic'], g: ['neutral'], eng: false, dol: true, score: 92 },
-    { n: '서이안', mean: '편안한 이로움', el: '목', feel: ['chic', 'soft'], g: ['neutral'], eng: true, score: 88 },
-    { n: '서도윤', mean: '도를 잇는 윤택함', el: '토', feel: ['solid'], g: ['boy'], eng: false, score: 78 },
-    { n: '서가온', mean: '가운데, 중심', el: '화', feel: ['soft'], g: ['neutral'], eng: false, score: 71 },
-    { n: '서지후', mean: '뜻을 세우는 사람', el: '금', feel: ['chic'], g: ['boy'], eng: true, score: 84 },
-    { n: '서아린', mean: '아름다운 숲', el: '목', feel: ['soft'], g: ['girl'], eng: true, score: 90 },
-    { n: '서시우', mean: '비를 머금은 새벽', el: '수', feel: ['chic'], g: ['boy'], eng: true, score: 83 },
-    { n: '서하준', mean: '빛나는 준수함', el: '금', feel: ['solid'], g: ['boy'], eng: true, dol: true, score: 81 },
-    { n: '서예린', mean: '맑은 예의', el: '목', feel: ['soft'], g: ['girl'], eng: true, score: 87 },
-    { n: '서준', mean: '높이 뜻을 세움', el: '토', feel: ['solid'], g: ['boy'], eng: true, score: 76 },
-    { n: '서윤', mean: '이끌어 주는 사람', el: '수', feel: ['soft'], g: ['neutral'], eng: true, score: 82 },
-    { n: '서진', mean: '나아가는 힘', el: '화', feel: ['solid'], g: ['boy'], eng: true, score: 74 },
-    { n: '서안', mean: '편안함', el: '토', feel: ['soft'], g: ['girl'], eng: false, score: 69 },
-    { n: '서율', mean: '법도·가락', el: '목', feel: ['chic'], g: ['neutral'], eng: true, score: 85 },
-    { n: '서담', mean: '맑은 이야기', el: '수', feel: ['soft'], g: ['neutral'], eng: false, score: 73 },
-    { n: '서겸', mean: '겸손한 마음', el: '금', feel: ['solid'], g: ['boy'], eng: false, score: 80 },
-    { n: '서린', mean: '맑은 물결', el: '수', feel: ['soft'], g: ['girl'], eng: true, score: 79 },
-    { n: '서온', mean: '온전함', el: '화', feel: ['soft'], g: ['neutral'], eng: true, score: 72 },
-    { n: '서우빈', mean: '빛나는 손님', el: '금', feel: ['chic'], g: ['boy'], eng: false, score: 77 },
-    { n: '서채원', mean: '빛깔 있는 근원', el: '목', feel: ['soft'], g: ['girl'], eng: true, score: 89 },
-    { n: '서태오', mean: '큰 다섯 기운', el: '토', feel: ['solid'], g: ['boy'], eng: false, score: 75 },
-    { n: '서나윤', mean: '고운 이끌림', el: '수', feel: ['soft'], g: ['girl'], eng: false, score: 84 },
-    { n: '서현우', mean: '너른 집', el: '토', feel: ['solid'], g: ['boy'], eng: false, score: 82 },
-    { n: '서유나', mean: '부드러운 사람', el: '화', feel: ['chic', 'soft'], g: ['girl'], eng: true, score: 86 },
-    { n: '서담우', mean: '이야기를 담는 사람', el: '수', feel: ['solid'], g: ['boy'], eng: false, score: 78 },
-    { n: '서아영', mean: '맑게 빛남', el: '목', feel: ['soft'], g: ['girl'], eng: true, score: 83 }
+    { n: '서하람', hj: '夏嵐', hjMean: '여름 하 · 아지랑이 람', mean: '하늘이 내린 나무', el: '목', feel: ['chic'], g: ['neutral'], eng: false, dol: true, score: 92 },
+    { n: '서이안', hj: '怡安', hjMean: '기쁠 이 · 편안 안', mean: '편안한 이로움', el: '목', feel: ['chic', 'soft'], g: ['neutral'], eng: true, score: 88 },
+    { n: '서도윤', hj: '道潤', hjMean: '길 도 · 윤택할 윤', mean: '도를 잇는 윤택함', el: '토', feel: ['solid'], g: ['boy'], eng: false, score: 78 },
+    { n: '서가온', hj: '嘉溫', hjMean: '아름다울 가 · 따뜻할 온', mean: '가운데, 중심', el: '화', feel: ['soft'], g: ['neutral'], eng: false, score: 71 },
+    { n: '서지후', hj: '智厚', hjMean: '지혜 지 · 두터울 후', mean: '뜻을 세우는 사람', el: '금', feel: ['chic'], g: ['boy'], eng: true, score: 84 },
+    { n: '서아린', hj: '娥林', hjMean: '아름다울 아 · 수풀 림', mean: '아름다운 숲', el: '목', feel: ['soft'], g: ['girl'], eng: true, score: 90 },
+    { n: '서시우', hj: '時雨', hjMean: '때 시 · 비 우', mean: '비를 머금은 새벽', el: '수', feel: ['chic'], g: ['boy'], eng: true, score: 83 },
+    { n: '서하준', hj: '夏準', hjMean: '여름 하 · 법도 준', mean: '빛나는 준수함', el: '금', feel: ['solid'], g: ['boy'], eng: true, dol: true, score: 81 },
+    { n: '서예린', hj: '藝潾', hjMean: '재주 예 · 맑을 린', mean: '맑은 예의', el: '목', feel: ['soft'], g: ['girl'], eng: true, score: 87 },
+    { n: '서준', hj: '準', hjMean: '법도 준', mean: '높이 뜻을 세움', el: '토', feel: ['solid'], g: ['boy'], eng: true, score: 76 },
+    { n: '서윤', hj: '潤', hjMean: '윤택할 윤', mean: '이끌어 주는 사람', el: '수', feel: ['soft'], g: ['neutral'], eng: true, score: 82 },
+    { n: '서진', hj: '眞', hjMean: '참 진', mean: '나아가는 힘', el: '화', feel: ['solid'], g: ['boy'], eng: true, score: 74 },
+    { n: '서안', hj: '安', hjMean: '편안 안', mean: '편안함', el: '토', feel: ['soft'], g: ['girl'], eng: false, score: 69 },
+    { n: '서율', hj: '律', hjMean: '법도 율', mean: '법도·가락', el: '목', feel: ['chic'], g: ['neutral'], eng: true, score: 85 },
+    { n: '서담', hj: '潭', hjMean: '못 담', mean: '맑은 이야기', el: '수', feel: ['soft'], g: ['neutral'], eng: false, score: 73 },
+    { n: '서겸', hj: '謙', hjMean: '겸손할 겸', mean: '겸손한 마음', el: '금', feel: ['solid'], g: ['boy'], eng: false, score: 80 },
+    { n: '서린', hj: '潾', hjMean: '맑을 린', mean: '맑은 물결', el: '수', feel: ['soft'], g: ['girl'], eng: true, score: 79 },
+    { n: '서온', hj: '溫', hjMean: '따뜻할 온', mean: '온전함', el: '화', feel: ['soft'], g: ['neutral'], eng: true, score: 72 },
+    { n: '서우빈', hj: '宇彬', hjMean: '집 우 · 빛날 빈', mean: '빛나는 손님', el: '금', feel: ['chic'], g: ['boy'], eng: false, score: 77 },
+    { n: '서채원', hj: '彩媛', hjMean: '빛깔 채 · 아리따울 원', mean: '빛깔 있는 근원', el: '목', feel: ['soft'], g: ['girl'], eng: true, score: 89 },
+    { n: '서태오', hj: '泰旿', hjMean: '클 태 · 밝을 오', mean: '큰 다섯 기운', el: '토', feel: ['solid'], g: ['boy'], eng: false, score: 75 },
+    { n: '서나윤', hj: '娜潤', hjMean: '아리따울 나 · 윤택할 윤', mean: '고운 이끌림', el: '수', feel: ['soft'], g: ['girl'], eng: false, score: 84 },
+    { n: '서현우', hj: '賢宇', hjMean: '어질 현 · 집 우', mean: '너른 집', el: '토', feel: ['solid'], g: ['boy'], eng: false, score: 82 },
+    { n: '서유나', hj: '柔娜', hjMean: '부드러울 유 · 아리따울 나', mean: '부드러운 사람', el: '화', feel: ['chic', 'soft'], g: ['girl'], eng: true, score: 86 },
+    { n: '서담우', hj: '潭宇', hjMean: '못 담 · 집 우', mean: '이야기를 담는 사람', el: '수', feel: ['solid'], g: ['boy'], eng: false, score: 78 },
+    { n: '서아영', hj: '娥榮', hjMean: '아름다울 아 · 영화 영', mean: '맑게 빛남', el: '목', feel: ['soft'], g: ['girl'], eng: true, score: 83 }
   ];
   const KIN = { '지후': 1, '예린': 1, '준': 1, '현우': 1 };
   const AWKWARD = { '안': 1, '온': 1, '윤': 1 };
+
+  /* ---------- 작명: 가족 사주(아빠·엄마·아이) ---------- */
+  const FAM_META = {
+    dad: { label: '아빠', kr: 'famDadKr', hj: 'famDadHj', date: 'famDadDate', time: 'famDadTime', cal: 'famDadCal', sum: 'famDadSum' },
+    mom: { label: '엄마', kr: 'famMomKr', hj: 'famMomHj', date: 'famMomDate', time: 'famMomTime', cal: 'famMomCal', sum: 'famMomSum' },
+    kid: { label: '아이', date: 'famKidDate', time: 'famKidTime', cal: 'famKidCal', sum: 'famKidSum' }
+  };
+  const family = {
+    dad: { kr: '', hj: '', y: 1980, m: 6, d: 29, h: 17, mi: 25, lunar: false, touched: false },
+    mom: { kr: '', hj: '', y: 1985, m: 4, d: 12, h: 8, mi: 30, lunar: false, touched: false },
+    kid: { gender: 'boy', y: 2026, m: 11, d: 30, h: 12, mi: 0, lunar: false, set: false }
+  };
+  let familyMode = false;
+  let familyNeed = null;
+
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function dateVal(p) { return p.y + '-' + pad2(p.m) + '-' + pad2(p.d); }
+  function timeVal(p) { return pad2(p.h) + ':' + pad2(p.mi); }
+
+  function sajuOfPerson(p) {
+    return S.compute({ year: p.y, month: p.m, day: p.d, hour: p.h, minute: p.mi, lunar: !!p.lunar, gender: p.gender || 'male' });
+  }
+
+  let famCacheKey = '', famCacheVal = null;
+  function familyMembers() {
+    const key = JSON.stringify([family.dad, family.mom, family.kid]);
+    if (famCacheVal && key === famCacheKey) return famCacheVal;
+    const out = [];
+    if (family.dad.kr) out.push({ key: 'dad', label: '아빠', r: sajuOfPerson(family.dad), weight: 1 });
+    if (family.mom.kr) out.push({ key: 'mom', label: '엄마', r: sajuOfPerson(family.mom), weight: 1 });
+    if (family.kid.set) out.push({ key: 'kid', label: '아이', r: sajuOfPerson(family.kid), weight: 2 });
+    famCacheKey = key; famCacheVal = out;
+    return out;
+  }
+
+  function familyNeeds() {
+    const ms = familyMembers();
+    const totals = {};
+    S.EL.forEach(function (e) {
+      totals[e] = ms.reduce(function (sum, m) { return sum + m.r.counts[e] * m.weight; }, 0);
+    });
+    const kidMem = ms.filter(function (m) { return m.key === 'kid'; })[0];
+    const kidBo = kidMem ? kidMem.r.bochan : null;
+    const order = S.EL.slice().sort(function (a, b) {
+      return totals[a] - totals[b] || (b === kidBo ? 1 : 0) - (a === kidBo ? 1 : 0);
+    });
+    return { members: ms, totals: totals, el: order[0] };
+  }
+
+  function needElement() {
+    if (familyMode && familyNeed) return familyNeed;
+    return (CUR && CUR.me) ? CUR.me.bochan : '목';
+  }
+
+  function famSumText(p, extra) {
+    if (!p.kr && !extra) return '정보 없음';
+    return (extra ? extra + ' · ' : '') + p.y + '.' + pad2(p.m) + '.' + pad2(p.d) + ' ' + timeVal(p) + (p.lunar ? ' 음력' : ' 양력');
+  }
+
+  function syncFamilyFromMe() {
+    const nm = (state.name || '').trim();
+    const b = state.birth;
+    const k = state.gender === 'female' ? 'mom' : 'dad';
+    const p = family[k];
+    // 성별을 바꾸면 반대쪽에 자동으로 들어갔던 '나' 정보는 비운다
+    const other = family[k === 'dad' ? 'mom' : 'dad'];
+    if (!other.touched && other.auto) { other.kr = ''; other.hj = ''; other.noHj = false; other.auto = false; }
+    if (p.touched) return;
+    p.auto = true;
+    p.kr = nm;
+    const hjInput = (state.hanjaName || '').trim();
+    p.noHj = !!state.noHanja;
+    p.hj = p.noHj ? '' : (hjInput || (nm ? ((SURNAME_HANJA[nm.charAt(0)] || '') + nm.slice(1)) : ''));
+    p.y = b.y; p.m = b.m; p.d = b.d; p.h = b.h; p.mi = b.mi; p.lunar = !!b.lunar;
+  }
+
+  function syncFamilyInputs() {
+    ['dad', 'mom'].forEach(function (k) {
+      const m = FAM_META[k], p = family[k];
+      const kr = document.getElementById(m.kr), hj = document.getElementById(m.hj);
+      const d = document.getElementById(m.date), t = document.getElementById(m.time);
+      if (kr && document.activeElement !== kr) kr.value = p.kr || '';
+      if (hj && document.activeElement !== hj) hj.value = p.hj || '';
+      if (hj) { hj.disabled = !!p.noHj; hj.placeholder = p.noHj ? '한문 이름 없음' : '예: 金하람'; }
+      const hjBox = hj ? hj.closest('.fam-field') : null;
+      if (hjBox) hjBox.classList.toggle('off', !!p.noHj);
+      if (d && d.value !== dateVal(p)) d.value = dateVal(p);
+      if (t && t.value !== timeVal(p)) t.value = timeVal(p);
+      const cal = document.getElementById(m.cal);
+      if (cal) $$('button', cal).forEach(function (b) { b.classList.toggle('on', (b.dataset.famcal === 'lunar') === !!p.lunar); });
+      const sum = document.getElementById(m.sum);
+      if (sum) sum.textContent = p.kr ? (p.kr + (p.hj ? ' ' + p.hj : '') + ' · ' + p.y + '.' + pad2(p.m) + '.' + pad2(p.d) + ' ' + timeVal(p) + (p.lunar ? ' 음력' : '')) : '정보 없음';
+    });
+    const kd = family.kid, km = FAM_META.kid;
+    const d = document.getElementById(km.date), t = document.getElementById(km.time);
+    if (d && kd.set && d.value !== dateVal(kd)) d.value = dateVal(kd);
+    if (t && kd.set && t.value !== timeVal(kd)) t.value = timeVal(kd);
+    const cal = document.getElementById(km.cal);
+    if (cal) $$('button', cal).forEach(function (b) { b.classList.toggle('on', (b.dataset.famcal === 'lunar') === !!kd.lunar); });
+    const gs = document.getElementById('famKidGender');
+    if (gs) $$('button', gs).forEach(function (b) { b.classList.toggle('on', b.dataset.famgender === (kd.gender || 'boy')); });
+    const sum = document.getElementById(km.sum);
+    if (sum) sum.textContent = kd.set
+      ? (kd.gender === 'girl' ? '여아' : '남아') + ' · ' + kd.y + '.' + pad2(kd.m) + '.' + pad2(kd.d) + ' ' + timeVal(kd) + (kd.lunar ? ' 음력' : '')
+      : '생년월일을 넣어 주세요';
+  }
+
+  function readFamilyField(key, markTouched) {
+    const m = FAM_META[key], p = family[key];
+    const kr = m.kr ? document.getElementById(m.kr) : null;
+    const hj = m.hj ? document.getElementById(m.hj) : null;
+    const d = document.getElementById(m.date), t = document.getElementById(m.time);
+    if (kr) { p.kr = kr.value.trim(); if (markTouched) { p.touched = true; p.auto = false; } }
+    if (hj) { p.hj = hj.value.trim(); if (p.hj) p.noHj = false; }
+    if (d && d.value) { const a = d.value.split('-').map(Number); p.y = a[0]; p.m = a[1]; p.d = a[2]; if (key === 'kid') p.set = true; }
+    if (t && t.value) { const a = t.value.split(':').map(Number); p.h = a[0]; p.mi = a[1]; }
+    const cal = document.getElementById(m.cal);
+    const on = cal ? cal.querySelector('button.on') : null;
+    if (on) p.lunar = on.dataset.famcal === 'lunar';
+    const gs = document.getElementById('famKidGender');
+    const gOn = gs ? gs.querySelector('button.on') : null;
+    if (key === 'kid' && gOn) p.gender = gOn.dataset.famgender;
+    syncFamilyInputs();
+  }
+
+  function familyBasis(c, ms) {
+    const who = ms.filter(function (m) { return m.r.bochan === c.el; });
+    if (who.length) {
+      return who.map(function (m) { return m.label; }).join('·') + '의 부족한 ' +
+        josa(c.el + '(' + S.EL_HANJA[c.el] + ')', '을를') + ' 채웁니다';
+    }
+    return familyMode ? '가족 기운과 무난하게 어울립니다' : '가족의 빈자리와는 겹치지 않는 결입니다';
+  }
+
+  function applyFamily() {
+    readFamilyField('dad'); readFamilyField('mom'); readFamilyField('kid');
+    const kd = family.kid;
+    if (!kd.set || !kd.y || !kd.m || !kd.d) { pToast('아이 생년월일을 먼저 넣어 주세요'); return; }
+    if (kd.y < 1930 || kd.y > 2040) { pToast('1930~2040년 사이로 넣어 주세요'); return; }
+    const fn = familyNeeds();
+    familyMode = true;
+    familyNeed = fn.el;
+    renderNames(CUR ? CUR.me : null);
+    const bits = S.EL.map(function (e) { return e + ' ' + fn.totals[e]; }).join(' · ');
+    const names = fn.members.map(function (m) { return m.label; }).join('·');
+    const fr = document.getElementById('famResult');
+    if (fr) fr.textContent = names + ' ' + fn.members.length + '명 사주를 합산했을 때 가장 얇은 기운은 ' +
+      fn.el + '(' + S.EL_HANJA[fn.el] + ')입니다 (' + bits + '). 이 기운을 채우는 이름을 위로 올렸어요.';
+    pToast('가족 기운으로 이름을 다시 골랐어요');
+  }
 
   const nameFilters = {
     dolrim: false, kin: true, surname: true,
@@ -2534,7 +2863,7 @@ window.SAJU = (function () {
   let nameRendered = false;
 
   function candidateList(r) {
-    const bo = (CUR && CUR.me) ? CUR.me.bochan : '목';
+    const bo = needElement();
     return NAME_POOL.map(function (c) {
       const syl = c.n.length - 1;                 // 성 제외
       const score = Math.min(99, Math.round(c.score * 0.86) + (c.el === bo ? 20 : 0) + (nameReaction[c.n] === 'like' ? 5 : nameReaction[c.n] === 'nope' ? -8 : 0));
@@ -2543,7 +2872,7 @@ window.SAJU = (function () {
   }
 
   function filterNames(r) {
-    const bo = r ? r.bochan : '목';
+    const bo = needElement();
     return candidateList(r).filter(function (c) {
       if (nameFilters.dolrim && c.dol) return false;
       if (nameFilters.kin && KIN[c.given]) return false;
@@ -2563,17 +2892,22 @@ window.SAJU = (function () {
     const list = document.getElementById('nameList');
     if (!list) return;
     const rows = filterNames(r);
-    const bo = r ? r.bochan : '목';
+    const bo = needElement();
+    const famCtx = familyMembers();
+    const surHj = SURNAME_HANJA[surnameOf()] || '';
     const et = document.getElementById('elemTag');
-    if (et) et.textContent = '현재 ' + bo + '(' + S.EL_HANJA[bo] + ')';
+    if (et) et.textContent = (familyMode ? '가족 ' : '현재 ') + bo + '(' + S.EL_HANJA[bo] + ')';
     const prem = document.getElementById('premLine');
-    if (prem) prem.textContent = '사주 적합도 ' + (rows[0] ? rows[0].adj : 92) + '점 · 부족한 ' + bo + '(' + S.EL_HANJA[bo] +
-      ') 보강 · 소리와 뜻, 획수까지 한 장으로 정리한 편지 형식의 리포트입니다.';
+    if (prem) prem.textContent = '사주 적합도 ' + (rows[0] ? rows[0].adj : 92) + '점 · ' + (familyMode ? '가족에게 필요한 ' : '부족한 ') + bo + '(' + S.EL_HANJA[bo] +
+      ') 보강 · 한자 뜻과 획수까지 한 장으로 정리한 편지 형식의 리포트입니다.';
     list.innerHTML = rows.length ? rows.map(function (c) {
       return '<div class="name-card" data-name="' + c.n + '">' +
         '<div style="flex:1;min-width:0"><div class="nm">' + fullNameOf(c.given) +
+        ' <span class="nm-hj">(' + surHj + (c.hj || '') + ')</span>' +
         (c.boost ? ' <span style="font-size:11.5px;color:#6EE7B7;font-weight:700">+' + bo + '</span>' : '') + '</div>' +
-        '<div class="mean">' + c.mean + ' · 발음오행 ' + c.el + ' · 사주 적합 ' + c.adj + '</div></div>' +
+        '<div class="nm-hjmean">' + (c.hjMean ? c.hjMean + ' — ' : '') + c.mean + '</div>' +
+        '<div class="mean">발음오행 ' + c.el + ' · 사주 적합 ' + c.adj + '</div>' +
+        '<div class="name-basis">' + familyBasis(c, famCtx) + '</div></div>' +
         '<div class="reacts">' +
         '<button class="react like' + (nameReaction[c.n] === 'like' ? ' on' : '') + '" data-act="like" aria-label="좋아요"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.4-7-9.3A4 4 0 0112 7.6 4 4 0 0119 10.7c0 4.9-7 9.3-7 9.3z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></button>' +
         '<button class="react nope' + (nameReaction[c.n] === 'nope' ? ' on' : '') + '" data-act="nope" aria-label="싫어요"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>' +
@@ -2732,7 +3066,8 @@ window.SAJU = (function () {
   /* ---------- 작명 리포트(현재 사주 기준) ---------- */
   function reportHTML() {
     const r = (typeof CUR !== 'undefined' && CUR) ? CUR.me : null;
-    const bo = r ? r.bochan : '목';
+    const bo = needElement();
+    const needLabel = familyMode ? '가족에게 필요한' : '부족한';
     const bi = S.ELEM[bo];
     const elTag = bo + '(' + S.EL_HANJA[bo] + ')';
     const cands = (r && typeof filterNames === 'function') ? filterNames(r) : [];
@@ -2746,14 +3081,14 @@ window.SAJU = (function () {
       <button class="close" data-close aria-label="닫기"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
       <div class="kicker" style="letter-spacing:.16em;color:#FCD34D">Premium Report · 미리보기 1장</div>
       <h4 style="margin-top:8px">${fullNameOf(given)} · 작명 리포트</h4>
-      <p style="margin:6px 0 14px;font-size:14px;color:#8DA0B8">사주 적합 ${score}점 · 발음오행 ${top.el} · 부족 ${elTag} 보강</p>
+      <p style="margin:6px 0 14px;font-size:14px;color:#8DA0B8">사주 적합 ${score}점 · 발음오행 ${top.el} · ${needLabel} ${elTag} 보강</p>
       <div class="rep-line"><span>사주 적합도</span><b>${score} / 100 (${score >= 90 ? '매우 좋음' : score >= 82 ? '좋음' : '무난함'})</b></div>
-      <div class="rep-line"><span>부족한 ${elTag} 보완</span><b>${given} · ${top.el} 계열</b></div>
+      <div class="rep-line"><span>${needLabel} ${elTag} 보완</span><b>${given}${top.hj ? ' (' + surHjOf() + top.hj + ')' : ''} · ${top.el} 계열</b></div>
       <div class="rep-line"><span>발음오행</span><b>${surnameOf()} → ${given}(${top.el})</b></div>
       <div class="rep-line"><span>보완 수호신</span><b>${boName} · ${bo} ${boCnt}개</b></div>
       <div style="margin-top:16px;padding:14px;border-radius:14px;background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.2)">
         <div style="font-size:13px;letter-spacing:.14em;color:#FCD34D;font-weight:800">조부모님께 드리는 한 장</div>
-        <p style="margin:8px 0 0;font-size:14px;line-height:1.8;color:#D8C8A8">“어머님, 이 이름은 아이 사주에 부족한 ${josa(elTag, '을를')} 채워 주는 이름입니다. ${letter}, ${given}${hasJong(given) ? '이라는' : '라는'} 이름으로 불러 주세요.”</p>
+        <p style="margin:8px 0 0;font-size:14px;line-height:1.8;color:#D8C8A8">“어머님, 이 이름은 아이 사주에 ${needLabel} ${josa(elTag, '을를')} 채워 주는 이름입니다. ${letter}, ${given}${hasJong(given) ? '이라는' : '라는'} 이름으로 불러 주세요.”</p>
       </div>
       <button class="btn btn-primary" style="margin-top:16px" data-close>리포트 전체 보기</button>
     `;
