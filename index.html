@@ -120,6 +120,41 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
 .hj-none.on{color:#C7F4E2;background:rgba(16,185,129,.10);border-color:rgba(16,185,129,.32)}
 .hj-none.on .tk{background:var(--emerald);border-color:transparent}
 .hj-none.on .tk svg{opacity:1}
+/* ---- 한문 이름: 글자별 한자 셀렉트 ---- */
+.hj-pick{margin-top:2px;padding:11px;border-radius:15px;background:#0C1424;border:1px solid var(--line2);transition:opacity .2s ease}
+.hj-pick.off{opacity:.42}
+.hj-pick-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.hj-pick-l{font-size:13px;color:#8DA0B8;font-weight:700;letter-spacing:.01em}
+.hj-pick-l .hj-opt{font-size:11px;font-weight:800;color:#64748B;border:1px solid var(--line2);border-radius:999px;padding:1px 6px;margin-left:5px;vertical-align:1px}
+.hj-out{font-family:var(--serif);font-size:15px;font-weight:700;color:#5E7189;letter-spacing:.08em}
+.hj-out.on{color:var(--gold2)}
+.hj-row{display:flex;gap:7px}
+.hj-cell{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:3px}
+.hj-syl{font-size:11.5px;color:#7E90A6;text-align:center;letter-spacing:.04em;font-weight:700}
+.hj-sel{width:100%;min-width:0;height:46px;padding:0 22px 0 8px;border-radius:11px;border:1px solid var(--line);
+  background:#0A1120;color:#F3E2BE;font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:.02em;
+  text-align:center;text-align-last:center;outline:none;-webkit-appearance:none;appearance:none;cursor:pointer;color-scheme:dark;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6' viewBox='0 0 10 6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23F59E0B' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 8px center}
+.hj-sel:focus{border-color:rgba(245,158,11,.55);box-shadow:0 0 0 3px rgba(245,158,11,.12)}
+.hj-sel:disabled{opacity:.55;cursor:default}
+.hj-sel option{font-family:var(--sans);font-size:15px;font-weight:600;background:#0F172A;color:#EAF0F9;text-align:left}
+.hj-hint{margin:8px 1px 0;font-size:12px;line-height:1.55;color:#7E90A6}
+.hj-empty{display:block;padding:11px 2px;font-size:12.5px;color:#7E90A6}
+.hj-custom-row{display:flex;align-items:center;gap:7px;margin-top:8px;padding:7px 9px;border-radius:11px;background:#0A1120;border:1px solid rgba(245,158,11,.28)}
+.hj-custom-row[hidden]{display:none}
+.hj-custom-l{font-size:12px;color:#C7D2E0;font-weight:700;flex:0 0 auto}
+.hj-custom-row input{flex:1 1 auto;min-width:0;height:34px;border:0;background:transparent;color:#FCD34D;
+  font-family:var(--serif);font-size:18px;font-weight:700;text-align:center;outline:none}
+.hj-custom-row input::placeholder{color:#5E7189;font-family:var(--sans);font-size:13px;font-weight:600}
+.hj-custom-h{font-size:11px;color:#64748B;flex:0 0 auto}
+.fam-hj{margin-top:8px}
+.fam-hj.off{opacity:.55}
+.fam-hj-l{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;color:#8DA0B8;margin:0 2px 4px}
+.fam-hj-l .hj-out{font-size:13px;letter-spacing:.04em}
+.hj-row--sm .hj-sel{height:40px;font-size:17px;border-radius:10px}
+.hj-row--sm .hj-syl{font-size:11px}
+.hj-row--sm+.hj-hint{font-size:11px;margin-top:6px;line-height:1.45}
 .face.off{opacity:.55}
 .face.off input{color:#7E90A6;-webkit-text-fill-color:#7E90A6}
 .partner-card{cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -174,6 +209,16 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
 .fam-seg button.on{background:rgba(245,158,11,.16);color:var(--gold2)}
 .fam-result{margin:10px 0 0;font-size:12.5px;line-height:1.6;color:#9FE6C9}
 .nm-hj{font-size:13px;color:#8DA0B8;font-weight:600;letter-spacing:0}
+/* 후보 카드 한자 조합 셀렉트 */
+.nm-hjpick{display:flex;align-items:center;gap:1px;margin-top:5px}
+.nm-hjfix{font-family:var(--serif);font-size:13.5px;color:#8DA0B8;font-weight:700;letter-spacing:.03em;flex:0 0 auto}
+.nm-hjsel{min-width:0;max-width:148px;height:30px;padding:0 19px 0 6px;border-radius:9px;border:1px solid rgba(245,158,11,.30);
+  background:rgba(245,158,11,.10);color:#FCD34D;font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:.06em;
+  outline:none;-webkit-appearance:none;appearance:none;cursor:pointer;color-scheme:dark;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6' viewBox='0 0 10 6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23FCD34D' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 6px center}
+.nm-hjsel:focus{border-color:rgba(245,158,11,.62);box-shadow:0 0 0 3px rgba(245,158,11,.12)}
+.nm-hjsel option{font-family:var(--sans);font-size:14px;font-weight:600;background:#0F172A;color:#EAF0F9;text-align:left}
 .nm-hjmean{font-size:13px;color:#9FB0C4;margin-top:2px}
 .name-basis{margin-top:4px;font-size:12.5px;color:#6EE7B7;line-height:1.45}
 .seg{display:flex;gap:4px;background:#0A1120;border:1px solid var(--line);border-radius:11px;padding:3px}
@@ -673,7 +718,7 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
                 <button data-cal="lunar">음력</button>
               </div>
             </div>
-            <div class="form-row" style="margin-bottom:10px;grid-template-columns:1fr 1fr">
+            <div class="form-row" style="margin-bottom:10px;grid-template-columns:1fr">
               <div class="field">
                 <label for="userName">이름 (한글)</label>
                 <label class="face face-text" for="userName">
@@ -682,15 +727,22 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.4" stroke="#EAF0F9" stroke-width="1.7"/><path d="M5.5 20c.6-4 3.3-6 6.5-6s5.9 2 6.5 6" stroke="#EAF0F9" stroke-width="1.7" stroke-linecap="round"/></svg>
                 </label>
               </div>
-              <div class="field">
-                <label for="userHanja">한문 이름 (선택)</label>
-                <label class="face face-text" for="userHanja" id="userHanjaBox">
-                  <input id="userHanja" type="text" value="" placeholder="예: 徐在伊" aria-label="한문 이름"
-                    maxlength="10" autocomplete="off" enterkeyhint="done" spellcheck="false">
-                </label>
-              </div>
             </div>
-            <div style="display:flex;justify-content:flex-end;margin:-2px 0 2px">
+            <div class="hj-pick" id="userHjPick">
+              <div class="hj-pick-head">
+                <span class="hj-pick-l">한문 이름 <span class="hj-opt">선택</span></span>
+                <span class="hj-out" id="userHjOut">한자 미선택</span>
+              </div>
+              <div class="hj-row" id="userHjRow" role="group" aria-label="글자별 한자 선택"></div>
+              <div class="hj-custom-row" id="userHjCustomRow" hidden>
+                <span class="hj-custom-l" id="userHjCustomSyl">한자</span>
+                <input id="userHjCustom" type="text" maxlength="1" placeholder="한자 1글자" aria-label="한자 직접 입력" autocomplete="off" spellcheck="false">
+                <span class="hj-custom-h">1글자</span>
+              </div>
+              <p class="hj-hint" id="userHjMeaning">한글 이름을 넣으면 글자마다 한자를 고를 수 있어요.</p>
+              <input id="userHanja" type="hidden" value="" aria-label="한문 이름">
+            </div>
+            <div style="display:flex;justify-content:flex-end;margin:6px 0 2px">
               <button type="button" class="hj-none" id="userHanjaNone" aria-pressed="false">
                 <span class="tk"><svg width="8" height="8" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#04231A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 한문 이름 없음
@@ -1071,9 +1123,20 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
 
             <div class="fam-block">
               <div class="fam-head"><span class="fam-badge">아빠</span><span class="fam-sum" id="famDadSum">정보 없음</span></div>
-              <div class="fam-row2">
+              <div class="fam-row2" style="grid-template-columns:1fr">
                 <label class="fam-field"><span>한글 이름</span><input id="famDadKr" type="text" placeholder="서제이" maxlength="12" autocomplete="off" spellcheck="false"></label>
-                <label class="fam-field"><span>한자 이름</span><input id="famDadHj" type="text" placeholder="徐제이" maxlength="12" autocomplete="off" spellcheck="false"></label>
+              </div>
+              <div class="fam-hj" id="famDadHjWrap">
+                <div class="fam-hj-l"><span>한자 이름</span><span class="hj-out" id="famDadHjOut">한자 미선택</span></div>
+                <div class="hj-row hj-row--sm" id="famDadHjRow" role="group" aria-label="아빠 한자 이름 글자별 선택"></div>
+                <p class="hj-hint" id="famDadHjHint">한글 이름을 넣으면 글자마다 한자를 고를 수 있어요.</p>
+                <input id="famDadHj" type="hidden" value="">
+              </div>
+              <div style="display:flex;justify-content:flex-end;margin-top:7px">
+                <button type="button" class="hj-none" id="famDadHjNone" aria-pressed="false">
+                  <span class="tk"><svg width="8" height="8" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#04231A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  한문 이름 없음
+                </button>
               </div>
               <div class="fam-row2">
                 <label class="fam-field"><span>생년월일</span><input id="famDadDate" type="date" aria-label="아빠 생년월일"></label>
@@ -1084,9 +1147,20 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
 
             <div class="fam-block">
               <div class="fam-head"><span class="fam-badge" style="background:linear-gradient(135deg,#FCA5A5,#F472B6)">엄마</span><span class="fam-sum" id="famMomSum">정보 없음</span></div>
-              <div class="fam-row2">
+              <div class="fam-row2" style="grid-template-columns:1fr">
                 <label class="fam-field"><span>한글 이름</span><input id="famMomKr" type="text" placeholder="김하람" maxlength="12" autocomplete="off" spellcheck="false"></label>
-                <label class="fam-field"><span>한자 이름</span><input id="famMomHj" type="text" placeholder="金하람" maxlength="12" autocomplete="off" spellcheck="false"></label>
+              </div>
+              <div class="fam-hj" id="famMomHjWrap">
+                <div class="fam-hj-l"><span>한자 이름</span><span class="hj-out" id="famMomHjOut">한자 미선택</span></div>
+                <div class="hj-row hj-row--sm" id="famMomHjRow" role="group" aria-label="엄마 한자 이름 글자별 선택"></div>
+                <p class="hj-hint" id="famMomHjHint">한글 이름을 넣으면 글자마다 한자를 고를 수 있어요.</p>
+                <input id="famMomHj" type="hidden" value="">
+              </div>
+              <div style="display:flex;justify-content:flex-end;margin-top:7px">
+                <button type="button" class="hj-none" id="famMomHjNone" aria-pressed="false">
+                  <span class="tk"><svg width="8" height="8" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#04231A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  한문 이름 없음
+                </button>
               </div>
               <div class="fam-row2">
                 <label class="fam-field"><span>생년월일</span><input id="famMomDate" type="date" aria-label="엄마 생년월일"></label>
@@ -2279,6 +2353,523 @@ window.SAJU = (function () {
     if (use) use.setAttribute('href', '#' + S.ELEM[r.bochan].icon);
   }
 
+  /* ============================================================
+     한문 이름 — 글자별 한자 셀렉트 (온보딩 · 작명 가족 · 후보 카드)
+     ============================================================ */
+  const HANJA_RAW = {
+    '가':'佳 아름다울 가|嘉 아름다울 가|可 옳을 가|家 집 가|珈 패옥 가',
+    '각':'珏 쌍옥 각|覺 깨달을 각|角 뿔 각',
+    '간':'侃 강직할 간|幹 줄기 간|簡 간략할 간|墾 김맬 간',
+    '갈':'葛 칡 갈',
+    '감':'感 느낄 감|甘 달 감|鑑 거울 감|減 덜 감',
+    '강':'康 편안할 강|剛 굳셀 강|江 강 강|強 굳셀 강|岡 산등성이 강|綱 벼리 강|崗 산등성이 강',
+    '개':'開 열 개|凱 개선할 개|介 낄 개|鎧 갑옷 개',
+    '건':'建 세울 건|健 굳셀 건|乾 하늘 건|虔 공경할 건|鍵 열쇠 건',
+    '결':'結 맺을 결|潔 깨끗할 결|決 결단할 결|缺 이지러질 결',
+    '겸':'謙 겸손할 겸|兼 겸할 겸|鎌 낫 겸',
+    '경':'景 볕 경|京 서울 경|慶 경사 경|敬 공경할 경|卿 벼슬 경|璟 옥빛 경|耿 빛날 경|庚 별 경|徑 지름길 경',
+    '계':'桂 계수나무 계|溪 시내 계|繼 이을 계|啓 열 계|階 섬돌 계|季 끝 계',
+    '고':'高 높을 고|固 굳을 고|古 옛 고|故 연고 고|皐 언덕 고|顧 돌아볼 고',
+    '곡':'曲 굽을 곡|谷 골 곡|穀 곡식 곡',
+    '곽':'郭 성 곽',
+    '공':'孔 구멍 공|公 공평할 공|工 장인 공|恭 공손할 공|共 함께 공|功 공 공',
+    '과':'科 과목 과|果 열매 과|寡 적을 과|課 공부할 과',
+    '관':'寬 너그러울 관|官 벼슬 관|冠 갓 관|觀 볼 관|貫 꿸 관|館 집 관',
+    '광':'光 빛 광|廣 넓을 광|珖 옥이름 광|匡 바를 광|鑛 쇳돌 광',
+    '교':'敎 가르칠 교|喬 높을 교|皎 흴 교|橋 다리 교|郊 들 교',
+    '구':'九 아홉 구|具 갖출 구|球 공 구|求 구할 구|丘 언덕 구|龜 거북 구|構 얽을 구|句 글귀 구',
+    '국':'國 나라 국|菊 국화 국|鞠 국궁 국|局 판 국',
+    '군':'君 임금 군|軍 군사 군|群 무리 군|郡 고을 군',
+    '궁':'宮 궁궐 궁|弓 활 궁|窮 다할 궁',
+    '권':'權 권세 권|勸 권할 권|拳 주먹 권|卷 책 권',
+    '귀':'貴 귀할 귀|歸 돌아갈 귀|鬼 귀신 귀',
+    '규':'圭 홀 규|奎 별 규|珪 서옥 규|規 법 규|揆 헤아릴 규|糾 얽을 규',
+    '균':'均 고를 균|菌 버섯 균|鈞 무거울 균|勻 고를 균',
+    '극':'極 다할 극|克 이길 극|劇 심할 극|隙 틈 극',
+    '근':'根 뿌리 근|勤 부지런할 근|槿 무궁화 근|斤 도끼 근|謹 삼갈 근',
+    '금':'金 쇠 금|錦 비단 금|琴 거문고 금|今 이제 금|擒 사로잡을 금',
+    '기':'基 터 기|起 일어날 기|琪 아름다운 옥 기|期 기약 기|紀 벼리 기|奇 기이할 기|氣 기운 기|箕 키 기',
+    '길':'吉 길할 길|佶 헌걸찰 길',
+    '김':'金 성 김',
+    '나':'娜 아리따울 나|那 어찌 나|奈 어찌 나|拏 잡을 나',
+    '난':'蘭 난초 난|暖 따뜻할 난|難 어려울 난|爛 빛날 난',
+    '남':'南 남녘 남|男 사내 남|楠 녹나무 남|湳 물이름 남',
+    '낭':'娘 아가씨 낭|廊 행랑 낭',
+    '내':'乃 이에 내|內 안 내|耐 견딜 내',
+    '녀':'女 계집 녀',
+    '년':'年 해 년',
+    '녕':'寧 편안할 녕|寗 편안할 녕',
+    '노':'魯 노나라 노|蘆 갈대 노|老 늙을 노|路 길 로|盧 성 로',
+    '녹':'綠 푸를 녹|鹿 사슴 녹|祿 복 녹|錄 기록할 녹',
+    '농':'農 농사 농|濃 짙을 농|弄 희롱할 농',
+    '뇌':'雷 우레 뇌|賴 의뢰할 뇌|腦 뇌 뇌',
+    '누':'樓 다락 누|淚 눈물 누|累 묶을 누',
+    '단':'丹 붉을 단|端 끝 단|旦 아침 단|檀 박달나무 단|團 둥글 단|單 홑 단|段 조각 단',
+    '달':'達 통달할 달',
+    '다':'多 많을 다',
+    '담':'潭 못 담|淡 맑을 담|擔 멜 담|談 말씀 담',
+    '당':'堂 집 당|唐 당나라 당|棠 해당화 당|黨 무리 당|糖 엿 당',
+    '대':'大 큰 대|代 대신할 대|戴 일 대|待 기다릴 대|對 대할 대|臺 대 대',
+    '덕':'德 큰 덕|悳 큰 덕',
+    '도':'道 길 도|都 도읍 도|度 법도 도|島 섬 도|桃 복숭아 도|圖 그림 도|導 인도할 도|到 이를 도|陶 질그릇 도',
+    '독':'篤 도타울 독|讀 읽을 독|督 감독할 독|獨 홀로 독',
+    '동':'東 동녘 동|動 움직일 동|桐 오동나무 동|洞 골 동|冬 겨울 동|董 감독할 동|棟 마룻대 동|銅 구리 동',
+    '두':'斗 말 두|杜 막을 두|頭 머리 두|豆 콩 두|竇 구멍 두',
+    '득':'得 얻을 득',
+    '등':'登 오를 등|藤 등나무 등|燈 등 등|騰 오를 등',
+    '라':'羅 벌일 라|螺 소라 라|蘿 무 라',
+    '란':'蘭 난초 란|亂 어지러울 란|爛 빛날 란|欄 난간 란',
+    '람':'藍 쪽 람|嵐 아지랑이 람|覽 볼 람|濫 넘칠 람',
+    '랑':'朗 밝을 랑|郞 사내 랑|浪 물결 랑|琅 옥소리 랑',
+    '래':'來 올 래|萊 명아주 래',
+    '려':'麗 고울 려|呂 성 려|旅 나그네 려|勵 힘쓸 려|黎 검을 려|儷 짝 려',
+    '련':'蓮 연꽃 련|連 이을 련|練 익힐 련|聯 잇닿을 련|璉 호련 련',
+    '렬':'烈 매울 렬|列 벌일 렬|洌 맑을 렬|裂 찢을 렬',
+    '령':'領 거느릴 령|玲 옥소리 령|令 하여금 령|靈 신령 령|嶺 고개 령|零 떨어질 령',
+    '로':'路 길 로|露 이슬 로|盧 성 로|老 늙을 로|勞 일할 로',
+    '록':'綠 푸를 록|鹿 사슴 록|祿 복 록|錄 기록할 록|麓 산기슭 록',
+    '론':'論 논할 론|崙 산이름 론',
+    '룡':'龍 용 룡',
+    '루':'樓 다락 루|縷 실 루|漏 샐 루',
+    '류':'柳 버들 류|流 흐를 류|劉 성 류|琉 유리 류|留 머무를 류|類 무리 류',
+    '륜':'倫 인륜 륜|輪 바퀴 륜|淪 빠질 륜',
+    '률':'律 법도 률|栗 밤 률|聿 붓 률',
+    '릉':'陵 언덕 릉|凌 능멸할 릉|菱 마름 릉',
+    '리':'李 오얏 리|理 다스릴 리|利 이로울 리|里 마을 리|莉 말리 리|璃 유리 리',
+    '린':'麟 기린 린|潾 맑을 린|璘 옥빛 린|燐 도깨비불 린',
+    '마':'馬 말 마|麻 삼 마|磨 갈 마|摩 갈 마|魔 마귀 마',
+    '만':'萬 일만 만|滿 찰 만|曼 길게 끌 만|慢 게으를 만|灣 물굽이 만',
+    '말':'末 끝 말|沫 물거품 말|襪 버선 말',
+    '매':'梅 매화 매|每 매양 매|買 살 매|賣 팔 매|妹 누이 매',
+    '맹':'孟 맏 맹|猛 사나울 맹|盟 맹세 맹|盲 소경 맹',
+    '명':'明 밝을 명|命 목숨 명|銘 새길 명|鳴 울 명|溟 바다 명|名 이름 명',
+    '모':'模 본보기 모|慕 사모할 모|牟 성 모|毛 털 모|募 모을 모|某 아무 모',
+    '목':'木 나무 목|穆 화할 목|牧 칠 목|目 눈 목|沐 머리감을 목',
+    '무':'武 호반 무|茂 무성할 무|務 힘쓸 무|無 없을 무|舞 춤출 무|戊 무성할 무',
+    '문':'文 글월 문|門 문 문|汶 물이름 문|雯 구름무늬 문|聞 들을 문',
+    '미':'美 아름다울 미|未 아닐 미|米 쌀 미|媚 아첨할 미|微 작을 미|彌 미륵 미',
+    '민':'民 백성 민|敏 민첩할 민|旻 하늘 민|珉 옥돌 민|玟 옥돌 민|憫 민망할 민',
+    '박':'朴 순박할 박|博 넓을 박|珀 호박 박|泊 머무를 박|拍 칠 박',
+    '반':'潘 성 반|半 반 반|班 나눌 반|盤 소반 반|返 돌아올 반',
+    '발':'發 필 발|鉢 바리때 발|拔 뽑을 발',
+    '방':'方 모 방|芳 향기 방|邦 나라 방|房 방 방|放 놓을 방|倣 본뜰 방',
+    '배':'裵 성 배|培 북돋울 배|倍 곱 배|配 짝 배|拜 절할 배|背 등 배',
+    '백':'白 흰 백|百 일백 백|伯 맏 백|柏 측백 백|帛 비단 백',
+    '번':'蕃 번성할 번|繁 번성할 번|煩 번거로울 번|飜 번역할 번',
+    '범':'範 법 범|凡 무릇 범|汎 넓을 범|犯 범할 범',
+    '벽':'碧 푸를 벽|璧 구슬 벽|壁 벽 벽|辟 임금 벽|癖 버릇 벽',
+    '변':'卞 성 변|邊 가 변|變 변할 변|辨 분별할 변|辯 말 잘할 변',
+    '별':'別 다를 별|瞥 언뜻 볼 별',
+    '병':'丙 남녘 병|炳 밝을 병|秉 잡을 병|兵 군사 병|昞 밝을 병|竝 나란히 병',
+    '보':'寶 보배 보|甫 클 보|普 넓을 보|保 지킬 보|步 걸음 보|輔 도울 보|補 기울 보|堡 작은 성 보',
+    '복':'福 복 복|復 돌아올 복|馥 향기 복|伏 엎드릴 복|服 옷 복',
+    '본':'本 근본 본',
+    '봉':'鳳 봉새 봉|奉 받들 봉|峰 봉우리 봉|烽 봉화 봉|逢 만날 봉',
+    '부':'富 부유할 부|夫 지아비 부|扶 도울 부|芙 연꽃 부|府 마을 부|敷 펼 부|賦 시 부',
+    '북':'北 북녘 북',
+    '분':'芬 향기 분|奮 떨칠 분|紛 어지러울 분|粉 가루 분|奔 달릴 분',
+    '불':'佛 부처 불|弗 아닐 불|拂 떨칠 불',
+    '비':'飛 날 비|妃 왕비 비|備 갖출 비|丕 클 비|斐 아름다울 비|悲 슬플 비',
+    '빈':'彬 빛날 빈|斌 빛날 빈|賓 손 빈|嬪 아내 빈|頻 자주 빈',
+    '빙':'氷 얼음 빙|聘 초빙할 빙|憑 기댈 빙',
+    '사':'思 생각 사|士 선비 사|史 역사 사|師 스승 사|社 모일 사|沙 모래 사|泗 물이름 사|四 넉 사|詞 말씀 사',
+    '산':'山 뫼 산|珊 산호 산|刪 깎을 산|產 낳을 산|傘 우산 산',
+    '삼':'三 석 삼|森 수풀 삼|蔘 인삼 삼',
+    '상':'相 서로 상|商 장사 상|尙 오히려 상|祥 상서 상|常 항상 상|湘 물이름 상|賞 상줄 상|像 모양 상|想 생각 상',
+    '색':'色 빛 색|索 찾을 색|塞 막을 색',
+    '생':'生 날 생|牲 짐승 생|笙 생황 생',
+    '서':'徐 천천히 할 서|西 서녘 서|瑞 상서로울 서|書 글 서|序 차례 서|舒 펼 서|曙 새벽 서|暑 더울 서|棲 깃들일 서',
+    '석':'石 돌 석|錫 주석 석|碩 클 석|惜 아낄 석|席 자리 석|奭 클 석|汐 조수 석|析 쪼갤 석',
+    '선':'善 착할 선|仙 신선 선|宣 베풀 선|鮮 고울 선|璇 옥 선|先 먼저 선|禪 선 선|嬋 고울 선',
+    '설':'雪 눈 설|薛 성 설|說 말씀 설|卨 설 설|楔 문지방 설',
+    '섬':'蟾 두꺼비 섬|纖 가늘 섬|殲 다할 섬',
+    '성':'成 이룰 성|星 별 성|城 성 성|誠 정성 성|聖 성인 성|晟 밝을 성|惺 깨달을 성|姓 성 성',
+    '세':'世 인간 세|洗 씻을 세|勢 형세 세|歲 해 세|細 가늘 세|稅 세금 세',
+    '소':'素 본디 소|昭 밝을 소|小 작을 소|所 바 소|蘇 성 소|沼 못 소|韶 풍류이름 소|笑 웃을 소|消 사라질 소',
+    '속':'束 묶을 속|續 이을 속|俗 풍속 속|粟 조 속',
+    '손':'孫 손자 손|損 덜 손|巽 부드러울 손',
+    '솔':'率 거느릴 솔',
+    '송':'宋 성 송|松 소나무 송|頌 기릴 송|誦 외울 송|送 보낼 송',
+    '수':'秀 빼어날 수|洙 물가 수|壽 목숨 수|守 지킬 수|水 물 수|修 닦을 수|穗 이삭 수|樹 나무 수|授 줄 수|首 머리 수',
+    '숙':'淑 맑을 숙|肅 엄숙할 숙|熟 익을 숙|塾 글방 숙|宿 잘 숙',
+    '순':'順 순할 순|純 순수할 순|淳 순박할 순|洵 참으로 순|荀 성 순|巡 돌 순',
+    '숭':'崇 높을 숭|嵩 높을 숭',
+    '승':'承 이을 승|勝 이길 승|昇 오를 승|丞 정승 승|陞 오를 승|繩 줄 승',
+    '시':'時 때 시|詩 시 시|施 베풀 시|始 비로소 시|是 이 시|蒔 모종낼 시|矢 살 시|匙 숟가락 시',
+    '식':'植 심을 식|識 알 식|湜 맑을 식|埴 찰흙 식|飾 꾸밀 식|息 쉴 식|食 먹을 식',
+    '신':'申 납 신|信 믿을 신|新 새 신|辛 매울 신|晨 새벽 신|愼 삼갈 신|伸 펼 신|神 귀신 신',
+    '실':'實 열매 실|室 집 실|失 잃을 실',
+    '심':'心 마음 심|沈 성 심|深 깊을 심|尋 찾을 심|沁 적실 심|審 살필 심',
+    '아':'雅 우아할 아|娥 아름다울 아|兒 아이 아|我 나 아|芽 싹 아|亞 버금 아|峨 높을 아',
+    '악':'岳 큰 산 악|樂 풍류 악|惡 미워할 악|嶽 큰 산 악',
+    '안':'安 편안 안|岸 언덕 안|顔 얼굴 안|案 책상 안|雁 기러기 안|按 누를 안',
+    '알':'謁 뵐 알|斡 돌 알|遏 막을 알',
+    '암':'巖 바위 암|岩 바위 암|暗 어두울 암|庵 암자 암',
+    '애':'愛 사랑 애|艾 쑥 애|哀 슬플 애|涯 물가 애',
+    '야':'夜 밤 야|野 들 야|也 잇기 야|冶 풀무 야|耶 어조사 야',
+    '약':'藥 약 약|約 맺을 약|若 같을 약|躍 뛸 약|弱 약할 약',
+    '양':'陽 볕 양|梁 들보 양|楊 버들 양|洋 큰바다 양|養 기를 양|讓 사양할 양|襄 도울 양|壤 흙 양',
+    '어':'魚 물고기 어|語 말씀 어|御 거느릴 어|漁 고기잡을 어|於 어조사 어',
+    '억':'億 억 억|憶 생각할 억|抑 누를 억',
+    '언':'彦 선비 언|言 말씀 언|焉 어찌 언|堰 둑 언|諺 속담 언',
+    '엄':'嚴 엄할 엄|儼 엄연할 엄|淹 담글 엄',
+    '여':'汝 너 여|呂 성 여|如 같을 여|余 나 여|麗 고울 여|與 줄 여|餘 남을 여|輿 수레 여',
+    '역':'亦 또 역|易 바꿀 역|奕 클 역|譯 번역할 역|役 부릴 역|驛 역 역',
+    '연':'延 늘일 연|蓮 연꽃 연|淵 못 연|燕 제비 연|娟 예쁠 연|姸 고울 연|演 펼 연|硏 갈 연',
+    '열':'烈 매울 열|悅 기쁠 열|熱 더울 열|閱 볼 열',
+    '염':'廉 청렴할 염|染 물들 염|炎 불꽃 염|琰 옥 염|髥 수염 염',
+    '엽':'葉 잎 엽|燁 빛날 엽|曄 빛날 엽',
+    '영':'英 꽃부리 영|永 길 영|榮 영화 영|映 비칠 영|瑛 옥빛 영|詠 읊을 영|瑩 맑을 영|穎 이삭 영|迎 맞을 영|影 그림자 영',
+    '예':'藝 재주 예|禮 예도 예|睿 슬기 예|預 미리 예|芮 성 예|譽 기릴 예|叡 슬기 예|豫 미리 예',
+    '오':'五 다섯 오|吳 성 오|悟 깨달을 오|梧 오동나무 오|午 낮 오|傲 거만할 오|誤 그를 오|旿 밝을 오',
+    '옥':'玉 구슬 옥|沃 기름질 옥|鈺 보배 옥|屋 집 옥',
+    '온':'溫 따뜻할 온|穩 평온할 온|瑥 사람이름 온',
+    '완':'完 완전할 완|玩 즐길 완|婉 아름다울 완|阮 성 완|緩 느릴 완',
+    '왕':'王 임금 왕|旺 왕성할 왕|往 갈 왕|汪 넓을 왕',
+    '요':'堯 요임금 요|耀 빛날 요|遙 멀 요|姚 성 요|繞 두를 요|邀 맞을 요',
+    '욕':'欲 바랄 욕|浴 목욕할 욕|慾 욕심 욕',
+    '욱':'旭 아침해 욱|煜 빛날 욱|勖 힘쓸 욱|郁 향기 욱',
+    '용':'龍 용 용|勇 날랠 용|容 얼굴 용|庸 쓸 용|瑢 옥소리 용|鎔 녹일 용|溶 녹을 용',
+    '우':'宇 집 우|雨 비 우|禹 성 우|友 벗 우|右 오른 우|祐 도울 우|佑 도울 우|遇 만날 우|羽 깃 우|牛 소 우',
+    '운':'雲 구름 운|運 옮길 운|芸 향풀 운|韻 운 운',
+    '울':'蔚 무성할 울|鬱 울창할 울',
+    '원':'元 으뜸 원|源 근원 원|願 원할 원|苑 동산 원|圓 둥글 원|媛 아리따울 원|遠 멀 원|原 언덕 원|援 도울 원',
+    '월':'月 달 월|越 넘을 월|玥 구슬 월|鉞 도끼 월',
+    '위':'韋 가죽 위|偉 클 위|威 위엄 위|衛 지킬 위|魏 성 위|瑋 옥 위|位 자리 위|慰 위로할 위',
+    '유':'柳 버들 유|有 있을 유|裕 넉넉할 유|柔 부드러울 유|由 말미암을 유|柚 유자 유|侑 권할 유|遺 남길 유|遊 놀 유|悠 멀 유|幽 그윽할 유',
+    '육':'陸 뭍 육|育 기를 육|昱 볕밝을 육|毓 기를 육',
+    '윤':'允 맏 윤|潤 윤택할 윤|胤 이을 윤|尹 성 윤|奫 물 깊을 윤',
+    '율':'律 법도 율|栗 밤 율|聿 붓 율',
+    '은':'恩 은혜 은|銀 은 은|殷 성 은|隱 숨을 은|垠 지경 은',
+    '을':'乙 새 을',
+    '음':'陰 그늘 음|音 소리 음|吟 읊을 음|蔭 그늘 음',
+    '응':'應 응할 응|膺 가슴 응|凝 엉길 응|鷹 매 응',
+    '의':'義 옳을 의|宜 마땅 의|懿 아름다울 의|儀 거동 의|意 뜻 의|誼 정 의|疑 의심할 의',
+    '이':'李 오얏 리|理 다스릴 리|利 이로울 리|伊 저 이|怡 기쁠 이|異 다를 이|二 두 이|珥 귀고리 이|頤 턱 이|夷 오랑캐 이|耳 귀 이',
+    '익':'益 더할 익|翼 날개 익|翊 도울 익|瀷 물이름 익|翌 다음날 익',
+    '인':'仁 어질 인|印 도장 인|寅 범 인|引 끌 인|認 알 인|忍 참을 인',
+    '일':'一 한 일|日 날 일|鎰 무게 일|溢 넘칠 일|佾 줄 일|逸 편안할 일',
+    '임':'林 수풀 임|任 맡길 임|壬 북방 임|琳 아름다운 옥 임|霖 장마 임|妊 아이밸 임',
+    '자':'子 아들 자|姿 모양 자|慈 사랑 자|紫 자줏빛 자|滋 불을 자|者 놈 자|恣 마음대로 자|字 글자 자',
+    '작':'作 지을 작|芍 함박꽃 작|爵 벼슬 작|昨 어제 작|雀 참새 작',
+    '잔':'殘 남을 잔|棧 사다리 잔|盞 잔 잔',
+    '잠':'潛 잠길 잠|岑 봉우리 잠|簪 비녀 잠',
+    '장':'長 긴 장|章 글 장|張 성 장|莊 엄숙할 장|場 마당 장|藏 감출 장|璋 홀 장|獎 권할 장|將 장수 장|壯 씩씩할 장',
+    '재':'在 있을 재|才 재주 재|材 재목 재|宰 다스릴 재|載 실을 재|財 재물 재|栽 심을 재|齋 재계할 재',
+    '전':'全 온전할 전|田 밭 전|典 법 전|展 펼 전|錢 돈 전|傳 전할 전|琠 옥 전|前 앞 전|電 번개 전',
+    '절':'節 마디 절|切 끊을 절|折 꺾을 절|絕 끊을 절',
+    '점':'點 점 점|漸 점점 점|占 점칠 점|店 가게 점',
+    '정':'正 바를 정|貞 곧을 정|政 정사 정|靜 고요할 정|廷 조정 정|晶 맑을 정|定 정할 정|亭 정자 정|禎 상서 정|鼎 솥 정|情 뜻 정|精 정할 정',
+    '제':'濟 건널 제|齊 가지런할 제|諸 모두 제|帝 임금 제|悌 공손할 제|制 지을 제|祭 제사 제|提 끌 제|題 제목 제|弟 아우 제|際 즈음 제',
+    '조':'趙 성 조|造 지을 조|祖 조상 조|朝 아침 조|調 고를 조|照 비칠 조|祚 복 조|條 가지 조|助 도울 조|鳥 새 조|潮 조수 조',
+    '족':'族 겨레 족|足 발 족|簇 모일 족',
+    '존':'存 있을 존|尊 높을 존|遵 좇을 존',
+    '종':'宗 마루 종|鍾 쇠북 종|種 씨 종|終 마칠 종|從 좇을 종|綜 모을 종|縱 세로 종',
+    '좌':'左 왼 좌|佐 도울 좌|坐 앉을 좌',
+    '주':'周 두루 주|朱 붉을 주|柱 기둥 주|珠 구슬 주|主 주인 주|宙 집 주|洲 섬 주|住 살 주|注 물댈 주|週 돌 주|奏 아뢸 주|鑄 부을 주',
+    '죽':'竹 대 죽|粥 죽 죽',
+    '준':'俊 준걸 준|準 법도 준|峻 높을 준|竣 마칠 준|浚 깊게 할 준|駿 준마 준|埈 높을 준|濬 깊을 준',
+    '중':'中 가운데 중|重 무거울 중|仲 버금 중|衆 무리 중',
+    '지':'智 슬기 지|志 뜻 지|知 알 지|芝 지초 지|支 가를 지|止 그칠 지|池 못 지|枝 가지 지|持 가질 지|旨 뜻 지|遲 더딜 지|址 터 지',
+    '직':'直 곧을 직|稷 피 직|職 벼슬 직|織 짤 직',
+    '진':'眞 참 진|珍 보배 진|進 나아갈 진|振 떨칠 진|陳 성 진|鎭 진압할 진|晋 나아갈 진|秦 성 진|津 나루 진|辰 별 진|璡 옥돌 진',
+    '질':'質 바탕 질|疾 병 질|秩 차례 질',
+    '집':'集 모을 집|執 잡을 집|輯 모을 집',
+    '차':'車 수레 차|次 버금 차|且 또 차|借 빌릴 차|茶 차 차',
+    '찬':'燦 빛날 찬|讚 기릴 찬|璨 옥빛 찬|贊 도울 찬|澯 맑을 찬|鑽 뚫을 찬',
+    '찰':'察 살필 찰|刹 절 찰',
+    '참':'參 참여할 참|慙 부끄러울 참|慘 참혹할 참',
+    '창':'昌 창성할 창|蒼 푸를 창|創 비롯할 창|彰 드러날 창|暢 펼 창|昶 밝을 창|滄 푸를 창|窓 창 창|唱 노래할 창',
+    '채':'彩 빛깔 채|采 캘 채|蔡 성 채|埰 영지 채|綵 비단 채|菜 나물 채',
+    '천':'天 하늘 천|川 내 천|千 일천 천|泉 샘 천|闡 밝힐 천|踐 밟을 천|賤 천할 천|穿 뚫을 천|薦 천거할 천',
+    '철':'哲 밝을 철|鐵 쇠 철|澈 맑을 철|喆 밝을 철|徹 통할 철|轍 바퀴자국 철',
+    '첨':'添 더할 첨|尖 뾰족할 첨|瞻 볼 첨',
+    '청':'淸 맑을 청|靑 푸를 청|晴 비갤 청|請 청할 청|聽 들을 청|廳 관청 청|稱 일컬을 청',
+    '체':'體 몸 체|替 바꿀 체|滯 막힐 체',
+    '초':'初 처음 초|草 풀 초|楚 성 초|超 뛰어넘을 초|樵 나무할 초|梢 끝 초',
+    '촉':'燭 촛불 촉|促 재촉할 촉|囑 부탁할 촉|蜀 성 촉|觸 닿을 촉',
+    '촌':'村 마을 촌|寸 마디 촌',
+    '총':'總 다할 총|聰 총명할 총|銃 총 총|叢 모일 총|葱 파 총',
+    '최':'崔 성 최|最 가장 최|催 재촉할 최|璀 빛날 최',
+    '추':'秋 가을 추|追 따를 추|楸 가래나무 추|樞 지도리 추|錘 저울추 추',
+    '축':'祝 빌 축|蓄 모을 축|軸 축 축|逐 쫓을 축|縮 줄일 축|築 쌓을 축',
+    '춘':'春 봄 춘|椿 참죽나무 춘|瑃 옥이름 춘',
+    '출':'出 날 출|茁 싹날 출|黜 내칠 출',
+    '충':'忠 충성 충|充 채울 충|沖 빌 충|蟲 벌레 충|衝 찌를 충|衷 속마음 충',
+    '치':'治 다스릴 치|致 이를 치|齒 이 치|値 값 치|峙 뫼 치|幟 기 치|恥 부끄러울 치',
+    '칠':'七 일곱 칠|漆 옻 칠',
+    '침':'針 바늘 침|浸 잠길 침|寢 잘 침|枕 베개 침|侵 침노할 침|琛 보배 침',
+    '타':'他 다를 타|陀 언덕 타|舵 키 타|墮 떨어질 타',
+    '탁':'卓 높을 탁|濯 씻을 탁|琢 다듬을 탁',
+    '태':'泰 클 태|太 클 태|兌 기쁠 태|台 별 태|胎 아이 밸 태|汰 일 태|態 모양 태',
+    '택':'澤 못 택|宅 집 택|擇 가릴 택',
+    '토':'土 흙 토|兎 토끼 토|討 칠 토|吐 토할 토',
+    '통':'通 통할 통|統 거느릴 통|痛 아플 통|筒 통 통',
+    '퇴':'退 물러날 퇴',
+    '투':'鬪 싸울 투|透 사무칠 투',
+    '파':'波 물결 파|坡 언덕 파|芭 파초 파|派 갈래 파|把 잡을 파|播 뿌릴 파|破 깨뜨릴 파',
+    '판':'判 판단할 판|板 널 판|版 판 판|販 팔 판',
+    '팔':'八 여덟 팔',
+    '패':'佩 찰 패|敗 패할 패|牌 패 패|貝 조개 패',
+    '편':'便 편할 편|篇 책 편|片 조각 편|偏 치우칠 편|編 엮을 편',
+    '평':'平 평평할 평|坪 들 평|評 평할 평|萍 부평초 평',
+    '포':'浦 개 포|布 베 포|包 쌀 포|抱 안을 포|圃 채마밭 포|泡 거품 포|飽 배부를 포|鋪 펼 포',
+    '표':'表 겉 표|彪 호랑이무늬 표|漂 떠다닐 표|豹 표범 표|標 표 표|票 표 표|杓 구기 표',
+    '품':'品 물건 품|稟 받들 품',
+    '풍':'風 바람 풍|豊 풍성할 풍|楓 단풍 풍|豐 풍성할 풍',
+    '피':'皮 가죽 피|彼 저 피|被 입을 피|疲 피로할 피|避 피할 피|披 헤칠 피',
+    '필':'必 반드시 필|筆 붓 필|弼 도울 필|畢 마칠 필|匹 짝 필',
+    '하':'河 물 하|夏 여름 하|荷 연꽃 하|賀 하례 하|霞 노을 하|何 어찌 하|瑕 티 하',
+    '학':'學 배울 학|鶴 학 학|壑 골 학',
+    '한':'韓 성 한|漢 한수 한|翰 깃 한|閑 한가할 한|寒 찰 한|恨 한할 한|旱 가물 한|汗 땀 한',
+    '함':'咸 다 함|含 머금을 함|函 함 함|涵 젖을 함|緘 봉할 함',
+    '합':'合 합할 합|閤 문 합|盒 합 합',
+    '항':'恒 항상 항|航 배 항|抗 겨룰 항|港 항구 항|亢 높을 항',
+    '해':'海 바다 해|解 풀 해|亥 돼지 해|楷 본보기 해|偕 함께 해|該 갖출 해',
+    '핵':'核 씨 핵|劾 꾸짖을 핵',
+    '행':'幸 다행 행|行 다닐 행|杏 살구 행|倖 요행 행',
+    '향':'香 향기 향|鄕 시골 향|向 향할 향|享 누릴 향|響 울릴 향',
+    '허':'許 허락할 허|虛 빌 허|墟 터 허',
+    '헌':'憲 법 헌|軒 집 헌|獻 바칠 헌|喧 시끄러울 헌',
+    '혁':'赫 빛날 혁|革 가죽 혁|爀 빛날 혁|焃 빛날 혁',
+    '현':'賢 어질 현|玄 검을 현|炫 빛날 현|鉉 솥귀 현|顯 나타날 현|現 나타날 현|縣 고을 현|絃 줄 현|弦 줄 현',
+    '협':'協 화할 협|俠 협기 협|峽 골짜기 협|挾 낄 협',
+    '형':'炯 밝을 형|衡 저울 형|亨 형통할 형|形 모양 형|螢 반딧불 형|兄 맏 형|邢 성 형|瀅 맑을 형|珩 옥 형',
+    '혜':'惠 은혜 혜|慧 슬기로울 혜|蕙 혜초 혜|彗 살별 혜|譓 슬기로울 혜',
+    '호':'浩 넓을 호|昊 하늘 호|虎 범 호|湖 호수 호|好 좋을 호|皓 흴 호|鎬 호경 호|護 도울 호|瑚 산호 호|濠 해자 호|豪 호걸 호',
+    '혼':'婚 혼인 혼|混 섞을 혼|魂 넋 혼|昏 어두울 혼',
+    '홍':'洪 넓을 홍|紅 붉을 홍|弘 클 홍|泓 깊은 물 홍|虹 무지개 홍|鴻 큰기러기 홍|紘 벼리 홍',
+    '화':'和 화할 화|花 꽃 화|華 빛날 화|火 불 화|化 될 화|禾 벼 화|嬅 고울 화',
+    '확':'確 굳을 확|廓 둘레 확|擴 넓힐 확|穫 거둘 확',
+    '환':'煥 빛날 환|桓 굳셀 환|環 고리 환|歡 기쁠 환|幻 허깨비 환|還 돌아올 환|丸 알 환|喚 부를 환',
+    '활':'活 살 활|闊 넓을 활|滑 미끄러울 활',
+    '황':'黃 누를 황|晃 밝을 황|煌 빛날 황|皇 임금 황|滉 깊을 황|遑 급할 황',
+    '회':'會 모일 회|回 돌아올 회|懷 품을 회|悔 뉘우칠 회|繪 그림 회|恢 넓을 회',
+    '효':'孝 효도 효|曉 새벽 효|效 본받을 효|斅 가르칠 효|爻 효 효',
+    '후':'后 임금 후|候 기후 후|厚 두터울 후|侯 제후 후|煦 따뜻할 후|珝 옥 후',
+    '훈':'訓 가르칠 훈|勳 공 훈|薰 향풀 훈|壎 질나발 훈|焄 향내 훈|熏 향내 훈|勛 공 훈',
+    '휘':'輝 빛날 휘|徽 아름다울 휘|揮 휘두를 휘|煇 빛날 휘',
+    '휴':'休 쉴 휴|携 이끌 휴',
+    '흠':'欽 흠모할 흠|鑫 기를 흠|歆 흠향할 흠',
+    '흥':'興 일 흥',
+    '희':'喜 기쁠 희|熙 빛날 희|希 바랄 희|禧 복 희|姬 아가씨 희|曦 햇빛 희|羲 복희 희'
+  };
+
+  const HANJA = {};
+  Object.keys(HANJA_RAW).forEach(function (syl) {
+    HANJA[syl] = HANJA_RAW[syl].split('|').map(function (row) {
+      const bits = row.trim().split(' ');
+      return { h: bits[0], m: bits.slice(1).join(' ') };
+    });
+  });
+  const HANJA_CUSTOM = '__custom__';
+  const HANJA_NOT = new RegExp('[^\\u3400-\\u4DBF\\u4E00-\\u9FFF\\uF900-\\uFAFF]', 'g');
+
+  function hanjaChoices(syl) { return HANJA[syl] || []; }
+  function hanjaMeaning(syl, ch) {
+    const list = hanjaChoices(syl);
+    for (let i = 0; i < list.length; i++) if (list[i].h === ch) return list[i].m;
+    return '직접 입력';
+  }
+  function hanjaComboMean(given, chars) {
+    return Array.prototype.slice.call(given || '').map(function (syl, i) {
+      return chars[i] ? hanjaMeaning(syl, chars[i]) : '';
+    }).filter(Boolean).join(' · ');
+  }
+
+  /** 후보 이름 하나의 한자 조합 2~3가지 (기본 조합 + 다른 한자 조합) */
+  function nameHanjaCombos(given, hj, hjMean) {
+    const s = Array.prototype.slice.call(given || '');
+    const base = Array.prototype.slice.call(hj || '');
+    const alts = s.map(function (syl, i) {
+      return hanjaChoices(syl).map(function (o) { return o.h; })
+        .filter(function (h) { return h !== base[i]; }).slice(0, 2);
+    });
+    const cands = [base.slice()];
+    if (s.length === 2 && alts[0][0] && alts[1][0]) cands.push([alts[0][0], alts[1][0]]);
+    s.forEach(function (_, i) { if (alts[i][0]) { const c = base.slice(); c[i] = alts[i][0]; cands.push(c); } });
+    s.forEach(function (_, i) { if (alts[i][1]) { const c = base.slice(); c[i] = alts[i][1]; cands.push(c); } });
+    const seen = {}, out = [];
+    cands.forEach(function (chars, idx) {
+      const k = chars.join('');
+      if (!k || seen[k]) return;
+      seen[k] = 1;
+      out.push({ hj: k, mean: (idx === 0 && hjMean) ? hjMean : hanjaComboMean(s, chars) });
+    });
+    return out.slice(0, 3);
+  }
+
+  /* 글자별 한자 <select> 피커 */
+  function createHanjaPicker(cfg) {
+    const rowEl = document.getElementById(cfg.row);
+    const outEl = cfg.out ? document.getElementById(cfg.out) : null;
+    const hintEl = cfg.hint ? document.getElementById(cfg.hint) : null;
+    const customRow = cfg.customRow ? document.getElementById(cfg.customRow) : null;
+    const customInput = cfg.customInput ? document.getElementById(cfg.customInput) : null;
+    const customSyl = cfg.customSyl ? document.getElementById(cfg.customSyl) : null;
+    const blockEl = cfg.block ? document.getElementById(cfg.block) : null;
+    const hiddenEl = cfg.hidden ? document.getElementById(cfg.hidden) : null;
+
+    let kr = '';
+    let chars = [];
+    let modes = [];
+    let customIdx = -1;
+    let disabled = false;
+
+    function syls() { return kr ? Array.prototype.slice.call(kr) : []; }
+    function value() { return chars.map(function (c) { return c || ''; }).join(''); }
+
+    function optionHtml(syl, mode, ch) {
+      const list = hanjaChoices(syl);
+      const known = list.filter(function (o) { return o.h === ch; }).length > 0;
+      const isCustom = mode === 'custom';
+      let h = '<option value="" label="한자"' + (!ch && !isCustom ? ' selected' : '') + '>한자 선택</option>';
+      list.forEach(function (o) {
+        h += '<option value="' + o.h + '" label="' + o.h + '"' + (o.h === ch && !isCustom ? ' selected' : '') + '>' + o.h + ' · ' + o.m + '</option>';
+      });
+      if (isCustom && ch) {
+        h += '<option value="' + ch + '" label="' + ch + '" selected>' + ch + ' · 직접 입력</option>';
+      }
+      h += '<option value="' + HANJA_CUSTOM + '" label="직접"' + (isCustom ? ' selected' : '') + '>직접 입력</option>';
+      return h;
+    }
+
+    function paint() {
+      if (!rowEl) return;
+      const s = syls();
+      Array.prototype.forEach.call(rowEl.querySelectorAll('select.hj-sel'), function (sel, i) {
+        if (i >= s.length) return;
+        sel.innerHTML = optionHtml(s[i], modes[i] || 'pick', chars[i] || '');
+        sel.disabled = disabled;
+        sel.setAttribute('aria-label', s[i] + ' 자 한자 선택');
+      });
+    }
+
+    function syncOut() {
+      const s = syls();
+      const val = disabled ? '' : value();
+      if (hiddenEl) hiddenEl.value = val;
+      if (outEl) {
+        outEl.textContent = disabled ? '한문 이름 없음' : (val || (cfg.outEmpty || '한자 미선택'));
+        outEl.classList.toggle('on', !disabled && !!val);
+      }
+      if (hintEl) {
+        if (disabled) hintEl.textContent = cfg.hintOff || '한문 이름을 쓰지 않기로 했어요.';
+        else if (!s.length) hintEl.textContent = '한글 이름을 넣으면 글자마다 한자를 고를 수 있어요.';
+        else if (!val) hintEl.textContent = '글자마다 한자를 골라 주세요. 목록에 없으면 맨 아래 ‘직접 입력’을 고르세요.';
+        else hintEl.textContent = s.map(function (syl, i) {
+          return chars[i] ? (chars[i] + ' ' + hanjaMeaning(syl, chars[i])) : (syl + ' ?');
+        }).join(' · ');
+      }
+      if (customRow) customRow.hidden = !(customIdx >= 0 && !disabled);
+    }
+
+    function render() {
+      if (!rowEl) return;
+      const s = syls();
+      if (!s.length) {
+        rowEl.innerHTML = '<span class="hj-empty">한글 이름을 먼저 넣어 주세요</span>';
+      } else {
+        rowEl.innerHTML = s.map(function (syl, i) {
+          return '<label class="hj-cell"><span class="hj-syl">' + syl + '</span>' +
+            '<select class="hj-sel" data-i="' + i + '"></select></label>';
+        }).join('');
+      }
+      paint();
+      syncOut();
+    }
+
+    function openCustom(i) {
+      chars[i] = '';
+      modes[i] = 'custom';
+      customIdx = i;
+      if (customSyl) customSyl.textContent = syls()[i] || '한자';
+      if (customInput) {
+        customInput.value = '';
+        setTimeout(function () { try { customInput.focus(); } catch (e) {} }, 40);
+      }
+      paint();
+      syncOut();
+    }
+
+    if (rowEl) rowEl.addEventListener('change', function (e) {
+      const sel = e.target && e.target.closest ? e.target.closest('select.hj-sel') : null;
+      if (!sel) return;
+      const i = Number(sel.dataset.i);
+      const v = sel.value;
+      if (v === HANJA_CUSTOM) { openCustom(i); return; }
+      modes[i] = 'pick';
+      chars[i] = v;
+      if (customIdx === i) customIdx = -1;
+      paint();
+      syncOut();
+      api.emit();
+    });
+
+    if (customInput) customInput.addEventListener('input', function () {
+      if (customIdx < 0) return;
+      const clean = customInput.value.replace(HANJA_NOT, '').slice(0, 1);
+      if (clean.length !== customInput.value.length) customInput.value = clean;
+      chars[customIdx] = clean;
+      paint();
+      syncOut();
+      api.emit();
+    });
+
+    const api = {};
+    api.getValue = value;
+    api.emit = function () { if (cfg.onChange) cfg.onChange(value()); };
+    api.setKr = function (name) {
+      const next = String(name || '').replace(/\s+/g, '');
+      if (next === kr) return false;
+      const prev = syls();
+      const prevChars = chars.slice(), prevModes = modes.slice();
+      kr = next;
+      const s = syls();
+      chars = s.map(function (_, i) { return prev[i] === s[i] ? (prevChars[i] || '') : ''; });
+      modes = s.map(function (_, i) { return prev[i] === s[i] ? (prevModes[i] || 'pick') : 'pick'; });
+      if (customIdx >= s.length) customIdx = -1;
+      render();
+      return true;
+    };
+    api.syncKr = function () {
+      return api.setKr(cfg.kr ? cfg.kr() : '');
+    };
+    api.setValue = function (str) {
+      const next = String(str || '');
+      if (value() === next) { syncOut(); return; }
+      const s = syls();
+      const arr = Array.prototype.slice.call(next);
+      chars = s.map(function (_, i) { return arr[i] || ''; });
+      modes = s.map(function (syl, i) {
+        const ch = arr[i];
+        if (!ch) return 'pick';
+        return hanjaChoices(syl).filter(function (o) { return o.h === ch; }).length ? 'pick' : 'custom';
+      });
+      customIdx = modes.indexOf('custom');
+      paint();
+      syncOut();
+    };
+    api.setDisabled = function (d) {
+      disabled = !!d;
+      if (blockEl) blockEl.classList.toggle('off', disabled);
+      if (rowEl) Array.prototype.forEach.call(rowEl.querySelectorAll('select'), function (s) { s.disabled = disabled; });
+      if (customInput) customInput.disabled = disabled;
+      if (disabled && customInput) { try { customInput.blur(); } catch (e) {} }
+      syncOut();
+    };
+    api.refresh = function () { paint(); syncOut(); };
+    api.el = rowEl;
+    api.lastPushed = '';
+
+    render();
+    return api;
+  }
+
+  let hjPickMe = null;
+  const famPicks = {};
+  const nameHanjaChoice = {};
+
   /* ---------- 이름 연동 ---------- */
   const SURNAME_HANJA = {
     서: '徐', 김: '金', 이: '李', 박: '朴', 최: '崔', 정: '鄭', 강: '姜', 조: '趙', 윤: '尹', 장: '張',
@@ -2328,14 +2919,14 @@ window.SAJU = (function () {
 
   /* ---------- 입력 연결 ---------- */
   function setNoHanja(on) {
-    state.noHanja = !!on;
+    on = !!on;
+    state.noHanja = on;
     if (on) state.hanjaName = '';
-    const hEl = document.getElementById('userHanja');
-    const box = document.getElementById('userHanjaBox');
     const btn = document.getElementById('userHanjaNone');
-    if (hEl) { if (on) hEl.value = ''; hEl.disabled = !!on; }
-    if (box) box.classList.toggle('off', !!on);
-    if (btn) { btn.classList.toggle('on', !!on); btn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+    if (btn) { btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+    if (hjPickMe) hjPickMe.setDisabled(on);
+    const hEl = document.getElementById('userHanja');
+    if (hEl && on) hEl.value = '';
   }
 
   function readOnboarding() {
@@ -2392,6 +2983,55 @@ window.SAJU = (function () {
       });
     }
 
+    // 한문 이름 — 글자별 한자 셀렉트(온보딩 + 작명 아빠·엄마)
+    hjPickMe = createHanjaPicker({
+      row: 'userHjRow', out: 'userHjOut', hint: 'userHjMeaning',
+      customRow: 'userHjCustomRow', customInput: 'userHjCustom', customSyl: 'userHjCustomSyl',
+      block: 'userHjPick', hidden: 'userHanja',
+      kr: function () { const el = document.getElementById('userName'); return el ? el.value : ''; },
+      hintOff: '한문 이름을 쓰지 않기로 했어요. 다시 쓰려면 아래 ‘한문 이름 없음’을 풀어 주세요.',
+      onChange: function (v) {
+        state.hanjaName = v;
+        if (v && state.noHanja) {
+          state.noHanja = false;
+          const b = document.getElementById('userHanjaNone');
+          if (b) { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); }
+          hjPickMe.setDisabled(false);
+        }
+        syncFamilyFromMe(); syncFamilyInputs();
+        renderNames(CUR ? CUR.me : null);
+      }
+    });
+    hjPickMe.syncKr();
+
+    ['dad', 'mom'].forEach(function (k) {
+      const m = FAM_META[k];
+      famPicks[k] = createHanjaPicker({
+        row: m.hj + 'Row', out: m.hj + 'Out', hint: m.hj + 'Hint',
+        block: m.hj + 'Wrap', hidden: m.hj,
+        kr: function () { const el = document.getElementById(m.kr); return el ? el.value : ''; },
+        hintOff: '한문 이름을 쓰지 않기로 했어요.',
+        onChange: function (v) {
+          const p = family[k];
+          p.hj = v;
+          if (v) p.noHj = false;
+          p.touched = true; p.auto = false;
+          syncFamilyInputs();
+          if (familyMode) renderNames(CUR ? CUR.me : null);
+        }
+      });
+      famPicks[k].syncKr();
+      const noBtn = document.getElementById(m.hj + 'None');
+      if (noBtn) noBtn.addEventListener('click', function () {
+        const p = family[k];
+        p.noHj = !p.noHj;
+        p.hj = p.noHj ? '' : (famPicks[k] ? famPicks[k].getValue() : '');
+        p.touched = true; p.auto = false;
+        syncFamilyInputs();
+        if (familyMode) renderNames(CUR ? CUR.me : null);
+      });
+    });
+
     readOnboarding();
     render();
 
@@ -2411,24 +3051,18 @@ window.SAJU = (function () {
     if (nameEl) {
       nameEl.addEventListener('input', function () {
         state.name = nameEl.value.trim();
+        if (hjPickMe) { hjPickMe.syncKr(); state.hanjaName = hjPickMe.getValue(); }
         syncFamilyFromMe(); syncFamilyInputs();
         applyName(CUR ? CUR.me : null);
-        renderNames(CUR ? CUR.me : null);
-      });
-    }
-    const hanjaEl = document.getElementById('userHanja');
-    if (hanjaEl) {
-      hanjaEl.addEventListener('input', function () {
-        state.hanjaName = hanjaEl.value.trim();
-        if (state.hanjaName) setNoHanja(false);
-        syncFamilyFromMe(); syncFamilyInputs();
         renderNames(CUR ? CUR.me : null);
       });
     }
     const hanjaNone = document.getElementById('userHanjaNone');
     if (hanjaNone) {
       hanjaNone.addEventListener('click', function () {
-        setNoHanja(!state.noHanja);
+        const next = !state.noHanja;
+        setNoHanja(next);
+        if (!next && hjPickMe) state.hanjaName = hjPickMe.getValue();
         syncFamilyFromMe(); syncFamilyInputs();
         renderNames(CUR ? CUR.me : null);
       });
@@ -2888,7 +3522,7 @@ window.SAJU = (function () {
     p.kr = nm;
     const hjInput = (state.hanjaName || '').trim();
     p.noHj = !!state.noHanja;
-    p.hj = p.noHj ? '' : (hjInput || (nm ? ((SURNAME_HANJA[nm.charAt(0)] || '') + nm.slice(1)) : ''));
+    p.hj = p.noHj ? '' : (hjInput || (nm ? (SURNAME_HANJA[nm.charAt(0)] || '') : ''));
     p.y = b.y; p.m = b.m; p.d = b.d; p.h = b.h; p.mi = b.mi; p.lunar = !!b.lunar;
   }
 
@@ -2898,16 +3532,29 @@ window.SAJU = (function () {
       const kr = document.getElementById(m.kr), hj = document.getElementById(m.hj);
       const d = document.getElementById(m.date), t = document.getElementById(m.time);
       if (kr && document.activeElement !== kr) kr.value = p.kr || '';
-      if (hj && document.activeElement !== hj) hj.value = p.hj || '';
-      if (hj) { hj.disabled = !!p.noHj; hj.placeholder = p.noHj ? '한문 이름 없음' : '예: 金하람'; }
-      const hjBox = hj ? hj.closest('.fam-field') : null;
-      if (hjBox) hjBox.classList.toggle('off', !!p.noHj);
+      if (hj && document.activeElement !== hj) hj.value = p.noHj ? '' : (p.hj || '');
+      const hjWrap = document.getElementById(m.hj + 'Wrap');
+      if (hjWrap) hjWrap.classList.toggle('off', !!p.noHj);
+      const pick = famPicks[k];
+      if (pick) {
+        const nameChanged = pick.setKr(p.kr || '');
+        pick.setDisabled(!!p.noHj);
+        if (!p.noHj) {
+          // 이름이 바뀌었으면 예전 한자를 끌어오지 않고 비터 새로 고르게 한다
+          if (!nameChanged && (p.hj || '') !== pick.lastPushed) pick.setValue(p.hj || '');
+          pick.lastPushed = pick.getValue();
+          if (pick.getValue() !== p.hj) p.hj = pick.getValue();
+        }
+      }
+      const noBtn = document.getElementById(m.hj + 'None');
+      if (noBtn) { noBtn.classList.toggle('on', !!p.noHj); noBtn.setAttribute('aria-pressed', p.noHj ? 'true' : 'false'); }
       if (d && d.value !== dateVal(p)) d.value = dateVal(p);
       if (t && t.value !== timeVal(p)) t.value = timeVal(p);
       const cal = document.getElementById(m.cal);
       if (cal) $$('button', cal).forEach(function (b) { b.classList.toggle('on', (b.dataset.famcal === 'lunar') === !!p.lunar); });
       const sum = document.getElementById(m.sum);
-      if (sum) sum.textContent = p.kr ? (p.kr + (p.hj ? ' ' + p.hj : '') + ' · ' + p.y + '.' + pad2(p.m) + '.' + pad2(p.d) + ' ' + timeVal(p) + (p.lunar ? ' 음력' : '')) : '정보 없음';
+      const hjTxt = (p.hj && p.hj.length === (p.kr || '').length) ? ' ' + p.hj : '';
+      if (sum) sum.textContent = p.kr ? (p.kr + hjTxt + ' · ' + p.y + '.' + pad2(p.m) + '.' + pad2(p.d) + ' ' + timeVal(p) + (p.lunar ? ' 음력' : '')) : '정보 없음';
     });
     const kd = family.kid, km = FAM_META.kid;
     const d = document.getElementById(km.date), t = document.getElementById(km.time);
@@ -3033,11 +3680,21 @@ window.SAJU = (function () {
     if (prem) prem.textContent = '사주 적합도 ' + (rows[0] ? rows[0].adj : 92) + '점 · ' + (familyMode ? '가족에게 필요한 ' : '부족한 ') + bo + '(' + S.EL_HANJA[bo] +
       ') 보강 · 한자 뜻과 획수까지 한 장으로 정리한 편지 형식의 리포트입니다.';
     list.innerHTML = rows.length ? rows.map(function (c) {
+      const combos = nameHanjaCombos(c.given, c.hj, c.hjMean);
+      const pickIdx = Math.max(0, Math.min(nameHanjaChoice[c.n] || 0, combos.length - 1));
+      const combo = combos[pickIdx] || { hj: c.hj || '', mean: c.hjMean || '' };
       return '<div class="name-card" data-name="' + c.n + '">' +
         '<div style="flex:1;min-width:0"><div class="nm">' + fullNameOf(c.given) +
-        ' <span class="nm-hj">(' + surHj + (c.hj || '') + ')</span>' +
         (c.boost ? ' <span style="font-size:11.5px;color:#6EE7B7;font-weight:700">+' + bo + '</span>' : '') + '</div>' +
-        '<div class="nm-hjmean">' + (c.hjMean ? c.hjMean + ' — ' : '') + c.mean + '</div>' +
+        '<div class="nm-hjpick"><span class="nm-hjfix">(' + surHj + '</span>' +
+        (combos.length > 1
+          ? '<select class="nm-hjsel" data-name="' + c.n + '" aria-label="' + c.given + ' 한자 조합 선택">' +
+            combos.map(function (o, i) {
+              return '<option value="' + i + '" label="' + o.hj + '"' + (i === pickIdx ? ' selected' : '') + '>' + o.hj + ' · ' + o.mean + '</option>';
+            }).join('') + '</select>'
+          : '<span class="nm-hjfix">' + (c.hj || '') + '</span>') +
+        '<span class="nm-hjfix">)</span></div>' +
+        '<div class="nm-hjmean">' + (combo.mean ? combo.mean + ' — ' : '') + c.mean + '</div>' +
         '<div class="mean">발음오행 ' + c.el + ' · 사주 적합 ' + c.adj + '</div>' +
         '<div class="name-basis">' + familyBasis(c, famCtx) + '</div></div>' +
         '<div class="reacts">' +
@@ -3120,6 +3777,23 @@ window.SAJU = (function () {
   }
 
 
+
+  /* ---------- 작명 후보 카드: 한자 조합 선택 ---------- */
+  const nameListEl = document.getElementById('nameList');
+  if (nameListEl) nameListEl.addEventListener('change', function (e) {
+    const sel = e.target && e.target.closest ? e.target.closest('select.nm-hjsel') : null;
+    if (!sel) return;
+    const nm = sel.dataset.name;
+    const idx = Number(sel.value) || 0;
+    nameHanjaChoice[nm] = idx;
+    const entry = NAME_POOL.filter(function (x) { return x.n === nm; })[0];
+    if (!entry) return;
+    const combos = nameHanjaCombos(entry.n.slice(1), entry.hj, entry.hjMean);
+    const combo = combos[Math.min(idx, combos.length - 1)] || combos[0];
+    const card = sel.closest('.name-card');
+    const meanEl = card ? card.querySelector('.nm-hjmean') : null;
+    if (meanEl && combo) meanEl.textContent = (combo.mean ? combo.mean + ' — ' : '') + entry.mean;
+  });
 
   /* 상대방 사주 입력 시트 헬퍼 */
   function pToast(msg) {
