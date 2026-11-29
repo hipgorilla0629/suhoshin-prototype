@@ -647,7 +647,7 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
 
           <div class="greeting">
             <div class="kicker">2026. 11. 29 · 일요일</div>
-            <h1 class="h1 serif">서제이님,<br>오늘도 곁에 있습니다.</h1>
+            <h1 class="h1 serif">서제이님,<br>오늘도 당신의<br>수호신이 함께합니다</h1>
             <div class="date" id="homeDateLine"><span id="homeGz">경신년 · 임오월 · 계유일 · 신시(申時) 생</span><span id="homeGender"> · 남성</span></div>
           </div>
 
@@ -753,7 +753,7 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
                 <svg viewBox="0 0 120 120" style="position:relative;width:100%;height:100%"><use id="guardAnimal" href="#ch-monkey"/></svg>
               </div>
               <div style="flex:1">
-                <div class="tag gold" style="display:inline-block;font-size:12.5px" id="guardYearTag">타고난 띠 · 경신년</div>
+                <div class="tag gold" style="display:inline-block;font-size:12.5px" id="guardYearTag">타고난 수호신 · 경신년</div>
                 <div style="font-family:var(--serif);font-size:22.5px;margin-top:7px;letter-spacing:-.02em" id="guardName">백금 원숭이</div>
                 <div style="font-size:13.5px;color:#8DA0B8;margin-top:4px" id="guardSub">단단한 금(金)의 방패</div>
               </div>
@@ -808,7 +808,8 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
           <div style="padding-top:16px">
             <div class="kicker">Saju &amp; Fortune</div>
             <h1 class="h2" style="margin-top:9px;font-size:28px">사주 · 운세</h1>
-            <p class="sub" style="margin-top:8px">어려운 말은 빼고, 오늘 쓸 수 있는 말로.</p>
+            <p class="sub" style="margin-top:8px">사주·운세 풀이를 쉽게 요즘 말로 해석해드려요</p>
+            <div class="chips" id="fortuneChips" style="margin-top:14px;flex-wrap:wrap;overflow:visible"></div>
           </div>
 
           <div class="card" style="margin-top:20px">
@@ -840,6 +841,8 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
             </div>
           </div>
 
+          <div class="card" id="fortuneCard" style="margin-top:12px"></div>
+
           <div class="section-head">
             <h3>신년운세 아카이브</h3>
             <span class="more">영구 보관</span>
@@ -869,11 +872,14 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
             <p class="sub" style="margin-top:8px">나와 상대의 빈자리를, 서로 채우고 있는지 봅니다.</p>
           </div>
 
-          <div class="chips" style="margin-top:16px">
-            <button class="chip on" data-rel="couple">커플</button>
-            <button class="chip" data-rel="married">부부</button>
+          <div class="chips" style="margin-top:16px;flex-wrap:wrap;overflow:visible" id="relChips">
+            <button class="chip on" data-rel="married">부부</button>
+            <button class="chip" data-rel="family">가족</button>
             <button class="chip" data-rel="partner">동업자</button>
-            <button class="chip" data-rel="same">동성 커플</button>
+            <button class="chip" data-rel="friend">친구</button>
+            <button class="chip" data-rel="lover">연인</button>
+            <button class="chip" data-rel="same">동성연인</button>
+            <button class="chip" data-rel="acquaintance">지인</button>
           </div>
 
           <div class="card tight" style="margin-top:12px;padding:14px">
@@ -948,27 +954,8 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
             </div>
           </div>
 
-          <!-- 2순위 · 일반 궁합 해석 -->
-          <div class="card" style="margin-top:12px;padding:16px 18px">
-            <div class="read">
-              <div class="rh"><span class="rn">1</span><h5>성격 케미</h5></div>
-              <p id="readChem">나는 결론부터, 상대는 마음부터 꺼냅니다. 같은 말도 순서를 바꾸면 훨씬 부드럽게 닿아요. 상대의 느린 시작을 재촉하지 않는 것이 이 관계의 핵심입니다.</p>
-              <div class="kv" id="readChemTags"><span class="tag em">금 5 · 목 0</span><span class="tag">속도 차이</span><span class="tag">보완 86%</span></div>
-            </div>
-            <div class="divider"></div>
-            <div class="read">
-              <div class="rh"><span class="rn">2</span><h5>재물 관리</h5></div>
-              <p id="readMoney">데이트 비용은 매달 첫 주에 정해 두세요. 즉흥 지출이 갈등의 여덟 할입니다. 큰 지출은 48시간을 두고 다시 이야기하면 다툼이 줄어요.</p>
-              <div class="kv"><span class="tag gold">공동 지출표</span><span class="tag">48시간 규칙</span></div>
-            </div>
-            <div class="divider"></div>
-            <div class="read">
-              <div class="rh"><span class="rn">3</span><h5>현실 소통 처방</h5></div>
-              <p id="readTalk">다툰 날엔 24시간 뒤에 다시 말하기. 금이 강한 날의 즉답은 대개 후회로 남습니다. 대신 “그렇게 들렸어”라는 한 문장이 목(木) 기운을 채웁니다.</p>
-              <div class="kv"><span class="tag">24시간 뒤 대화</span><span class="tag em">확인 질문</span></div>
-            </div>
-          </div>
-          <p class="footnote">동성 커플·동업자 궁합도 같은 기준으로 계산합니다.<br>관계 유형에 따라 해석의 무게만 달라져요.</p>
+          <div id="chemCards" style="margin-top:12px"></div>
+          <p class="footnote" id="chemFootnote">관계 유형에 따라 해석의 무게만 달라집니다.<br>모든 판정은 두 사람의 사주 오행과 천을귀인으로 계산합니다.</p>
           <div style="height:6px"></div>
         </section>
 
@@ -978,7 +965,7 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
             <div style="display:flex;align-items:center;justify-content:space-between">
               <div>
                 <div class="kicker">Naming</div>
-                <h1 class="h2" style="margin-top:9px;font-size:28px">작명</h1>
+                <h1 class="h2" style="margin-top:9px;font-size:28px">작명 <span style="font-family:var(--sans);font-size:16px;font-weight:600;color:#8DA0B8;letter-spacing:-.01em">(나를 지키는 이름)</span></h1>
               </div>
               <span class="tag em" style="font-size:13px">부부 공동 작명방</span>
             </div>
@@ -1008,59 +995,36 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
             <div style="margin-top:11px;display:flex;align-items:center;gap:8px">
               <span style="font-size:13px;color:#8DA0B8">아기 성씨</span>
               <span style="font-size:15px;font-weight:800;color:#EAF0F9">서(徐)</span>
-              <span style="margin-left:auto;font-size:13px;color:#64748B" id="candCount">후보 4명</span>
+              <span style="margin-left:auto;font-size:13px;color:#64748B" id="candCount">후보 0명</span>
             </div>
           </div>
 
-          <div id="nameList" style="margin-top:14px">
-            <div class="name-card" data-name="서하람" data-bad="하">
-              <div style="flex:1;min-width:0">
-                <div class="nm">서하람</div>
-                <div class="mean">하늘이 내린 나무 · 발음오행 木 · 사주 적합 92</div>
-              </div>
-              <div class="reacts">
-                <button class="react like" data-act="like" aria-label="좋아요"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.4-7-9.3A4 4 0 0112 7.6 4 4 0 0119 10.7c0 4.9-7 9.3-7 9.3z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></button>
-                <button class="react nope" data-act="nope" aria-label="싫어요"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>
-              </div>
+          <div class="card tight" style="margin-top:12px">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+              <span style="font-size:14px;font-weight:700">추천 필터</span>
+              <span style="font-size:13px;color:#6EE7B7" id="filterHint">원하는 결만 골라 보세요</span>
             </div>
-            <div class="name-card" data-name="서이안" data-bad="">
-              <div style="flex:1;min-width:0">
-                <div class="nm">서이안</div>
-                <div class="mean">편안한 이로움 · 발음오행 木 · 사주 적합 88</div>
-              </div>
-              <div class="reacts">
-                <button class="react like" data-act="like" aria-label="좋아요"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.4-7-9.3A4 4 0 0112 7.6 4 4 0 0119 10.7c0 4.9-7 9.3-7 9.3z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></button>
-                <button class="react nope" data-act="nope" aria-label="싫어요"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>
-              </div>
+            <div class="filters" id="fGender">
+              <button class="fchip" data-filter="boy">남아</button>
+              <button class="fchip" data-filter="girl">여아</button>
+              <button class="fchip" data-filter="neutral">중성</button>
             </div>
-            <div class="name-card" data-name="서도윤" data-bad="">
-              <div style="flex:1;min-width:0">
-                <div class="nm">서도윤</div>
-                <div class="mean">도를 잇는 윤택함 · 발음오행 土 · 사주 적합 78</div>
-              </div>
-              <div class="reacts">
-                <button class="react like" data-act="like" aria-label="좋아요"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.4-7-9.3A4 4 0 0112 7.6 4 4 0 0119 10.7c0 4.9-7 9.3-7 9.3z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></button>
-                <button class="react nope" data-act="nope" aria-label="싫어요"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>
-              </div>
+            <div class="filters" style="margin-top:8px" id="fLength">
+              <button class="fchip" data-filter="one">외자</button>
+              <button class="fchip" data-filter="two">두 글자</button>
             </div>
-            <div class="name-card" data-name="서가온" data-bad="">
-              <div style="flex:1;min-width:0">
-                <div class="nm">서가온</div>
-                <div class="mean">가운데, 중심 · 발음오행 火 · 사주 적합 71</div>
-              </div>
-              <div class="reacts">
-                <button class="react like" data-act="like" aria-label="좋아요"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.4-7-9.3A4 4 0 0112 7.6 4 4 0 0119 10.7c0 4.9-7 9.3-7 9.3z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></button>
-                <button class="react nope" data-act="nope" aria-label="싫어요"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>
-              </div>
+            <div class="filters" style="margin-top:8px" id="fFeel">
+              <button class="fchip" data-filter="chic">세련된</button>
+              <button class="fchip" data-filter="soft">부드러운</button>
+              <button class="fchip" data-filter="solid">단단한</button>
+            </div>
+            <div class="filters" style="margin-top:8px" id="fExtra">
+              <button class="fchip" data-filter="english">영어 발음 호환</button>
+              <button class="fchip" data-filter="element">부족 오행 보강<span id="elemTag" style="color:#6EE7B7;margin-left:4px">목</span></button>
             </div>
           </div>
 
-          <div class="card tight" style="margin-top:6px;padding:13px 14px">
-            <div class="learn">
-              <div class="top"><span>취향 학습 <b id="learnPct" style="color:#FCD34D">48%</b></span><span id="learnTags">선호 ㄹ받침 · 자연 / 비선호 강한 ㄱ</span></div>
-              <div class="bar"><i id="learnBar"></i></div>
-            </div>
-          </div>
+          <div id="nameList" style="margin-top:14px"></div>
 
           <div class="premium" style="margin-top:14px">
             <div style="display:flex;align-items:center;justify-content:space-between">
@@ -1532,8 +1496,8 @@ window.SAJU = (function () {
     return t.map((v, k) => ({ k: k, abs: base + v, name: TERM_KR[k], target: (285 + 15 * k) % 360 }));
   }
 
-  /* 절입 경계 찾기: dtAbs 시점에서 가장 최근의 '절'(짝수 k) */
-  function lastJie(dtAbs, y) {
+  /* 절입 경계 목록(해당 연도 ±1년, 시간순) */
+  function listJie(y) {
     const list = [];
     for (let yy = y - 1; yy <= y + 1; yy++) {
       const t = termsOf(yy);
@@ -1541,9 +1505,22 @@ window.SAJU = (function () {
       t.forEach(function (e) { if (e.k % 2 === 0) list.push(Object.assign({ year: yy }, e)); });
     }
     list.sort((a, b) => a.abs - b.abs);
+    return list;
+  }
+
+  /* dtAbs 시점에서 가장 최근의 '절' */
+  function lastJie(dtAbs, y) {
+    const list = listJie(y);
     let found = null;
     for (let i = 0; i < list.length; i++) if (list[i].abs <= dtAbs) found = list[i];
     return found;
+  }
+
+  /* dtAbs 시점 이후 첫 '절' */
+  function nextJie(dtAbs, y) {
+    const list = listJie(y);
+    for (let i = 0; i < list.length; i++) if (list[i].abs > dtAbs) return list[i];
+    return null;
   }
   function lastIpchun(dtAbs, y) {
     let found = null;
@@ -1657,7 +1634,7 @@ window.SAJU = (function () {
 
   return {
     compute: compute, lunarToSolar: lunarToSolar, solarToLunar: solarToLunar,
-    termsOf: termsOf, STEMS: STEMS, BRANCHES: BRANCHES, STEM_KR: STEM_KR, BRANCH_KR: BRANCH_KR,
+    termsOf: termsOf, listJie: listJie, lastJie: lastJie, nextJie: nextJie, absOf: absOf, STEMS: STEMS, BRANCHES: BRANCHES, STEM_KR: STEM_KR, BRANCH_KR: BRANCH_KR,
     STEM_EL: STEM_EL, BRANCH_EL: BRANCH_EL, EL: EL, EL_HANJA: EL_HANJA, ZODIAC: ZODIAC,
     ELEM: ELEM, TERM_KR: TERM_KR, STEM_WORD: STEM_WORD, BRANCH_WORD: BRANCH_WORD, TERMS: TERMS
   };
@@ -1754,7 +1731,7 @@ window.SAJU = (function () {
     birth: { y: 1980, m: 6, d: 29, h: 17, mi: 25, lunar: false },
     gender: 'male',
     partner: { y: 1989, m: 3, d: 14, h: 9, mi: 10, lunar: false },
-    rel: 'couple'
+    rel: 'married'
   };
 
   function computeAll() {
@@ -1856,7 +1833,7 @@ window.SAJU = (function () {
   function renderGuardian(r) {
     const info = S.ELEM, P = r.pillars;
     const yEl = S.STEM_EL[P.year.stem];
-    setT('guardYearTag', '타고난 띠 · ' + krGz(P.year) + '년');
+    setT('guardYearTag', '타고난 수호신 · ' + krGz(P.year) + '년');
     setT('guardName', r.name.label);
     setT('guardSub', GUARD_SUB[yEl]);
     setAnimal('guardAnimal', r);
@@ -2002,7 +1979,8 @@ window.SAJU = (function () {
       ' · ' + hhmm({ hour: b.time.hour, minute: b.time.minute }) + ' · ' + (state.partner.lunar ? '음력' : '양력') +
       ' · ' + b.name.animal + '띠');
     setT('vDate', a.solar.y + '. ' + String(a.solar.m).padStart(2, '0') + '. ' + String(a.solar.d).padStart(2, '0'));
-    setH('vTitle', res.title);
+    const relLabel = (typeof REL_LABEL !== 'undefined' && REL_LABEL[state.rel]) ? REL_LABEL[state.rel] : '커플';
+    setH('vTitle', res.title.replace(/커플/g, relLabel));
     setT('vSub', res.sub);
     setH('chemPct', res.pct + '<span style="font-size:15px">%</span>');
     setT('chemLabel', res.label);
@@ -2017,30 +1995,7 @@ window.SAJU = (function () {
     if (duoL) duoL.setAttribute('href', '#' + S.ELEM[a.bochan].icon);
     if (duoR) duoR.setAttribute('href', '#' + S.ELEM[b.bochan].icon);
 
-    const relTone = {
-      couple: '지금의 속도를 서로 확인하세요.',
-      married: '생활 리듬을 맞추는 대화가 관계를 오래 갑니다.',
-      partner: '결정권과 관계를 나눠 두면 마찰이 줄어듭니다.',
-      same: '방향이 같으니 속도만 맞추면 됩니다.'
-    };
-    const elA = S.STEM_EL[a.pillars.day.stem], elB = S.STEM_EL[b.pillars.day.stem];
-    setT('readChem', '내 일간은 ' + S.STEM_KR[a.pillars.day.stem] + '(' + S.STEM_EL[a.pillars.day.stem] + '), 상대는 ' +
-      S.STEM_KR[b.pillars.day.stem] + '(' + S.STEM_EL[b.pillars.day.stem] + ')입니다. ' +
-      josa(elA, '와과') + ' ' + elB + '의 결이 ' +
-      (res.cheonHit ? '천을귀인으로 이어져, 위기의 순간에 서로를 부릅니다. ' : '서로 다른 결로 맞물립니다. ') + relTone[state.rel]);
-    setT('readMoney', '내 오행에서 ' + josa(a.bochan + '(' + S.EL_HANJA[a.bochan] + ')', '이가') + ' ' + a.counts[a.bochan] +
-      '개, 상대는 ' + b.counts[b.bochan] + '개입니다. ' +
-      (res.fillByMe > 0 ? '상대의 ' + a.bochan + ' 기운이 내 지출을 받쳐 주는 달입니다. 큰 지출은 48시간을 두고 다시 이야기하면 다툼이 줄어요.'
-        : '두 사람 모두 비어 있는 자리라, 지출 기준을 먼저 맞춰 두는 편이 안전합니다.'));
-    setT('readTalk', (res.cheonHit ? '상대는 내 천을귀인 띠입니다. ' : '') +
-      '다툰 날엔 24시간 뒤에 다시 말하기. ' + a.dayElement + '이 강한 날의 즉답은 대개 후회로 남습니다. 대신 “그렇게 들렸어” 한 문장이 ' +
-      a.bochan + '(' + S.EL_HANJA[a.bochan] + ') 기운을 채웁니다.');
-
-    setH('readChemTags', [
-      tag(S.STEM_EL[a.pillars.day.stem] + ' ' + a.counts[S.STEM_EL[a.pillars.day.stem]] + ' · ' + a.bochan + ' ' + a.counts[a.bochan], 'em'),
-      tag('보완 ' + res.pct + '%', ''),
-      tag(state.rel === 'couple' ? '속도 차이' : state.rel === 'married' ? '생활 리듬' : state.rel === 'partner' ? '역할 분담' : '같은 방향', '')
-    ].join(''));
+    renderChemCards(a, b, state.rel);
   }
 
   /* ---------- 전체 렌더 ---------- */
@@ -2052,6 +2007,8 @@ window.SAJU = (function () {
     renderGuardian(all.me);
     renderSaju(all.me);
     renderCouple(all.me, all.other);
+    renderFortune(all.me);
+    renderNames(all.me);
     // 공유 카드
     patchShare(all.me);
   }
@@ -2175,6 +2132,25 @@ window.SAJU = (function () {
       render();
     });
 
+    // 운세 칩
+    const fc = document.getElementById('fortuneChips');
+    if (fc) fc.addEventListener('click', function (e) {
+      const b = e.target.closest('.chip');
+      if (!b) return;
+      fortuneKey = b.dataset.fortune;
+      if (CUR) renderFortune(CUR.me);
+    });
+    // 기존 제외 필터(돌림자·친인척·성씨) 동기화
+    document.addEventListener('click', function (e) {
+      const b = e.target.closest('.fchip[data-filter]');
+      if (!b) return;
+      const k = b.dataset.filter;
+      if (k !== 'dolrim' && k !== 'kin' && k !== 'surname') return;
+      nameFilters[k] = b.classList.contains('on');
+      renderNames(CUR ? CUR.me : null);
+    });
+    bindNameFilters();
+
     // 관계 유형 칩 → 궁합 재렌더 (기존 핸들러 이후 실행)
     $$('.chip[data-rel]').forEach(function (c) {
       c.addEventListener('click', function () {
@@ -2187,6 +2163,389 @@ window.SAJU = (function () {
     document.addEventListener('click', function (e) {
       const t = e.target.closest('#shareBtn, #sheetWrap');
       if (t) setTimeout(function () { if (CUR) patchShare(CUR.me); }, 60);
+    });
+  }
+
+/* ===== 5개 화면 개선: 운세 8종·궁합 4케미·작명 필터 ===== */
+
+  /* ---------- 오행 관계 ---------- */
+  const EL_NEXT = { 목: '화', 화: '토', 토: '금', 금: '수', 수: '목' };   // 생
+  const EL_KE = { 목: '토', 토: '수', 수: '화', 화: '금', 금: '목' };     // 극
+  function relName(a, b) {
+    if (a === b) return '같은 결';
+    const pair = (x, y, tail) => josa(x, '이가') + ' ' + josa(y, '을를') + ' ' + tail;
+    if (EL_NEXT[a] === b) return pair(a, b, '살리는 상생');
+    if (EL_NEXT[b] === a) return pair(b, a, '살리는 상생');
+    if (EL_KE[a] === b) return pair(a, b, '누르는 상극');
+    if (EL_KE[b] === a) return pair(b, a, '누르는 상극');
+    return '다른 결';
+  }
+  const EL_ORGAN = { 목: '간·눈', 화: '심장·혈압', 토: '위·소화', 금: '폐·피부', 수: '신장·방광' };
+
+  /* ---------- 대운 ---------- */
+  function daeunOf(r, gender) {
+    const birthAbs = S.absOf(r.solar.y, r.solar.m, r.solar.d, r.time.hour, r.time.minute);
+    const yang = r.pillars.year.stem % 2 === 0;
+    const male = gender === 'male';
+    const forward = (yang && male) || (!yang && !male);
+    const jie = forward ? S.nextJie(birthAbs, r.solar.y) : S.lastJie(birthAbs, r.solar.y);
+    const days = jie ? Math.abs(jie.abs - birthAbs) / 1440 : 3;
+    const startAge = Math.max(1, Math.round(days / 3));
+    const list = [];
+    for (let i = 0; i < 8; i++) {
+      const idx = (r.pillars.month.idx + (forward ? 1 : -1) * (i + 1) + 1200) % 60;
+      list.push({ age: startAge + i * 10, stem: idx % 10, branch: idx % 12 });
+    }
+    const now = new Date();
+    let age = now.getFullYear() - r.solar.y;
+    if (now.getMonth() + 1 < r.solar.m || (now.getMonth() + 1 === r.solar.m && now.getDate() < r.solar.d)) age--;
+    let cur = null;
+    list.forEach(function (d) { if (d.age <= age) cur = d; });
+    return { forward: forward, startAge: startAge, list: list, current: cur || list[0], age: age };
+  }
+
+  /* ---------- 운세 8종 ---------- */
+  const FORTUNES = [
+    ['total', '총운'], ['daeun', '대운'], ['money', '재물운'], ['biz', '사업운'],
+    ['love', '연애운'], ['marry', '결혼운'], ['child', '자식운'], ['health', '건강운']
+  ];
+  let fortuneKey = 'total';
+
+  function fortuneText(key, r) {
+    const maxEl = S.EL.slice().sort((a, b) => r.counts[b] - r.counts[a])[0];
+    const bo = r.bochan, bi = S.ELEM[bo];
+    const dEl = S.STEM_EL[r.pillars.day.stem];
+    const dKR = S.STEM_KR[r.pillars.day.stem];
+    const rel = relName(maxEl, bo);
+    const c = r.counts;
+    const now = new Date();
+    const thisYear = S.compute({ year: now.getFullYear(), month: now.getMonth() + 1, day: grDay(), hour: 12, minute: 0 });
+    const tY = thisYear.pillars.year, tEl = S.STEM_EL[tY.stem];
+
+    const head = {
+      total: '지금 내 사주의 균형',
+      daeun: '10년 단위 큰 흐름',
+      money: '돈이 들어오는 결',
+      biz: '일과 사업의 결',
+      love: '사랑의 온도',
+      marry: '함께 사는 결',
+      child: '자식·후배의 결',
+      health: '몸이 보내는 신호'
+    }[key];
+
+    const L = [];
+    if (key === 'total') {
+      L.push('일간은 ' + dKR + '(' + S.STEMS[r.pillars.day.stem] + '), ' + STEM_DESC[dKR] + '입니다. 여덟 글자 중 ' + maxEl + '(' + S.EL_HANJA[maxEl] + ')' + (hasJong(maxEl) ? '이' : '가') + ' ' + c[maxEl] + '개로 가장 두껍고, ' + r.lacks.join('·') + (hasJong(r.lacks[r.lacks.length - 1]) ? '이' : '가') + ' ' + c[bo] + '개로 얇습니다.');
+      L.push('두꺼운 ' + josa(maxEl, '와과') + ' 얇은 ' + josa(bo, '은는') + ' ' + rel + ' 관계입니다. ' + maxEl + '의 힘으로 밀어붙이되, ' + bo + '(' + S.EL_HANJA[bo] + ')을 채우는 선택을 곁들일 때 일이 오래 갑니다.');
+    } else if (key === 'daeun') {
+      const d = daeunOf(r, r.gender);
+      const cur = d.current;
+      const curEl = S.STEM_EL[cur.stem], curBr = S.BRANCH_EL[cur.branch];
+      L.push((d.forward ? '순행' : '역행') + ' 대운, ' + d.startAge + '세에 첫 대운이 들어 ' + d.age + '세인 지금은 ' +
+        S.STEM_KR[cur.stem] + S.BRANCH_KR[cur.branch] + '(' + S.STEMS[cur.stem] + S.BRANCHES[cur.branch] + ') 대운 (' + cur.age + '~' + (cur.age + 9) + '세)입니다.');
+      L.push('이 대운은 ' + curEl + '·' + curBr + '의 결입니다. ' + relName(curEl, dEl) + ' 관계라 ' +
+        (curEl === dEl ? '내 힘이 그대로 커지는 10년, 벌이기보다 키우는 쪽이 맞습니다.' :
+          (EL_NEXT[dEl] === curEl ? '내가 키운 것이 결실로 돌아오는 10년입니다.' :
+            (EL_NEXT[curEl] === dEl ? '바깥의 도움을 받아 크는 10년, 사람을 잘 만나야 합니다.' : '버티는 힘이 시험받는 10년, 무리한 확장은 피하세요.'))));
+      const nx = d.list[d.list.indexOf(cur) + 1];
+      L.push(nx ? '다음 대운은 ' + nx.age + '세, ' + S.STEM_KR[nx.stem] + S.BRANCH_KR[nx.branch] + '(' + S.STEMS[nx.stem] + S.BRANCHES[nx.branch] + ') 대운입니다.'
+        : '다음 대운은 10년 뒤에 바뀝니다.');
+    } else if (key === 'money') {
+      const moneyEl = EL_KE[dEl];  // 일간이 극하는 오행 = 재성
+      L.push('이 사주에서 돈은 ' + moneyEl + '(' + S.EL_HANJA[moneyEl] + ')의 결입니다. 지금 ' + moneyEl + '이 ' + c[moneyEl] + '개 — ' +
+        (c[moneyEl] >= 3 ? '돈이 머무는 자리가 넓은 편입니다.' : c[moneyEl] >= 1 ? '들어오는 자리는 있지만 오래 머물지는 않습니다.' : '돈이 스치는 자리라, 남기는 장치가 먼저 필요합니다.'));
+      L.push('올해는 ' + tEl + '(' + S.EL_HANJA[tEl] + ')의 해. ' + relName(tEl, moneyEl) + ' 관계라 ' +
+        (tEl === moneyEl ? '들어오는 돈이 그대로 쌓이기 좋습니다.' : (EL_NEXT[moneyEl] === tEl ? '번 돈이 새는 해, 고정 지출을 먼저 점검하세요.' : '큰 결정은 한 박자 두고, 현금 흐름을 먼저 보세요.')));
+    } else if (key === 'biz') {
+      const bizEl = EL_KE[EL_KE[dEl]];  // 관성(나를 극하는 오행을 극하는) 느슨한 표현
+      L.push('일과 조직운은 ' + dEl + '이 만드는 흐름을 봅니다. ' + dEl + '이 ' + c[dEl] + '개로 ' +
+        (c[dEl] >= 3 ? '추진력이 강해, 밀어붙이면 대개 됩니다.' : '추진력은 보통, 대신 주변의 힘을 빌릴 때 커집니다.'));
+      L.push('사업은 ' + maxEl + '의 힘으로 열고 ' + bo + '을 채워 마무리하는 방식이 맞습니다. ' + bi.name + '을 가까이 두세요 — ' + bi.trait + '이 사업의 마무리를 만듭니다.');
+      L.push('올해 ' + tEl + '의 기운 속에서는 ' + (EL_NEXT[tEl] === maxEl ? '이미 벌인 일을 키우기 좋은 해' : '새 일을 벌이기보다 기준을 세우는 해') + '입니다.');
+    } else if (key === 'love') {
+      const romantic = S.EL.filter(e => e === '화' || e === '수');
+      L.push('연애운은 화(火)와 수(水)의 온도로 봅니다. 내 사주는 화 ' + c['화'] + '개, 수 ' + c['수'] + '개 — ' +
+        (c['화'] >= 3 ? '감정이 먼저 뜨거워지는 편, 시작이 빠른 대신 오래 타는 힘을 봐야 합니다.' :
+          c['수'] >= 3 ? '마음이 깊고 조용한 편, 표현이 늦어 상대가 서운해할 수 있습니다.' : '온도가 고른 편이라, 상대의 속도에 맞추기 좋습니다.'));
+      L.push('내 천을귀인 띠(' + r.cheon.map(b => S.ZODIAC[b]).join('·') + ')에서 오는 인연이 실제로 오래 갑니다.');
+    } else if (key === 'marry') {
+      L.push('배우자운은 토(土)의 안정과 금(金)의 약속으로 봅니다. 토 ' + c['토'] + '개, 금 ' + c['금'] + '개 — ' +
+        (c['토'] + c['금'] >= 6 ? '약속을 지키는 힘이 커, 늦게 시작해도 오래 갑니다.' : '관계를 굳히는 데 시간이 걸리는 편, 말보다 행동으로 쌓아야 합니다.'));
+      L.push('결혼 시기는 대운이 바뀌는 해 전후가 자연스럽습니다.');
+    } else if (key === 'child') {
+      const childEl = EL_NEXT[dEl];
+      L.push('자식·후배운은 내가 살려 주는 오행, 곧 ' + childEl + '(' + S.EL_HANJA[childEl] + ')로 봅니다. 지금 ' + childEl + ' ' + c[childEl] + '개 — ' +
+        (c[childEl] >= 3 ? '기르고 돌보는 일에 재주가 있습니다.' : c[childEl] >= 1 ? '한 명을 깊게 돌보는 쪽이 맞습니다.' : '돌보는 자리가 비어 있어, 사람을 기르는 일에 마음이 먼저 갈 수 있습니다.'));
+    } else if (key === 'health') {
+      const weak = r.lacks[0];
+      L.push('가장 얇은 오행은 ' + weak + '(' + S.EL_HANJA[weak] + ')입니다. 몸에서는 ' + EL_ORGAN[weak] + ' 자리 — 이곳이 먼저 피로를 말합니다.');
+      L.push('두꺼운 ' + maxEl + '이 ' + weak + '을 누르는 구조라, ' + (maxEl === '금' ? '찬 기운·건조함' : maxEl === '화' ? '열·불면' : maxEl === '수' ? '냉증·붓기' : maxEl === '토' ? '체함·무거움' : '결림·긴장') + '이 반복되면 신호로 받아들이세요.');
+      L.push('오늘의 처방: ' + RX[weak][0][1] + ' / ' + RX[weak][1][1]);
+    }
+    return { head: head, lines: L };
+  }
+
+  function grDay() { const d = new Date(); return d.getDate(); }
+
+  function renderFortune(r) {
+    const chips = document.getElementById('fortuneChips');
+    if (chips) {
+      chips.innerHTML = FORTUNES.map(function (f) {
+        return '<button class="chip' + (f[0] === fortuneKey ? ' on' : '') + '" data-fortune="' + f[0] + '">' + f[1] + '</button>';
+      }).join('');
+    }
+    const card = document.getElementById('fortuneCard');
+    if (!card) return;
+    const t = fortuneText(fortuneKey, r);
+    card.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">' +
+      '<span class="kicker" style="color:#6EE7B7;letter-spacing:.14em">' + t.head + '</span>' +
+      '<span style="font-size:13px;color:#64748B">' + (FORTUNES.filter(f => f[0] === fortuneKey)[0] || ['', ''])[1] + '</span></div>' +
+      t.lines.map(p => '<p style="margin:0 0 9px;font-size:15px;line-height:1.8;color:#BAC8DA">' + p + '</p>').join('') +
+      '<div class="tagrow" style="margin-top:6px">' + tag('보완 ' + r.bochan + '(' + S.EL_HANJA[r.bochan] + ')', 'em') + tag(S.ELEM[r.bochan].name, '') + '</div>';
+  }
+
+  /* ---------- 궁합 4케미 ---------- */
+  const REL_LABEL = {
+    married: '부부', family: '가족', partner: '동업자', friend: '친구',
+    lover: '연인', same: '동성연인', acquaintance: '지인'
+  };
+  const ROMANTIC = { married: 1, lover: 1, same: 1 };
+
+  function chemSections(a, b, rel) {
+    const elA = S.STEM_EL[a.pillars.day.stem], elB = S.STEM_EL[b.pillars.day.stem];
+    const moneyA = EL_KE[elA], moneyB = EL_KE[elB];
+    const out = [];
+
+    out.push({
+      t: '성격 케미',
+      k: elA + ' · ' + elB,
+      p: '내 일간은 ' + S.STEM_KR[a.pillars.day.stem] + '(' + elA + '), 상대는 ' + S.STEM_KR[b.pillars.day.stem] + '(' + elB + ')입니다. ' +
+        relName(elA, elB) + ' 관계라 ' + (EL_NEXT[elA] === elB || EL_NEXT[elB] === elA
+          ? '한쪽이 말하면 다른 쪽이 받아 주는 흐름이 자연스럽습니다.'
+          : (EL_KE[elA] === elB || EL_KE[elB] === elA ? '서로 부딪히는 지점이 분명합니다. 다툼은 감정이 아니라 순서 문제로 풀어야 합니다.'
+            : '결이 비슷해 편하지만, 같은 약점이 같이 커질 수 있습니다.')),
+      rx: (EL_KE[elA] === elB || EL_KE[elB] === elA)
+        ? '처방: 말을 꺼낼 때 “결론 → 이유 → 부탁” 순서로. 상대가 흥분한 날은 24시간 뒤에 다시 말하기.'
+        : '처방: 주 1회, 서로의 하루를 5분씩 들어 주는 시간을 두세요.'
+    });
+
+    out.push({
+      t: '부자 케미 (재물)',
+      k: moneyA + ' · ' + moneyB,
+      p: '내 재물 자리는 ' + moneyA + '(' + S.EL_HANJA[moneyA] + ') ' + a.counts[moneyA] + '개, 상대는 ' + moneyB + '(' + S.EL_HANJA[moneyB] + ') ' + b.counts[moneyB] + '개입니다. ' +
+        (a.counts[moneyA] >= 3 && b.counts[moneyB] >= 3 ? '두 사람 모두 돈을 남기는 힘이 있어, 기준만 맞추면 모으는 속도가 붙습니다.'
+          : (a.counts[moneyA] + b.counts[moneyB] <= 2 ? '두 사람 다 돈이 스치는 구조라, 통장을 나누고 자동이체로 먼저 빼 두는 방식이 안전합니다.'
+            : '한쪽이 벌고 한쪽이 지키는 구조가 자연스럽습니다. 역할을 정하면 갈등이 줄어요.')),
+      rx: '처방: 매달 첫 주에 공동 지출표를 쓰고, 10만 원 이상 지출은 48시간 규칙으로.'
+    });
+
+    const weakA = a.lacks[0], weakB = b.lacks[0];
+    out.push({
+      t: '장수 케미 (건강)',
+      k: EL_ORGAN[weakA] + ' · ' + EL_ORGAN[weakB],
+      p: '내가 얇은 오행은 ' + weakA + '(' + S.EL_HANJA[weakA] + ') — ' + EL_ORGAN[weakA] + '. 상대는 ' + weakB + '(' + S.EL_HANJA[weakB] + ') — ' + EL_ORGAN[weakB] + '입니다. ' +
+        (weakA === weakB ? '같은 자리가 약해 함께 지치기 쉽습니다. 생활 리듬을 같이 고쳐야 효과가 납니다.'
+          : '약한 자리가 달라, 서로의 생활 습관을 채워 줄 수 있습니다.'),
+      rx: '처방: ' + (weakA === weakB ? RX[weakA][0][1] + ' / ' + RX[weakA][2][1] + '를 함께 하기.'
+        : '내 쪽은 ' + RX[weakA][2][1] + ', 상대 쪽은 ' + RX[weakB][2][1] + '부터.')
+    });
+
+    if (ROMANTIC[rel]) {
+      const fire = a.counts['화'] + b.counts['화'];
+      const water = a.counts['수'] + b.counts['수'];
+      out.push({
+        t: '섹스 케미',
+        k: '화 ' + fire + ' · 수 ' + water,
+        p: '두 사람의 화(火)는 ' + fire + '개, 수(水)는 ' + water + '개. ' +
+          (fire >= water + 3 ? '온도가 먼저 오르는 쪽이라 시작은 뜨겁지만, 속도 차이를 맞추지 않으면 한쪽이 지칩니다.'
+            : water >= fire + 3 ? '마음이 깊고 느린 편, 말보다 스킨십으로 안심을 주는 방식이 잘 맞습니다.'
+              : '온도와 깊이가 균형을 이룹니다. 다만 익숙해지면 표현이 줄어드니, 자주 말로 확인하세요.'),
+        rx: '처방: 원하는 것을 짐작하지 말고 한 문장으로 말하기. 한 달에 한 번, 둘만의 시간을 미리 정해 두기.'
+      });
+    } else {
+      out.push({
+        t: '깊은 대화 케미',
+        k: REL_LABEL[rel] + ' 관계',
+        p: '연인·부부가 아닌 사이에서는 ‘섹스 케미’ 대신 대화의 깊이로 봅니다. 내 화(火) ' + a.counts['화'] + '개, 상대 ' + b.counts['화'] + '개 — ' +
+          (a.counts['화'] + b.counts['화'] >= 5 ? '표현이 활발해 말이 잘 통하지만, 말이 앞서 다툼이 될 수 있습니다.'
+            : '차분한 편이라 오해가 쌓이기 쉽습니다. 확인 질문을 습관으로 두세요.'),
+        rx: '처방: “그렇게 들렸어” 한 문장을 먼저 꺼내기. 중요한 이야기는 대화가 아니라 메모로 남기기.'
+      });
+    }
+    return out;
+  }
+
+  function renderChemCards(a, b, rel) {
+    const box = document.getElementById('chemCards');
+    if (!box) return;
+    const secs = chemSections(a, b, rel);
+    box.innerHTML = '<div class="card" style="padding:16px 18px">' + secs.map(function (s, i) {
+      return (i ? '<div class="divider"></div>' : '') +
+        '<div class="read"><div class="rh"><span class="rn">' + (i + 1) + '</span><h5>' + s.t + '</h5>' +
+        '<span style="margin-left:auto;font-size:12.5px;color:#64748B">' + s.k + '</span></div>' +
+        '<p>' + s.p + '</p>' +
+        '<div style="margin-top:8px;padding:10px 12px;border-radius:11px;background:rgba(16,185,129,.10);border:1px solid rgba(16,185,129,.22)">' +
+        '<span style="font-size:13.5px;line-height:1.65;color:#9FE6C9">' + s.rx + '</span></div></div>';
+    }).join('') + '</div>';
+    const fn = document.getElementById('chemFootnote');
+    if (fn) fn.innerHTML = REL_LABEL[rel] + ' 궁합 · 모든 판정은 두 사람의 사주 오행과 천을귀인으로 계산합니다.<br>' +
+      (ROMANTIC[rel] ? '온도 차이가 크면, 말로 먼저 맞추는 것이 좋습니다.' : '연인·부부가 아닌 사이에서는 대화의 깊이로 해석합니다.');
+  }
+
+  /* ---------- 작명 후보 ---------- */
+  const NAME_POOL = [
+    { n: '서하람', mean: '하늘이 내린 나무', el: '목', feel: ['chic'], g: ['neutral'], eng: false, dol: true, score: 92 },
+    { n: '서이안', mean: '편안한 이로움', el: '목', feel: ['chic', 'soft'], g: ['neutral'], eng: true, score: 88 },
+    { n: '서도윤', mean: '도를 잇는 윤택함', el: '토', feel: ['solid'], g: ['boy'], eng: false, score: 78 },
+    { n: '서가온', mean: '가운데, 중심', el: '화', feel: ['soft'], g: ['neutral'], eng: false, score: 71 },
+    { n: '서지후', mean: '뜻을 세우는 사람', el: '금', feel: ['chic'], g: ['boy'], eng: true, score: 84 },
+    { n: '서아린', mean: '아름다운 숲', el: '목', feel: ['soft'], g: ['girl'], eng: true, score: 90 },
+    { n: '서시우', mean: '비를 머금은 새벽', el: '수', feel: ['chic'], g: ['boy'], eng: true, score: 83 },
+    { n: '서하준', mean: '빛나는 준수함', el: '금', feel: ['solid'], g: ['boy'], eng: true, dol: true, score: 81 },
+    { n: '서예린', mean: '맑은 예의', el: '목', feel: ['soft'], g: ['girl'], eng: true, score: 87 },
+    { n: '서준', mean: '높이 뜻을 세움', el: '토', feel: ['solid'], g: ['boy'], eng: true, score: 76 },
+    { n: '서윤', mean: '이끌어 주는 사람', el: '수', feel: ['soft'], g: ['neutral'], eng: true, score: 82 },
+    { n: '서진', mean: '나아가는 힘', el: '화', feel: ['solid'], g: ['boy'], eng: true, score: 74 },
+    { n: '서안', mean: '편안함', el: '토', feel: ['soft'], g: ['girl'], eng: false, score: 69 },
+    { n: '서율', mean: '법도·가락', el: '목', feel: ['chic'], g: ['neutral'], eng: true, score: 85 },
+    { n: '서담', mean: '맑은 이야기', el: '수', feel: ['soft'], g: ['neutral'], eng: false, score: 73 },
+    { n: '서겸', mean: '겸손한 마음', el: '금', feel: ['solid'], g: ['boy'], eng: false, score: 80 },
+    { n: '서린', mean: '맑은 물결', el: '수', feel: ['soft'], g: ['girl'], eng: true, score: 79 },
+    { n: '서온', mean: '온전함', el: '화', feel: ['soft'], g: ['neutral'], eng: true, score: 72 },
+    { n: '서우빈', mean: '빛나는 손님', el: '금', feel: ['chic'], g: ['boy'], eng: false, score: 77 },
+    { n: '서채원', mean: '빛깔 있는 근원', el: '목', feel: ['soft'], g: ['girl'], eng: true, score: 89 },
+    { n: '서태오', mean: '큰 다섯 기운', el: '토', feel: ['solid'], g: ['boy'], eng: false, score: 75 },
+    { n: '서나윤', mean: '고운 이끌림', el: '수', feel: ['soft'], g: ['girl'], eng: false, score: 84 },
+    { n: '서현우', mean: '너른 집', el: '토', feel: ['solid'], g: ['boy'], eng: false, score: 82 },
+    { n: '서유나', mean: '부드러운 사람', el: '화', feel: ['chic', 'soft'], g: ['girl'], eng: true, score: 86 },
+    { n: '서담우', mean: '이야기를 담는 사람', el: '수', feel: ['solid'], g: ['boy'], eng: false, score: 78 },
+    { n: '서아영', mean: '맑게 빛남', el: '목', feel: ['soft'], g: ['girl'], eng: true, score: 83 }
+  ];
+  const KIN = { '서지후': 1, '서예린': 1, '서준': 1, '서현우': 1 };
+  const AWKWARD = { '서안': 1, '서온': 1, '서윤': 1 };
+
+  const nameFilters = {
+    dolrim: false, kin: true, surname: true,
+    gender: null, length: null, feel: [], english: false, element: false
+  };
+  const nameReaction = {};
+  let nameLearn = 48;
+  let nameRendered = false;
+
+  function candidateList(r) {
+    const bo = (CUR && CUR.me) ? CUR.me.bochan : '목';
+    return NAME_POOL.map(function (c) {
+      const syl = c.n.length - 1;                 // 성 제외
+      const score = Math.min(99, c.score + (c.el === bo ? 4 : 0) + (nameReaction[c.n] === 'like' ? 5 : nameReaction[c.n] === 'nope' ? -8 : 0));
+      return Object.assign({}, c, { syl: syl, adj: score, boost: c.el === bo });
+    });
+  }
+
+  function filterNames(r) {
+    const bo = r ? r.bochan : '목';
+    return candidateList(r).filter(function (c) {
+      if (nameFilters.dolrim && c.dol) return false;
+      if (nameFilters.kin && KIN[c.n]) return false;
+      if (nameFilters.surname && AWKWARD[c.n]) return false;
+      if (nameFilters.gender && c.g.indexOf(nameFilters.gender) < 0) return false;
+      if (nameFilters.length === 'one' && c.syl !== 1) return false;
+      if (nameFilters.length === 'two' && c.syl !== 2) return false;
+      if (nameFilters.feel.length && !nameFilters.feel.some(f => c.feel.indexOf(f) >= 0)) return false;
+      if (nameFilters.english && !c.eng) return false;
+      if (nameFilters.element && c.el !== bo) return false;
+      if (nameReaction[c.n] === 'nope') return false;
+      return true;
+    }).sort((x, y) => y.adj - x.adj);
+  }
+
+  function renderNames(r) {
+    const list = document.getElementById('nameList');
+    if (!list) return;
+    const rows = filterNames(r);
+    const bo = r ? r.bochan : '목';
+    const et = document.getElementById('elemTag');
+    if (et) et.textContent = bo + '(' + S.EL_HANJA[bo] + ')';
+    list.innerHTML = rows.length ? rows.map(function (c) {
+      return '<div class="name-card" data-name="' + c.n + '">' +
+        '<div style="flex:1;min-width:0"><div class="nm">' + c.n +
+        (c.boost ? ' <span style="font-size:11.5px;color:#6EE7B7;font-weight:700">+' + bo + '</span>' : '') + '</div>' +
+        '<div class="mean">' + c.mean + ' · 발음오행 ' + c.el + ' · 사주 적합 ' + c.adj + '</div></div>' +
+        '<div class="reacts">' +
+        '<button class="react like' + (nameReaction[c.n] === 'like' ? ' on' : '') + '" data-act="like" aria-label="좋아요"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.4-7-9.3A4 4 0 0112 7.6 4 4 0 0119 10.7c0 4.9-7 9.3-7 9.3z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></button>' +
+        '<button class="react nope' + (nameReaction[c.n] === 'nope' ? ' on' : '') + '" data-act="nope" aria-label="싫어요"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>' +
+        '</div></div>';
+    }).join('') : '<div class="card tight" style="text-align:center;color:#8DA0B8;font-size:14px">조건에 맞는 후보가 없습니다. 필터를 하나 풀어 보세요.</div>';
+
+    const cnt = document.getElementById('candCount');
+    if (cnt) cnt.textContent = '후보 ' + rows.length + '명';
+    const fc = document.getElementById('filterCount');
+    if (fc) fc.textContent = [nameFilters.dolrim, nameFilters.kin, nameFilters.surname].filter(Boolean).length + '개 작동 중';
+    const hint = document.getElementById('filterHint');
+    if (hint) {
+      const n = (nameFilters.gender ? 1 : 0) + (nameFilters.length ? 1 : 0) + nameFilters.feel.length + (nameFilters.english ? 1 : 0) + (nameFilters.element ? 1 : 0);
+      hint.textContent = n ? n + '개 필터 작동 중' : '원하는 결만 골라 보세요';
+    }
+    nameRendered = true;
+    if (typeof syncNameChips === 'function') syncNameChips();
+  }
+
+  function syncNameChips() {
+    const set = function (sel, on) {
+      const b = document.querySelector(sel);
+      if (b) b.classList.toggle('on', !!on);
+    };
+    set('#fGender .fchip[data-filter="boy"]', nameFilters.gender === 'boy');
+    set('#fGender .fchip[data-filter="girl"]', nameFilters.gender === 'girl');
+    set('#fGender .fchip[data-filter="neutral"]', nameFilters.gender === 'neutral');
+    set('#fLength .fchip[data-filter="one"]', nameFilters.length === 'one');
+    set('#fLength .fchip[data-filter="two"]', nameFilters.length === 'two');
+    ['chic', 'soft', 'solid'].forEach(function (f) {
+      set('#fFeel .fchip[data-filter="' + f + '"]', nameFilters.feel.indexOf(f) >= 0);
+    });
+    set('#fExtra .fchip[data-filter="english"]', nameFilters.english);
+    set('#fExtra .fchip[data-filter="element"]', nameFilters.element);
+  }
+
+  function bindNameFilters() {
+    const groups = ['#fGender', '#fLength', '#fFeel', '#fExtra'];
+    groups.forEach(function (sel) {
+      const box = document.querySelector(sel);
+      if (!box) return;
+      box.addEventListener('click', function (e) {
+        const b = e.target.closest('.fchip');
+        if (!b) return;
+        const key = b.dataset.filter;
+        if (sel === '#fGender') {
+          nameFilters.gender = (nameFilters.gender === key) ? null : key;
+        } else if (sel === '#fLength') {
+          nameFilters.length = (nameFilters.length === key) ? null : key;
+        } else if (sel === '#fFeel') {
+          const i = nameFilters.feel.indexOf(key);
+          if (i >= 0) nameFilters.feel.splice(i, 1); else nameFilters.feel.push(key);
+        } else if (key === 'english') {
+          nameFilters.english = !nameFilters.english;
+        } else if (key === 'element') {
+          nameFilters.element = !nameFilters.element;
+        }
+        syncNameChips();
+        renderNames(CUR ? CUR.me : null);
+      });
+    });
+    syncNameChips();
+
+    const list = document.getElementById('nameList');
+    if (list) list.addEventListener('click', function (e) {
+      const btn = e.target.closest('.react');
+      if (!btn) return;
+      const card = btn.closest('.name-card');
+      const nm = card.dataset.name;
+      nameReaction[nm] = btn.dataset.act;
+      nameLearn = Math.max(12, Math.min(96, nameLearn + (btn.dataset.act === 'like' ? 6 : 4)));
+      const lp = document.getElementById('learnPct'); if (lp) lp.textContent = nameLearn + '%';
+      const lb = document.getElementById('learnBar'); if (lb) lb.style.width = nameLearn + '%';
+      const lt = document.getElementById('learnTags');
+      if (lt) lt.textContent = btn.dataset.act === 'like' ? '선호 ' + nm.slice(1, 2) + ' 계열 · 부드러운 받침' : '비선호 ' + nm.slice(1, 2) + ' 계열 · 강한 첫소리';
+      renderNames(CUR ? CUR.me : null);
     });
   }
 
