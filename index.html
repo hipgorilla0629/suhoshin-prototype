@@ -377,6 +377,9 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
 .brand{letter-spacing:.2em}
 .story{max-height:186px}
 .story-more{padding:2px 0;margin-top:14px}
+.onb-title{font-size:33px;line-height:1.32;letter-spacing:-.035em}
+.onb-title em{filter:drop-shadow(0 2px 10px rgba(245,158,11,.35))}
+.seg button[data-gender]{padding:9px 0}
 .mini-rows{gap:10px}
 .mini-row{gap:8px}
 .mini-row .k{min-width:76px}
@@ -562,7 +565,7 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
 
           <div style="margin-top:24px">
             <div class="kicker">Since your first breath</div>
-            <h1 class="onb-title">태어난 날부터,<br>나는 <em>혼자가</em><br>아니었습니다</h1>
+            <h1 class="onb-title">태어날 때부터<br>나와 함께해 온<br><em>나의 수호신</em>은?</h1>
             <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:6px;margin-top:10px">
               <p class="sub" style="font-size:15px;margin:0 0 6px">사주 · 궁합 · 작명을<br>하나의 수호신으로.</p>
               <div class="hero-trio">
@@ -579,7 +582,7 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
               <span style="font-size:12.5px;color:#64748B">1분 30초</span>
             </div>
             <div class="story" id="story">
-              <p>사주에서는 나를 위기의 순간에 구해 주는 별, <b>‘천을귀인(天乙貴人)’</b>과 내 사주의 부족한 기운을 채워 주는 <b>‘용신(用神)’</b>을 나를 지켜 주는 수호신과 같은 존재로 여기기도 합니다. 한국의 전통 신앙과 불교에서는 태어난 띠에 따라 평생 나를 지켜 주는 수호신인 <b>‘팔대보살’</b>이 정해져 있다고 전해지며, 예부터 아기가 태어나면 삼신할머니가 일곱 살까지 아이를 보살펴 준다는 이야기도 있죠. 서양에서는 사람이 태어나는 순간부터 평생 곁을 지키며 위험으로부터 보호해 주는 <b>수호천사</b>가 있다고 믿습니다. 시대도, 문화도, 종교도 다르지만 한 가지 공통점이 있습니다. 바로 누군가 보이지 않는 존재가 나를 지켜 주고 있다는 믿음입니다. <br><br>어쩌면 지금까지 수많은 위기를 무사히 넘기고, 뜻밖의 행운을 만나며, 오늘도 이 자리에 있을 수 있었던 건 나만의 수호신이 곁에서 지켜 주고 있었기 때문은 아닐까요? <br><br>태어날 때부터 나와 함께해 온 나만의 수호신은 누구일까요? 지금 바로 확인해 보세요.</p>
+              <p>사주에서는 나를 위기의 순간에 구해 주는 별, <b>‘천을귀인(天乙貴人)’</b>과 내 사주의 부족한 기운을 채워 주는 <b>‘용신(用神)’</b>을 나를 지켜 주는 수호신과 같은 존재로 여기기도 합니다. 한국의 전통 신앙과 불교에서는 태어난 띠에 따라 평생 나를 지켜 주는 수호신인 <b>‘팔대보살’</b>이 정해져 있다고 전해지며, 예부터 아기가 태어나면 삼신할머니가 일곱 살까지 아이를 보살펴 준다는 이야기도 있죠. 서양에서는 사람이 태어나는 순간부터 평생 곁을 지키며 위험으로부터 보호해 주는 <b>수호천사</b>가 있다고 믿습니다. 시대도, 문화도, 종교도 다르지만 한 가지 공통점이 있습니다. 바로 누군가 보이지 않는 존재가 나를 지켜 주고 있다는 믿음입니다. <br><br>어쩌면 지금까지 수많은 위기를 무사히 넘기고, 뜻밖의 행운을 만나며, 오늘도 이 자리에 있을 수 있었던 건 나만의 수호신이 곁에서 지켜 주고 있었기 때문은 아닐까요? <br><br>지금, 당신 곁에 있는 수호신을 확인해 보세요.</p>
             </div>
             <button class="story-more" id="storyMore">
               이야기 전문 보기
@@ -613,6 +616,13 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
                 </div>
               </div>
             </div>
+            <div class="field" style="margin-top:10px">
+              <label>성별</label>
+              <div class="seg">
+                <button class="on" data-gender="male">남성</button>
+                <button data-gender="female">여성</button>
+              </div>
+            </div>
             <button class="btn btn-primary" id="findBtn" style="margin-top:14px">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 3l2.2 5.6L20 10.8l-5.8 2.2L12 19l-2.2-6L4 10.8l5.8-2.2L12 3z" fill="#221503"/></svg>
               내 수호신 확인하기
@@ -638,7 +648,7 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
           <div class="greeting">
             <div class="kicker">2026. 11. 29 · 일요일</div>
             <h1 class="h1 serif">서제이님,<br>오늘도 곁에 있습니다.</h1>
-            <div class="date">경신년 · 임오월 · 계유일 · 신시(申時) 생</div>
+            <div class="date">경신년 · 임오월 · 계유일 · 신시(申時) 생<span id="homeGender"> · 남성</span></div>
           </div>
 
           <div class="card" style="padding:18px 18px 16px">
@@ -832,7 +842,7 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
             <div class="evidence" id="evidence">
               <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px">
                 <span style="font-size:13.5px;color:#8DA0B8">사주 원국 8글자</span>
-                <span style="font-size:12.5px;color:#5E7189">KST −30분 보정 · 16:55 신시</span>
+                <span style="font-size:12.5px;color:#5E7189">KST −30분 보정 · 16:55 신시<span id="sajuGender"> · 남성</span></span>
               </div>
               <div class="pillars">
                 <div class="pillar"><div class="pl">년주</div><div class="pair"><span class="ch el-metal">庚</span><span class="rd">경</span></div><div class="pair"><span class="ch el-metal">申</span><span class="rd">신</span></div><div class="el el-metal">금 · 금</div></div>
@@ -1148,8 +1158,19 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
       ? '이야기 접기 <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 15l6-6 6 6" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
       : '이야기 전문 보기 <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   });
+  let gender='male';
+  const GENDER_LABEL={male:'남성',female:'여성'};
+  function setGender(g){
+    gender=g;
+    const t=' · '+GENDER_LABEL[g];
+    const h=$('#homeGender'); if(h) h.textContent=t;
+    const s=$('#sajuGender'); if(s) s.textContent=t;
+  }
   $$('.seg button').forEach(b=>b.addEventListener('click',()=>{
-    $$('.seg button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+    const seg=b.closest('.seg');
+    seg.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    if(b.dataset.gender) setGender(b.dataset.gender);
   }));
 
   /* ---------- date / time faces ---------- */
