@@ -112,6 +112,28 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
   padding:0;outline:none;cursor:text;-webkit-text-fill-color:var(--ink);-webkit-appearance:none;appearance:none}
 .face-text input::placeholder{color:#5E7189;font-weight:600;opacity:1}
 .face-text svg{opacity:.42;flex:0 0 auto;pointer-events:none}
+/* ---- 궁합: 상대방 사주 입력 ---- */
+.partner-card{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.p-edit{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:68px;min-height:46px;
+  padding:0 16px;font-family:inherit;font-size:14.5px;font-weight:800;color:#04231A;
+  background:linear-gradient(135deg,#6EE7B7,#10B981);border:0;border-radius:999px;cursor:pointer;
+  box-shadow:0 10px 22px -14px rgba(16,185,129,.9);-webkit-tap-highlight-color:transparent}
+.p-edit:active{transform:scale(.97)}
+.p-hint{margin:10px 2px 0;font-size:13px;line-height:1.55;color:#5E7189}
+.sheet .pfield{margin-top:13px}
+.sheet label.plabel{display:block;font-size:13.5px;color:#8DA0B8;margin:0 0 6px 2px;letter-spacing:.02em}
+.sheet .pbox{display:flex;align-items:center;gap:10px;background:#0A1120;border:1px solid var(--line);
+  border-radius:14px;padding:0 13px;min-height:54px}
+.sheet .pbox input{flex:1 1 auto;min-width:0;width:100%;height:54px;padding:0;border:0;outline:none;
+  background:transparent;color:#EAF0F9;font-family:inherit;font-size:17px;font-weight:700;letter-spacing:.01em;color-scheme:dark}
+.sheet .pbox input::placeholder{color:#5E7189;font-weight:600;opacity:1}
+.sheet .pbox:focus-within{border-color:rgba(245,158,11,.55);box-shadow:0 0 0 3px rgba(245,158,11,.12)}
+.sheet .pbox svg{opacity:.5;flex:0 0 auto;pointer-events:none}
+.sheet .pseg{display:flex;gap:4px;background:#0A1120;border:1px solid var(--line);border-radius:12px;padding:3px}
+.sheet .pseg button{flex:1;min-height:42px;background:none;border:0;color:#8DA0B8;font-family:inherit;
+  font-size:15px;font-weight:700;border-radius:9px;cursor:pointer}
+.sheet .pseg button.on{background:rgba(245,158,11,.16);color:var(--gold2)}
+.sheet .prow{display:grid;grid-template-columns:1.3fr 1fr;gap:9px}
 .seg{display:flex;gap:4px;background:#0A1120;border:1px solid var(--line);border-radius:11px;padding:3px}
 .seg button{flex:1;background:none;border:0;color:var(--muted);font-family:inherit;font-size:14px;font-weight:700;padding:7px 0;border-radius:8px;cursor:pointer}
 .seg button.on{background:rgba(245,158,11,.16);color:var(--gold2)}
@@ -901,37 +923,16 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
             <button class="chip" data-rel="acquaintance">지인</button>
           </div>
 
-          <div class="card tight" style="margin-top:12px;padding:14px">
+          <div class="card tight partner-card" style="margin-top:12px;padding:14px" id="partnerCard" role="button" tabindex="0" aria-label="상대방 사주 입력하기">
             <div class="partner">
               <div class="avatar" id="pAvatar">巳</div>
               <div style="flex:1;min-width:0">
-                <div style="font-size:15.5px;font-weight:750">상대방 사주 <span style="font-size:12.5px;color:#64748B;font-weight:600">직접 입력</span></div>
+                <div style="font-size:15.5px;font-weight:750"><span id="pTitle">상대방 사주</span> <span style="font-size:12.5px;color:#64748B;font-weight:600">직접 입력</span></div>
                 <div style="font-size:13.5px;color:#8DA0B8;margin-top:3px" id="pSummary">1989. 03. 14 · 오전 9:10 · 양력 · 뱀띠</div>
               </div>
-              <button class="chip-btn" style="font-size:13px" id="pExampleBtn">예시</button>
+              <button class="p-edit" id="pEditBtn" type="button">변경</button>
             </div>
-            <div class="form-row" style="margin-top:12px">
-              <div class="field">
-                <label>상대 생년월일</label>
-                <div class="face">
-                  <span id="pDateFace">1989. 03. 14.</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="15.5" rx="3" stroke="#EAF0F9" stroke-width="1.7"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3" stroke="#EAF0F9" stroke-width="1.7" stroke-linecap="round"/></svg>
-                  <input id="pBirthDate" type="date" value="1989-03-14" aria-label="상대 생년월일">
-                </div>
-              </div>
-              <div class="field">
-                <label>태어난 시간</label>
-                <div class="face">
-                  <span id="pTimeFace">오전 9:10</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12.5" r="8.5" stroke="#EAF0F9" stroke-width="1.7"/><path d="M12 8v5l3 1.8" stroke="#EAF0F9" stroke-width="1.7" stroke-linecap="round"/></svg>
-                  <input id="pBirthTime" type="time" value="09:10" aria-label="상대 태어난 시간">
-                </div>
-              </div>
-            </div>
-            <div class="seg" style="margin-top:10px" id="pCalSeg">
-              <button class="on" data-pcal="solar">상대 양력</button>
-              <button data-pcal="lunar">상대 음력</button>
-            </div>
+            <p class="p-hint">상대방 이름·생년월일시를 넣으면 두 사람의 오행과 천을귀인으로 궁합을 바로 다시 봅니다.</p>
           </div>
 
           <!-- 1순위 · 상호 보완 수호신 판정 -->
@@ -1052,7 +1053,7 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="10" rx="2.5" stroke="#FCD34D" stroke-width="1.8"/><path d="M8.5 10V7.5a3.5 3.5 0 017 0V10" stroke="#FCD34D" stroke-width="1.8"/></svg>
             </div>
             <div style="font-size:16px;font-weight:800;margin-top:8px">작명 리포트 + 조부모님 설득 1장</div>
-            <p class="lockline" style="margin:8px 0 0">사주 적합도 92점 · 소리와 뜻, 획수까지 한 장으로 정리해 할머니께 그대로 보여 드릴 수 있는 편지 형식의 리포트입니다.</p>
+            <p class="lockline" id="premLine" style="margin:8px 0 0">사주 적합도 92점 · 소리와 뜻, 획수까지 한 장으로 정리해 할머니께 그대로 보여 드릴 수 있는 편지 형식의 리포트입니다.</p>
             <button class="cta" id="reportBtn" style="background:none;border:0;font-family:inherit;cursor:pointer;padding:0">
               미리보기 1장 열기
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="#FDE68A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1345,31 +1346,65 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
       </div>
       <p style="margin:9px 0 0;font-size:12.5px;color:#5E7189;text-align:center">이미지 저장은 실제 앱에서 사진첩에 저장됩니다.</p>
     `,
-    report: `
+    partner: `
       <button class="close" data-close aria-label="닫기"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-      <div class="kicker" style="letter-spacing:.16em;color:#FCD34D">Premium Report · 미리보기 1장</div>
-      <h4 style="margin-top:8px" id="repTitle">서하람 · 작명 리포트</h4>
-      <p style="margin:6px 0 14px;font-size:14px;color:#8DA0B8">사주 적합 92점 · 발음오행 木 · 획수 길함</p>
-      <div class="rep-line"><span>사주 적합도</span><b>92 / 100 (매우 좋음)</b></div>
-      <div class="rep-line"><span>부족한 목(木) 보완</span><b>하(夏) · 람(林) 모두 木</b></div>
-      <div class="rep-line"><span>발음오행</span><b><span id="repSound">서(金)</span> → 하(土) → 람(木)</b></div>
-      <div class="rep-line"><span>획수</span><b>총 24획 · 길</b></div>
-      <div style="margin-top:16px;padding:14px;border-radius:14px;background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.2)">
-        <div style="font-size:13px;letter-spacing:.14em;color:#FCD34D;font-weight:800">조부모님께 드리는 한 장</div>
-        <p style="margin:8px 0 0;font-size:14px;line-height:1.8;color:#D8C8A8">“어머님, 이 이름은 아이 사주에 없는 나무를 채워 주는 이름입니다. 하늘이 내린 나무처럼, 뿌리 깊게 자라라고 지었어요.”</p>
+      <div class="kicker" style="letter-spacing:.16em">Compatibility · Partner</div>
+      <h4 style="margin-top:8px">상대방 사주 입력</h4>
+      <p style="margin:6px 0 0;font-size:14px;line-height:1.65;color:#8DA0B8">이름과 태어난 시간까지 넣으면, 두 사람의 오행과 천을귀인으로 궁합을 다시 계산합니다.</p>
+
+      <div class="pfield">
+        <label class="plabel" for="ppName">상대방 이름</label>
+        <div class="pbox">
+          <input id="ppName" type="text" placeholder="예: 김민지" maxlength="12" autocomplete="off" enterkeyhint="done" spellcheck="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.4" stroke="#EAF0F9" stroke-width="1.7"/><path d="M5.5 20c.6-4 3.3-6 6.5-6s5.9 2 6.5 6" stroke="#EAF0F9" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </div>
       </div>
-      <button class="btn btn-primary" style="margin-top:16px" data-close>리포트 전체 보기</button>
-    `
+
+      <div class="prow" style="margin-top:13px">
+        <div class="pfield" style="margin-top:0">
+          <label class="plabel" for="ppDate">상대 생년월일</label>
+          <div class="pbox"><input id="ppDate" type="date" aria-label="상대 생년월일"></div>
+        </div>
+        <div class="pfield" style="margin-top:0">
+          <label class="plabel" for="ppTime">태어난 시간</label>
+          <div class="pbox"><input id="ppTime" type="time" aria-label="상대 태어난 시간"></div>
+        </div>
+      </div>
+
+      <div class="pfield">
+        <label class="plabel">양력 / 음력</label>
+        <div class="pseg" id="ppCalSeg">
+          <button type="button" data-pcal="solar">양력</button>
+          <button type="button" data-pcal="lunar">음력</button>
+        </div>
+      </div>
+
+      <div class="pfield">
+        <label class="plabel">성별</label>
+        <div class="pseg" id="ppGenderSeg">
+          <button type="button" data-pgender="female">여성</button>
+          <button type="button" data-pgender="male">남성</button>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="ppApply" style="margin-top:18px">궁합 다시 보기</button>
+      <button class="btn btn-ghost" id="ppExample" style="margin-top:8px;font-size:15px">예시로 채워 보기</button>
+      <button class="btn btn-ghost" data-close style="margin-top:8px;font-size:15px">취소</button>
+      <p style="margin:10px 0 0;font-size:12.5px;color:#5E7189;text-align:center">1930~2040년 출생까지 계산할 수 있어요.</p>
+    `,
+    report: ''
   };
   function openSheet(kind){
-    body.innerHTML = TEMPLATES[kind] || '';
+    body.innerHTML = (kind === 'report' && window.SUHOSHIN_REPORT_HTML) ? window.SUHOSHIN_REPORT_HTML() : (TEMPLATES[kind] || '');
     wrap.classList.add('open');
     if (window.SUHOSHIN_FILL_SHEET) setTimeout(window.SUHOSHIN_FILL_SHEET, 0);
     $('#sheet').scrollTop = 0;
     $$('[data-close]',wrap).forEach(el=>el.addEventListener('click',closeSheet));
     const k=$('#kakaoBtn'); if(k) k.addEventListener('click',()=>{ closeSheet(); toast('카톡 공유 시트를 여는 중 · 시안'); });
+    if (kind === 'partner' && window.SUHOSHIN_MOUNT_PARTNER) window.SUHOSHIN_MOUNT_PARTNER();
   }
   function closeSheet(){ wrap.classList.remove('open'); }
+  window.SUHOSHIN_OPEN_SHEET = openSheet;
   $('#sosBtn').addEventListener('click',()=>openSheet('sos'));
   $('#shareBtn').addEventListener('click',()=>openSheet('share'));
   $('#reportBtn').addEventListener('click',()=>openSheet('report'));
@@ -1752,7 +1787,7 @@ window.SAJU = (function () {
     name: '서제이',
     birth: { y: 1980, m: 6, d: 29, h: 17, mi: 25, lunar: false },
     gender: 'male',
-    partner: { y: 1989, m: 3, d: 14, h: 9, mi: 10, lunar: false },
+    partner: { name: '', y: 1989, m: 3, d: 14, h: 9, mi: 10, lunar: false, gender: 'female' },
     rel: 'married'
   };
 
@@ -1760,7 +1795,7 @@ window.SAJU = (function () {
     const b = state.birth;
     const me = S.compute({ year: b.y, month: b.m, day: b.d, hour: b.h, minute: b.mi, lunar: b.lunar, gender: state.gender });
     const p = state.partner;
-    const other = S.compute({ year: p.y, month: p.m, day: p.d, hour: p.h, minute: p.mi, lunar: p.lunar, gender: 'female' });
+    const other = S.compute({ year: p.y, month: p.m, day: p.d, hour: p.h, minute: p.mi, lunar: p.lunar, gender: p.gender || 'female' });
     return { me: me, other: other };
   }
 
@@ -1973,8 +2008,11 @@ window.SAJU = (function () {
     else { title = '닮은 자리보다<br><span>다른 자리가 맞물리는 사이</span>입니다'; label = '다른 결'; }
 
     const ai = S.ELEM;
-    const sub = '내게 없는 ' + a.bochan + '(' + S.EL_HANJA[a.bochan] + ') ' + a.counts[a.bochan] + '개를 상대가 ' +
-      fillByMe + '개 채우고, ' + (cheonHit ? '상대는 내 천을귀인 띠입니다.' : '서로의 오행이 다른 결로 맞물립니다.');
+    const sub = fillByMe > 0
+      ? '내게 없는 ' + a.bochan + '(' + S.EL_HANJA[a.bochan] + ') ' + a.counts[a.bochan] + '개를 상대가 ' +
+        fillByMe + '개 채우고, ' + (cheonHit ? '상대는 내 천을귀인 띠입니다.' : '서로의 오행이 다른 결로 맞물립니다.')
+      : '내게 부족한 ' + a.bochan + '(' + S.EL_HANJA[a.bochan] + ') 자리를 상대도 ' + fillByMe + '개만 채워 줍니다. ' +
+        (cheonHit ? '대신 상대는 내 천을귀인 띠라, 위기의 순간에 힘이 됩니다.' : '그래서 서로의 다른 결로 맞물리는 사이입니다.');
 
     const checks = [
       { b: '내 부족한 ' + a.bochan + '(' + S.EL_HANJA[a.bochan] + ') ' + a.counts[a.bochan] + '개',
@@ -1994,13 +2032,19 @@ window.SAJU = (function () {
     return { pct: pct, title: title, label: label, sub: sub, checks: checks, foot: foot, fillByMe: fillByMe, fillByYou: fillByYou, cheonHit: cheonHit };
   }
 
+  function partnerName() { const n = (state.partner.name || '').trim(); return n || '상대'; }
+
   function renderCouple(a, b) {
     const res = compatibility(a, b);
     setT('pAvatar', S.BRANCHES[b.pillars.year.branch]);
+    const pnm = (state.partner.name || '').trim();
+    setH('pTitle', (pnm ? escHtml(pnm) + ' 님의' : '상대방') + ' 사주');
+    setT('duoYouName', partnerName());
     setT('pSummary', b.solar.y + '. ' + String(b.solar.m).padStart(2, '0') + '. ' + String(b.solar.d).padStart(2, '0') +
       ' · ' + hhmm({ hour: b.time.hour, minute: b.time.minute }) + ' · ' + (state.partner.lunar ? '음력' : '양력') +
       ' · ' + b.name.animal + '띠');
-    setT('vDate', a.solar.y + '. ' + String(a.solar.m).padStart(2, '0') + '. ' + String(a.solar.d).padStart(2, '0'));
+    const today = new Date();
+    setT('vDate', today.getFullYear() + '. ' + String(today.getMonth() + 1).padStart(2, '0') + '. ' + String(today.getDate()).padStart(2, '0'));
     const relLabel = (typeof REL_LABEL !== 'undefined' && REL_LABEL[state.rel]) ? REL_LABEL[state.rel] : '커플';
     setH('vTitle', res.title.replace(/커플/g, relLabel));
     setT('vSub', res.sub);
@@ -2084,7 +2128,7 @@ window.SAJU = (function () {
     setT('meAvatar', nm ? (nm.length >= 2 ? nm.charAt(1) : nm.charAt(0)) : '나');
     setT('surNameText', surnameText());
     setT('duoMeName', dispName());
-    setT('duoYouName', '상대');
+    setT('duoYouName', partnerName());
     setT('repTitle', fullNameOf('하람') + ' · 작명 리포트');
     setT('repSound', surnameOf() + '(金)');
     patchShare(r || (CUR && CUR.me));
@@ -2114,21 +2158,6 @@ window.SAJU = (function () {
     state.birth.lunar = !!(cal && cal.dataset.cal === 'lunar');
     const g = document.querySelector('.seg button[data-gender].on');
     state.gender = g && g.dataset.gender === 'female' ? 'female' : 'male';
-  }
-
-  function readPartner() {
-    const dEl = document.getElementById('pBirthDate');
-    const tEl = document.getElementById('pBirthTime');
-    const cal = document.querySelector('#pCalSeg button.on');
-    if (dEl && dEl.value) {
-      const [y, m, d] = dEl.value.split('-').map(Number);
-      state.partner.y = y; state.partner.m = m; state.partner.d = d;
-    }
-    if (tEl && tEl.value) {
-      const [h, mi] = tEl.value.split(':').map(Number);
-      state.partner.h = h; state.partner.mi = mi;
-    }
-    state.partner.lunar = !!(cal && cal.dataset.pcal === 'lunar');
   }
 
   function boot() {
@@ -2165,7 +2194,6 @@ window.SAJU = (function () {
     }
 
     readOnboarding();
-    readPartner();
     render();
 
     // 온보딩 입력 변화 → 실시간 재계산
@@ -2189,27 +2217,21 @@ window.SAJU = (function () {
       });
     }
 
-    // 궁합 입력
-    ['pBirthDate', 'pBirthTime'].forEach(function (id) {
-      const el = document.getElementById(id);
-      if (el) el.addEventListener('change', function () { readPartner(); render(); });
+    // 궁합 — 상대방 사주 입력(모달 시트)
+    const pEdit = document.getElementById('pEditBtn');
+    if (pEdit) pEdit.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation(); window.SUHOSHIN_OPEN_SHEET('partner');
     });
-    $$('#pCalSeg button').forEach(function (b) {
-      b.addEventListener('click', function () {
-        $$('#pCalSeg button').forEach(x => x.classList.remove('on'));
-        b.classList.add('on');
-        readPartner(); render();
+    const pCard = document.getElementById('partnerCard');
+    if (pCard) {
+      pCard.addEventListener('click', function (e) {
+        if (e.target.closest('#pEditBtn')) return;
+        window.SUHOSHIN_OPEN_SHEET('partner');
       });
-    });
-    const ex = document.getElementById('pExampleBtn');
-    if (ex) ex.addEventListener('click', function () {
-      state.partner = { y: 1989, m: 3, d: 14, h: 9, mi: 10, lunar: false };
-      const dEl = document.getElementById('pBirthDate'), tEl = document.getElementById('pBirthTime');
-      if (dEl) dEl.value = '1989-03-14';
-      if (tEl) tEl.value = '09:10';
-      $$('#pCalSeg button').forEach((x, i) => x.classList.toggle('on', i === 0));
-      render();
-    });
+      pCard.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window.SUHOSHIN_OPEN_SHEET('partner'); }
+      });
+    }
 
     // 운세 칩
     const fc = document.getElementById('fortuneChips');
@@ -2515,7 +2537,7 @@ window.SAJU = (function () {
     const bo = (CUR && CUR.me) ? CUR.me.bochan : '목';
     return NAME_POOL.map(function (c) {
       const syl = c.n.length - 1;                 // 성 제외
-      const score = Math.min(99, c.score + (c.el === bo ? 4 : 0) + (nameReaction[c.n] === 'like' ? 5 : nameReaction[c.n] === 'nope' ? -8 : 0));
+      const score = Math.min(99, Math.round(c.score * 0.86) + (c.el === bo ? 20 : 0) + (nameReaction[c.n] === 'like' ? 5 : nameReaction[c.n] === 'nope' ? -8 : 0));
       return Object.assign({}, c, { syl: syl, adj: score, boost: c.el === bo, given: c.n.slice(1) });
     });
   }
@@ -2534,7 +2556,7 @@ window.SAJU = (function () {
       if (nameFilters.element && c.el !== bo) return false;
       if (nameReaction[c.n] === 'nope') return false;
       return true;
-    }).sort((x, y) => y.adj - x.adj);
+    }).sort((x, y) => y.adj - x.adj || y.score - x.score);
   }
 
   function renderNames(r) {
@@ -2543,7 +2565,10 @@ window.SAJU = (function () {
     const rows = filterNames(r);
     const bo = r ? r.bochan : '목';
     const et = document.getElementById('elemTag');
-    if (et) et.textContent = bo + '(' + S.EL_HANJA[bo] + ')';
+    if (et) et.textContent = '현재 ' + bo + '(' + S.EL_HANJA[bo] + ')';
+    const prem = document.getElementById('premLine');
+    if (prem) prem.textContent = '사주 적합도 ' + (rows[0] ? rows[0].adj : 92) + '점 · 부족한 ' + bo + '(' + S.EL_HANJA[bo] +
+      ') 보강 · 소리와 뜻, 획수까지 한 장으로 정리한 편지 형식의 리포트입니다.';
     list.innerHTML = rows.length ? rows.map(function (c) {
       return '<div class="name-card" data-name="' + c.n + '">' +
         '<div style="flex:1;min-width:0"><div class="nm">' + fullNameOf(c.given) +
@@ -2627,6 +2652,115 @@ window.SAJU = (function () {
       renderNames(CUR ? CUR.me : null);
     });
   }
+
+
+
+  /* 상대방 사주 입력 시트 헬퍼 */
+  function pToast(msg) {
+    const t = document.getElementById('toast');
+    if (!t) return;
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(pToast._t);
+    pToast._t = setTimeout(function () { t.classList.remove('show'); }, 1900);
+  }
+  function pCloseSheet() { const w = document.getElementById('sheetWrap'); if (w) w.classList.remove('open'); }
+
+  /* ---------- 궁합: 상대방 사주 입력 시트 ---------- */
+  function fmtDateInput(p) { return p.y + '-' + String(p.m).padStart(2, '0') + '-' + String(p.d).padStart(2, '0'); }
+  function fmtTimeInput(p) { return String(p.h).padStart(2, '0') + ':' + String(p.mi).padStart(2, '0'); }
+
+  function mountPartnerSheet() {
+    const p = state.partner;
+    const nEl = document.getElementById('ppName');
+    const dEl = document.getElementById('ppDate');
+    const tEl = document.getElementById('ppTime');
+    if (nEl) nEl.value = p.name || '';
+    if (dEl) dEl.value = fmtDateInput(p);
+    if (tEl) tEl.value = fmtTimeInput(p);
+    const setOn = function (sel, match) {
+      $$(sel).forEach(function (b) { b.classList.toggle('on', !!match(b)); });
+    };
+    setOn('#ppCalSeg button', function (b) { return (b.dataset.pcal === 'lunar') === !!p.lunar; });
+    setOn('#ppGenderSeg button', function (b) { return b.dataset.pgender === (p.gender || 'female'); });
+    $$('#ppCalSeg button').forEach(function (b) {
+      b.addEventListener('click', function () { setOn('#ppCalSeg button', function (x) { return x === b; }); });
+    });
+    $$('#ppGenderSeg button').forEach(function (b) {
+      b.addEventListener('click', function () { setOn('#ppGenderSeg button', function (x) { return x === b; }); });
+    });
+    const apply = document.getElementById('ppApply');
+    if (apply) apply.addEventListener('click', function (e) { e.preventDefault(); applyPartner(); });
+    const eg = document.getElementById('ppExample');
+    if (eg) eg.addEventListener('click', function () {
+      state.partner = { name: '김민지', y: 1992, m: 7, d: 21, h: 7, mi: 40, lunar: false, gender: 'female' };
+      mountPartnerSheet();
+    });
+  }
+
+  function applyPartner() {
+    const nEl = document.getElementById('ppName');
+    const dEl = document.getElementById('ppDate');
+    const tEl = document.getElementById('ppTime');
+    const cal = document.querySelector('#ppCalSeg button.on');
+    const gen = document.querySelector('#ppGenderSeg button.on');
+    const prev = state.partner;
+    let y, m, d, h, mi;
+    if (dEl && dEl.value) { const a = dEl.value.split('-').map(Number); y = a[0]; m = a[1]; d = a[2]; }
+    if (tEl && tEl.value) { const a = tEl.value.split(':').map(Number); h = a[0]; mi = a[1]; }
+    if (!y || !m || !d) { pToast('상대방 생년월일을 먼저 넣어 주세요'); if (dEl && dEl.focus) dEl.focus(); return; }
+    if (y < 1930 || y > 2040) { pToast('1930~2040년 출생까지 넣을 수 있어요'); return; }
+    if (h === undefined || isNaN(h)) { h = prev.h; mi = prev.mi; }
+    if (mi === undefined || isNaN(mi)) mi = 0;
+    state.partner = {
+      name: nEl ? nEl.value.trim() : (prev.name || ''),
+      y: y, m: m, d: d, h: h, mi: mi,
+      lunar: !!(cal && cal.dataset.pcal === 'lunar'),
+      gender: (gen && gen.dataset.pgender) ? gen.dataset.pgender : (prev.gender || 'female')
+    };
+    readOnboarding();   // '나'의 최신 기본정보도 함께 반영
+    render();
+    pCloseSheet();
+    pToast('상대방 사주를 반영했어요');
+    const sc = document.getElementById('screen-couple');
+    const v = document.querySelector('#screen-couple .verdict');
+    if (sc && v) {
+      const top = Math.max(0, v.offsetTop - 58);
+      if (sc.scrollTo) sc.scrollTo({ top: top, behavior: 'smooth' }); else sc.scrollTop = top;
+    }
+  }
+
+  /* ---------- 작명 리포트(현재 사주 기준) ---------- */
+  function reportHTML() {
+    const r = (typeof CUR !== 'undefined' && CUR) ? CUR.me : null;
+    const bo = r ? r.bochan : '목';
+    const bi = S.ELEM[bo];
+    const elTag = bo + '(' + S.EL_HANJA[bo] + ')';
+    const cands = (r && typeof filterNames === 'function') ? filterNames(r) : [];
+    const top = cands[0] || { n: '서하람', given: '하람', el: '목', adj: 92 };
+    const given = top.given || String(top.n).slice(1);
+    const score = top.adj || 92;
+    const boName = bi ? bi.name : '';
+    const boCnt = r ? r.counts[bo] : 0;
+    const letter = { 목: '하늘이 내린 나무처럼', 화: '해가 뜨듯 환하게', 토: '큰 산처럼 든든하게', 금: '벼려 낸 쇠처럼 단단하게', 수: '큰 물처럼 넓게' }[bo] || '깊이 뿌리내리라고';
+    return `
+      <button class="close" data-close aria-label="닫기"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+      <div class="kicker" style="letter-spacing:.16em;color:#FCD34D">Premium Report · 미리보기 1장</div>
+      <h4 style="margin-top:8px">${fullNameOf(given)} · 작명 리포트</h4>
+      <p style="margin:6px 0 14px;font-size:14px;color:#8DA0B8">사주 적합 ${score}점 · 발음오행 ${top.el} · 부족 ${elTag} 보강</p>
+      <div class="rep-line"><span>사주 적합도</span><b>${score} / 100 (${score >= 90 ? '매우 좋음' : score >= 82 ? '좋음' : '무난함'})</b></div>
+      <div class="rep-line"><span>부족한 ${elTag} 보완</span><b>${given} · ${top.el} 계열</b></div>
+      <div class="rep-line"><span>발음오행</span><b>${surnameOf()} → ${given}(${top.el})</b></div>
+      <div class="rep-line"><span>보완 수호신</span><b>${boName} · ${bo} ${boCnt}개</b></div>
+      <div style="margin-top:16px;padding:14px;border-radius:14px;background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.2)">
+        <div style="font-size:13px;letter-spacing:.14em;color:#FCD34D;font-weight:800">조부모님께 드리는 한 장</div>
+        <p style="margin:8px 0 0;font-size:14px;line-height:1.8;color:#D8C8A8">“어머님, 이 이름은 아이 사주에 부족한 ${josa(elTag, '을를')} 채워 주는 이름입니다. ${letter}, ${given}${hasJong(given) ? '이라는' : '라는'} 이름으로 불러 주세요.”</p>
+      </div>
+      <button class="btn btn-primary" style="margin-top:16px" data-close>리포트 전체 보기</button>
+    `;
+  }
+
+  window.SUHOSHIN_MOUNT_PARTNER = mountPartnerSheet;
+  window.SUHOSHIN_REPORT_HTML = reportHTML;
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
