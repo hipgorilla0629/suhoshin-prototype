@@ -144,6 +144,14 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
 .sheet .pseg button.on{background:rgba(245,158,11,.16);color:var(--gold2)}
 .sheet .prow{display:grid;grid-template-columns:1.3fr 1fr;gap:9px}
 /* ---- 작명: 가족 사주 카드 ---- */
+/* 인기 이름 순위 */
+.rank-row{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;background:#0C1424;border:1px solid var(--line2);margin-top:6px;font-size:14.5px;color:#D5E0EE}
+.rank-row .rk{width:30px;flex:0 0 30px;font-weight:800;color:#FCD34D;font-variant-numeric:tabular-nums}
+.rank-row .nm2{flex:1;font-weight:700;font-family:var(--serif);font-size:17px}
+.rank-row .gd{font-size:12px;color:#8DA0B8;border:1px solid var(--line2);border-radius:999px;padding:2px 8px;flex:0 0 auto}
+.rank-row.top10{background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.22)}
+.rank-row.rk-head{background:none;border:0;padding:4px 10px;margin-top:10px;font-size:12px;color:#64748B}
+.rank-row.rk-head .nm2{font-family:inherit;font-size:12px;font-weight:700;color:#64748B}
 .fex-row{display:none;align-items:center;gap:8px;margin-top:9px;padding:9px 11px;border-radius:11px;background:#0B1322;border:1px solid var(--line2)}
 .fex-row.show{display:flex}
 .fex-l{font-size:12.5px;color:#8DA0B8;flex:0 0 auto;font-weight:700}
@@ -1147,12 +1155,15 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
               <button class="fchip" data-filter="chic">세련된</button>
               <button class="fchip" data-filter="soft">부드러운</button>
               <button class="fchip" data-filter="solid">단단한</button>
+              <button class="fchip" data-filter="warm">정감있는</button>
             </div>
             <div class="filters" style="margin-top:8px" id="fExtra">
               <button class="fchip" data-filter="english">영어 발음 호환</button>
               <button class="fchip" data-filter="element">부족 오행 보강<span id="elemTag" style="color:#6EE7B7;margin-left:4px">목</span></button>
             </div>
           </div>
+
+          <button class="btn btn-ghost" id="rankBtn" style="margin-top:12px;font-size:15px">📊 인기 이름 순위 TOP 50 보기</button>
 
           <div id="nameList" style="margin-top:14px"></div>
 
@@ -1501,6 +1512,65 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
       <button class="btn btn-ghost" data-close style="margin-top:8px;font-size:15px">취소</button>
       <p style="margin:10px 0 0;font-size:12.5px;color:#5E7189;text-align:center">1930~2040년 출생까지 계산할 수 있어요.</p>
     `,
+    rank: `
+      <button class="close" data-close aria-label="닫기"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+      <div class="kicker" style="letter-spacing:.16em">Popular Names</div>
+      <h4 style="margin-top:8px">그 해 가장 많이 지은 이름 TOP 50</h4>
+      <p style="margin:6px 0 0;font-size:13.5px;line-height:1.6;color:#8DA0B8">1~10위처럼 <b style="color:#E9D6B0">너무 흔한 이름은 피하고</b> 싶을 때 참고하세요. 최근 한국 출생신고 흐름을 예시로 정리했습니다.</p>
+      <div class="rank-row rk-head"><span class="rk">순위</span><span class="nm2">이름</span><span class="gd">성별</span></div>
+      <div class="rank-row top10"><span class="rk">1</span><span class="nm2">서준</span><span class="gd">남</span></div>
+      <div class="rank-row top10"><span class="rk">2</span><span class="nm2">서연</span><span class="gd">여</span></div>
+      <div class="rank-row top10"><span class="rk">3</span><span class="nm2">도윤</span><span class="gd">남</span></div>
+      <div class="rank-row top10"><span class="rk">4</span><span class="nm2">하윤</span><span class="gd">여</span></div>
+      <div class="rank-row top10"><span class="rk">5</span><span class="nm2">시우</span><span class="gd">남</span></div>
+      <div class="rank-row top10"><span class="rk">6</span><span class="nm2">지유</span><span class="gd">여</span></div>
+      <div class="rank-row top10"><span class="rk">7</span><span class="nm2">하준</span><span class="gd">남</span></div>
+      <div class="rank-row top10"><span class="rk">8</span><span class="nm2">민서</span><span class="gd">여</span></div>
+      <div class="rank-row top10"><span class="rk">9</span><span class="nm2">지호</span><span class="gd">남</span></div>
+      <div class="rank-row top10"><span class="rk">10</span><span class="nm2">지우</span><span class="gd">여</span></div>
+      <div class="rank-row"><span class="rk">11</span><span class="nm2">이준</span><span class="gd">남</span></div>
+      <div class="rank-row"><span class="rk">12</span><span class="nm2">하은</span><span class="gd">여</span></div>
+      <div class="rank-row"><span class="rk">13</span><span class="nm2">예준</span><span class="gd">남</span></div>
+      <div class="rank-row"><span class="rk">14</span><span class="nm2">지아</span><span class="gd">여</span></div>
+      <div class="rank-row"><span class="rk">15</span><span class="nm2">건우</span><span class="gd">남</span></div>
+      <div class="rank-row"><span class="rk">16</span><span class="nm2">수아</span><span class="gd">여</span></div>
+      <div class="rank-row"><span class="rk">17</span><span class="nm2">유준</span><span class="gd">남</span></div>
+      <div class="rank-row"><span class="rk">18</span><span class="nm2">지윤</span><span class="gd">여</span></div>
+      <div class="rank-row"><span class="rk">19</span><span class="nm2">지후</span><span class="gd">남</span></div>
+      <div class="rank-row"><span class="rk">20</span><span class="nm2">채원</span><span class="gd">여</span></div>
+      <div class="rank-row"><span class="rk">21</span><span class="nm2">준우</span><span class="gd">남</span></div>
+      <div class="rank-row"><span class="rk">22</span><span class="nm2">서아</span><span class="gd">여</span></div>
+      <div class="rank-row"><span class="rk">23</span><span class="nm2">준서</span><span class="gd">남</span></div>
+      <div class="rank-row"><span class="rk">24</span><span class="nm2">시은</span><span class="gd">여</span></div>
+      <div class="rank-row"><span class="rk">25</span><span class="nm2">도현</span><span class="gd">남</span></div>
+      <div class="rank-row"><span class="rk">26</span><span class="nm2">아린</span><span class="gd">여</span></div>
+      <div class="rank-row"><span class="rk">27</span><span class="nm2">지환</span><span class="gd">남</span></div>
+      <div class="rank-row"><span class="rk">28</span><span class="nm2">다은</span><span class="gd">여</span></div>
+      <div class="rank-row"><span class="rk">29</span><span class="nm2">선우</span><span class="gd">남</span></div>
+      <div class="rank-row"><span class="rk">30</span><span class="nm2">예은</span><span class="gd">여</span></div>
+      <div class="rank-row"><span class="rk">31</span><span class="nm2">연우</span><span class="gd">남</span></div>
+      <div class="rank-row"><span class="rk">32</span><span class="nm2">은서</span><span class="gd">여</span></div>
+      <div class="rank-row"><span class="rk">33</span><span class="nm2">정우</span><span class="gd">남</span></div>
+      <div class="rank-row"><span class="rk">34</span><span class="nm2">소율</span><span class="gd">여</span></div>
+      <div class="rank-row"><span class="rk">35</span><span class="nm2">승우</span><span class="gd">남</span></div>
+      <div class="rank-row"><span class="rk">36</span><span class="nm2">예린</span><span class="gd">여</span></div>
+      <div class="rank-row"><span class="rk">37</span><span class="nm2">지훈</span><span class="gd">남</span></div>
+      <div class="rank-row"><span class="rk">38</span><span class="nm2">나은</span><span class="gd">여</span></div>
+      <div class="rank-row"><span class="rk">39</span><span class="nm2">은우</span><span class="gd">남</span></div>
+      <div class="rank-row"><span class="rk">40</span><span class="nm2">유나</span><span class="gd">여</span></div>
+      <div class="rank-row"><span class="rk">41</span><span class="nm2">시윤</span><span class="gd">남</span></div>
+      <div class="rank-row"><span class="rk">42</span><span class="nm2">서영</span><span class="gd">여</span></div>
+      <div class="rank-row"><span class="rk">43</span><span class="nm2">민준</span><span class="gd">남</span></div>
+      <div class="rank-row"><span class="rk">44</span><span class="nm2">지민</span><span class="gd">여</span></div>
+      <div class="rank-row"><span class="rk">45</span><span class="nm2">이안</span><span class="gd">남</span></div>
+      <div class="rank-row"><span class="rk">46</span><span class="nm2">하린</span><span class="gd">여</span></div>
+      <div class="rank-row"><span class="rk">47</span><span class="nm2">수호</span><span class="gd">남</span></div>
+      <div class="rank-row"><span class="rk">48</span><span class="nm2">서우</span><span class="gd">여</span></div>
+      <div class="rank-row"><span class="rk">49</span><span class="nm2">지안</span><span class="gd">남</span></div>
+      <div class="rank-row"><span class="rk">50</span><span class="nm2">윤서</span><span class="gd">여</span></div>
+      <p style="margin:12px 0 0;font-size:12px;color:#5E7189;text-align:center">예시 데이터 · 실제 통계와 다를 수 있어요.</p>
+      <button class="btn btn-ghost" data-close style="margin-top:12px">닫기</button>
+    `,
     report: ''
   };
   function openSheet(kind){
@@ -1517,6 +1587,7 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
   $('#sosBtn').addEventListener('click',()=>openSheet('sos'));
   $('#shareBtn').addEventListener('click',()=>openSheet('share'));
   $('#reportBtn').addEventListener('click',()=>openSheet('report'));
+  $('#rankBtn').addEventListener('click',()=>openSheet('rank'));
   document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeSheet(); });
 
   /* ---------- deep link for screenshots ---------- */
@@ -2711,15 +2782,19 @@ window.SAJU = (function () {
 
   /* ---------- 작명 후보 ---------- */
   const NAME_POOL = [
-    { n: '서하람', hj: '夏嵐', hjMean: '여름 하 · 아지랑이 람', mean: '하늘이 내린 나무', el: '목', feel: ['chic'], g: ['neutral'], eng: false, dol: true, score: 92 },
-    { n: '서이안', hj: '怡安', hjMean: '기쁠 이 · 편안 안', mean: '편안한 이로움', el: '목', feel: ['chic', 'soft'], g: ['neutral'], eng: true, score: 88 },
+    { n: '서정우', hj: '情宇', hjMean: '뜻 정 · 집 우', mean: '마음을 담는 사람', el: '수', feel: ['warm', 'solid'], g: ['boy'], eng: true, score: 85 },
+    { n: '서다온', hj: '多溫', hjMean: '많을 다 · 따뜻할 온', mean: '좋은 일이 다 오는', el: '화', feel: ['warm', 'soft'], g: ['neutral'], eng: false, score: 80 },
+    { n: '서보람', hj: '寶嵐', hjMean: '보배 보 · 아지랑이 람', mean: '보배로운 사람', el: '목', feel: ['warm'], g: ['neutral'], eng: false, score: 82 },
+    { n: '서은서', hj: '恩瑞', hjMean: '은혜 은 · 상서 서', mean: '은혜로운 기운', el: '토', feel: ['warm', 'soft'], g: ['girl'], eng: true, score: 86 },
+    { n: '서하람', hj: '夏嵐', hjMean: '여름 하 · 아지랑이 람', mean: '하늘이 내린 나무', el: '목', feel: ['chic', 'warm'], g: ['neutral'], eng: false, dol: true, score: 92 },
+    { n: '서이안', hj: '怡安', hjMean: '기쁠 이 · 편안 안', mean: '편안한 이로움', el: '목', feel: ['chic', 'soft', 'warm'], g: ['neutral'], eng: true, score: 88 },
     { n: '서도윤', hj: '道潤', hjMean: '길 도 · 윤택할 윤', mean: '도를 잇는 윤택함', el: '토', feel: ['solid'], g: ['boy'], eng: false, score: 78 },
-    { n: '서가온', hj: '嘉溫', hjMean: '아름다울 가 · 따뜻할 온', mean: '가운데, 중심', el: '화', feel: ['soft'], g: ['neutral'], eng: false, score: 71 },
+    { n: '서가온', hj: '嘉溫', hjMean: '아름다울 가 · 따뜻할 온', mean: '가운데, 중심', el: '화', feel: ['soft', 'warm'], g: ['neutral'], eng: false, score: 71 },
     { n: '서지후', hj: '智厚', hjMean: '지혜 지 · 두터울 후', mean: '뜻을 세우는 사람', el: '금', feel: ['chic'], g: ['boy'], eng: true, score: 84 },
-    { n: '서아린', hj: '娥林', hjMean: '아름다울 아 · 수풀 림', mean: '아름다운 숲', el: '목', feel: ['soft'], g: ['girl'], eng: true, score: 90 },
+    { n: '서아린', hj: '娥林', hjMean: '아름다울 아 · 수풀 림', mean: '아름다운 숲', el: '목', feel: ['soft', 'warm'], g: ['girl'], eng: true, score: 90 },
     { n: '서시우', hj: '時雨', hjMean: '때 시 · 비 우', mean: '비를 머금은 새벽', el: '수', feel: ['chic'], g: ['boy'], eng: true, score: 83 },
     { n: '서하준', hj: '夏準', hjMean: '여름 하 · 법도 준', mean: '빛나는 준수함', el: '금', feel: ['solid'], g: ['boy'], eng: true, dol: true, score: 81 },
-    { n: '서예린', hj: '藝潾', hjMean: '재주 예 · 맑을 린', mean: '맑은 예의', el: '목', feel: ['soft'], g: ['girl'], eng: true, score: 87 },
+    { n: '서예린', hj: '藝潾', hjMean: '재주 예 · 맑을 린', mean: '맑은 예의', el: '목', feel: ['soft', 'warm'], g: ['girl'], eng: true, score: 87 },
     { n: '서준', hj: '準', hjMean: '법도 준', mean: '높이 뜻을 세움', el: '토', feel: ['solid'], g: ['boy'], eng: true, score: 76 },
     { n: '서윤', hj: '潤', hjMean: '윤택할 윤', mean: '이끌어 주는 사람', el: '수', feel: ['soft'], g: ['neutral'], eng: true, score: 82 },
     { n: '서진', hj: '眞', hjMean: '참 진', mean: '나아가는 힘', el: '화', feel: ['solid'], g: ['boy'], eng: true, score: 74 },
@@ -2730,13 +2805,13 @@ window.SAJU = (function () {
     { n: '서린', hj: '潾', hjMean: '맑을 린', mean: '맑은 물결', el: '수', feel: ['soft'], g: ['girl'], eng: true, score: 79 },
     { n: '서온', hj: '溫', hjMean: '따뜻할 온', mean: '온전함', el: '화', feel: ['soft'], g: ['neutral'], eng: true, score: 72 },
     { n: '서우빈', hj: '宇彬', hjMean: '집 우 · 빛날 빈', mean: '빛나는 손님', el: '금', feel: ['chic'], g: ['boy'], eng: false, score: 77 },
-    { n: '서채원', hj: '彩媛', hjMean: '빛깔 채 · 아리따울 원', mean: '빛깔 있는 근원', el: '목', feel: ['soft'], g: ['girl'], eng: true, score: 89 },
+    { n: '서채원', hj: '彩媛', hjMean: '빛깔 채 · 아리따울 원', mean: '빛깔 있는 근원', el: '목', feel: ['soft', 'warm'], g: ['girl'], eng: true, score: 89 },
     { n: '서태오', hj: '泰旿', hjMean: '클 태 · 밝을 오', mean: '큰 다섯 기운', el: '토', feel: ['solid'], g: ['boy'], eng: false, score: 75 },
-    { n: '서나윤', hj: '娜潤', hjMean: '아리따울 나 · 윤택할 윤', mean: '고운 이끌림', el: '수', feel: ['soft'], g: ['girl'], eng: false, score: 84 },
+    { n: '서나윤', hj: '娜潤', hjMean: '아리따울 나 · 윤택할 윤', mean: '고운 이끌림', el: '수', feel: ['soft', 'warm'], g: ['girl'], eng: false, score: 84 },
     { n: '서현우', hj: '賢宇', hjMean: '어질 현 · 집 우', mean: '너른 집', el: '토', feel: ['solid'], g: ['boy'], eng: false, score: 82 },
-    { n: '서유나', hj: '柔娜', hjMean: '부드러울 유 · 아리따울 나', mean: '부드러운 사람', el: '화', feel: ['chic', 'soft'], g: ['girl'], eng: true, score: 86 },
+    { n: '서유나', hj: '柔娜', hjMean: '부드러울 유 · 아리따울 나', mean: '부드러운 사람', el: '화', feel: ['chic', 'soft', 'warm'], g: ['girl'], eng: true, score: 86 },
     { n: '서담우', hj: '潭宇', hjMean: '못 담 · 집 우', mean: '이야기를 담는 사람', el: '수', feel: ['solid'], g: ['boy'], eng: false, score: 78 },
-    { n: '서아영', hj: '娥榮', hjMean: '아름다울 아 · 영화 영', mean: '맑게 빛남', el: '목', feel: ['soft'], g: ['girl'], eng: true, score: 83 }
+    { n: '서아영', hj: '娥榮', hjMean: '아름다울 아 · 영화 영', mean: '맑게 빛남', el: '목', feel: ['soft', 'warm'], g: ['girl'], eng: true, score: 83 }
   ];
   const KIN = { '지후': 1, '예린': 1, '준': 1, '현우': 1 };
   const AWKWARD = { '안': 1, '온': 1, '윤': 1 };
@@ -2993,7 +3068,7 @@ window.SAJU = (function () {
     set('#fGender .fchip[data-filter="neutral"]', nameFilters.gender === 'neutral');
     set('#fLength .fchip[data-filter="one"]', nameFilters.length === 'one');
     set('#fLength .fchip[data-filter="two"]', nameFilters.length === 'two');
-    ['chic', 'soft', 'solid'].forEach(function (f) {
+    ['chic', 'soft', 'solid', 'warm'].forEach(function (f) {
       set('#fFeel .fchip[data-filter="' + f + '"]', nameFilters.feel.indexOf(f) >= 0);
     });
     set('#fExtra .fchip[data-filter="english"]', nameFilters.english);
@@ -3067,6 +3142,9 @@ window.SAJU = (function () {
     if (nEl) nEl.value = p.name || '';
     if (dEl) dEl.value = fmtDateInput(p);
     if (tEl) tEl.value = fmtTimeInput(p);
+    const applyBtn = document.getElementById('ppApply');
+    if (applyBtn && applyBtn.dataset.bound === '1') return;   // 예시 버튼으로 값만 다시 채울 때 중복 바인딩 방지
+    if (applyBtn) applyBtn.dataset.bound = '1';
     const setOn = function (sel, match) {
       $$(sel).forEach(function (b) { b.classList.toggle('on', !!match(b)); });
     };
