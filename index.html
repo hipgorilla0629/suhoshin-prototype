@@ -1120,7 +1120,7 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
             </div>
             <div class="fex-row show" id="kinRow">
               <span class="fex-l">친인척 이름</span>
-              <input class="fex" id="kinInput" type="text" placeholder="예: 도윤, 서연 (쉼표로 구분)" autocomplete="off" spellcheck="false" aria-label="친인척 이름">
+              <input class="fex" id="kinInput" type="text" value="지후, 예린, 준, 현우" placeholder="예: 도윤, 서연 (쉼표로 구분)" autocomplete="off" spellcheck="false" aria-label="친인척 이름">
             </div>
             <div style="margin-top:11px;display:flex;align-items:center;gap:8px">
               <span style="font-size:13px;color:#8DA0B8">아기 성씨</span>
@@ -2412,10 +2412,13 @@ window.SAJU = (function () {
       renderNames(CUR ? CUR.me : null);
     });
     const kinInput = document.getElementById('kinInput');
-    if (kinInput) kinInput.addEventListener('input', function () {
+    if (kinInput) {
       nameFilters.kinNames = parseKinNames(kinInput.value);
-      renderNames(CUR ? CUR.me : null);
-    });
+      kinInput.addEventListener('input', function () {
+        nameFilters.kinNames = parseKinNames(kinInput.value);
+        renderNames(CUR ? CUR.me : null);
+      });
+    }
 
     // 작명 — 가족 사주 입력 (아빠·엄마·아이)
     ['dad', 'mom'].forEach(function (k) {
@@ -2918,12 +2921,9 @@ window.SAJU = (function () {
     return candidateList(r).filter(function (c) {
       if (nameFilters.dolrim) {
         const dol = (nameFilters.dolrimChar || '').trim();
-        if (dol ? c.given.indexOf(dol) >= 0 : c.dol) return false;
+        if (dol && c.given.indexOf(dol) >= 0) return false;
       }
-      if (nameFilters.kin) {
-        const kinList = nameFilters.kinNames.length ? nameFilters.kinNames : KIN_DEFAULT;
-        if (kinList.indexOf(c.given) >= 0) return false;
-      }
+      if (nameFilters.kin && nameFilters.kinNames.indexOf(c.given) >= 0) return false;
       if (nameFilters.surname && AWKWARD[c.given]) return false;
       if (nameFilters.gender && c.g.indexOf(nameFilters.gender) < 0) return false;
       if (nameFilters.length === 'one' && c.syl !== 1) return false;
@@ -2946,7 +2946,7 @@ window.SAJU = (function () {
     const et = document.getElementById('elemTag');
     if (et) et.textContent = (familyMode ? '가족 ' : '현재 ') + bo + '(' + S.EL_HANJA[bo] + ')';
     const kinEl = document.getElementById('kinLabel');
-    if (kinEl) kinEl.textContent = '친인척 이름 제외 · ' + (nameFilters.kinNames.length || KIN_DEFAULT.length) + '명';
+    if (kinEl) kinEl.textContent = '친인척 이름 제외 · ' + nameFilters.kinNames.length + '명';
     const dolEl = document.getElementById('dolrimLabel');
     if (dolEl) dolEl.textContent = nameFilters.dolrimChar ? ('돌림자 ‘' + nameFilters.dolrimChar + '’ 제외') : '돌림자 제외';
     const kinRow = document.getElementById('kinRow');
