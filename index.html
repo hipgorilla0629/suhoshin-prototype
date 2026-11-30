@@ -983,8 +983,8 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
 p.bo-why,
 p.best-why,
 p.vsub,
-p.p-hint,
-p.footnote{font-size:18px;line-height:1.74}
+p.p-hint{font-size:18px;line-height:1.74}
+p.footnote{font-size:16.5px;line-height:1.72}
 
 /* ---------- 2. 리스트 · 카드 내용 17.5px ---------- */
 .mini-row,
@@ -1010,6 +1010,7 @@ p.footnote{font-size:18px;line-height:1.74}
 .name-card .mean,
 .np-birth{font-size:17px;line-height:1.5}
 .rx-item{font-size:17px;line-height:1.66}
+.verdict .vsub{font-size:17.5px;line-height:1.66}
 .vcheck{font-size:16px;line-height:1.55}
 .verdict-foot span{font-size:15.5px}
 
@@ -2851,6 +2852,7 @@ p.footnote{font-size:18px;line-height:1.74}
   /* ---------- deep link for screenshots ---------- */
   const sc = params.get('screen');
   if(sc) show(sc);
+  if(params.get('mode')==='adult' && window.SUHOSHIN_SET_NAMING_MODE) window.SUHOSHIN_SET_NAMING_MODE('adult');
   if(params.get('expand')==='1') setSaju(true);
   if(params.get('mission')){ $$('.mission input').forEach((cb,i)=>{ cb.checked = i < Number(params.get('mission')); }); updateMission(); }
   if(params.get('rel')) setRel(params.get('rel'));
@@ -6628,6 +6630,7 @@ window.FORTUNE_DEEP = (function () {
   }
   window.SUHOSHIN_OPEN_PAY = openPayModal;
   window.SUHOSHIN_NAMING_IS_ADULT = function () { return namingMode === 'adult'; };
+  window.SUHOSHIN_SET_NAMING_MODE = setNamingMode;
 
   /* ---------- 개명 대상자(본인) 한문 이름 — 글자별 한자 셀렉트 (온보딩과 양방향 동기화) ---------- */
   var adPick = null;
