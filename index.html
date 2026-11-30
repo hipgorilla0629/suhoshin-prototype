@@ -6537,10 +6537,24 @@ window.FORTUNE_DEEP = (function () {
     const hs = hanjaStrokes(me.given, me.hjGiven);
     const total = strokeOfHanja(me.kr, me.hj) + hs.total;
     const bo = needElement();
+    /* 자원오행 — 실제로 고른 한자 기준, 안 고른 글자만 대표 한자로 보충 */
+    const sylAll = [me.kr].concat(Array.prototype.slice.call(me.given));
+    const hjAll = [me.hj].concat(Array.prototype.slice.call(me.hjGiven || ''));
+    const resEls = [];
+    let resAssumed = false;
+    sylAll.forEach(function (syl, i) {
+      let el = hjElOf(syl, hjAll[i] || '');
+      if (!el) {
+        const list = hanjaChoices(syl).filter(function (o) { return !o.x; });
+        if (list.length) { el = list[0].e || ''; if (el) resAssumed = true; }
+      }
+      if (el) resEls.push(el);
+    });
     return {
       self: me, chain: chain, saeng: st.saeng, geuk: st.geuk, same: st.same,
       total: hs.known ? total : 0, suri: hs.known ? suriInfo(total) : null,
-      assumed: hs.assumed, hasBo: chain.indexOf(bo) >= 0, bo: bo
+      assumed: hs.assumed, resEls: resEls, resAssumed: resAssumed,
+      hasBo: chain.indexOf(bo) >= 0, bo: bo
     };
   }
 
