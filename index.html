@@ -4105,8 +4105,8 @@ window.FORTUNE_DEEP = (function () {
       const p = res.brInfo.chungPairs[0];
       const mine = S.BRANCH_KR[p.x] + '(' + S.BRANCHES[p.x] + ')', yours = S.BRANCH_KR[p.y] + '(' + S.BRANCHES[p.y] + ')';
       out.push({
-        t: '갈등 지점 1 · ' + BR_POS[p.a] + ' ' + mine + ' ↔ ' + BR_POS[p.b] + ' ' + yours + '의 충',
-        s: '두 사람 사이에서 가장 세게 부딪히는 자리는 ' + BR_POS[p.a] + '와 ' + BR_POS[p.b] + '입니다. ' +
+        t: '갈등 지점 1 · 내 ' + BR_POS[p.a] + ' ' + mine + ' ↔ 상대 ' + BR_POS[p.b] + ' ' + yours + '의 충',
+        s: '두 사람 사이에서 가장 세게 부딪히는 자리는 내 ' + BR_POS[p.a] + '(' + mine + ')와 상대 ' + BR_POS[p.b] + '(' + yours + ')입니다. ' +
           (p.a === 2 || p.b === 2 ? '일지가 걸린 충이라, 가까워질수록 생활 습관과 고집이 정면으로 부딪힙니다.' : '생활의 리듬과 판단 기준이 어긋나는 자리라, 같은 일을 두고도 결론이 다릅니다.') +
           ' 충은 감정이 아니라 속도의 문제로 나타납니다.',
         a: '대화법: 결론을 먼저 말하지 말고 “나는 이렇게 느꼈어”로 시작하기. 감정이 올라온 날은 그 자리에서 결론을 내지 말고 24시간 뒤에 다시 꺼내세요. ' +
