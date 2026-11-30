@@ -6700,8 +6700,8 @@ window.FORTUNE_DEEP = (function () {
       '<span class="em">' + bo + '(' + H + ')' + (cur.hasBo ? ' 기운은 있음 · 수리·발음 비교' : ' 기운 보강 필요') + '</span>';
     const bits = [];
     bits.push('지금 이름의 발음오행은 ' + (cur.chain.length ? cur.chain.join('→') : '—') + '로 ' + flowWord(cur) + ' 흐름');
-    if (cur.resEls && cur.resEls.length) bits.push('한자 자원오행은 ' + cur.resEls.join('→') + (cur.resAssumed ? '(일부 대표 한자)' : ''));
-    if (cur.suri) bits.push('81수리는 ' + cur.suri.n + '획(' + cur.suri.label + ')' + (cur.assumed ? ' · 한자를 고르면 실제 획수로 다시 계산' : ' · 고른 한자 실제 획수'));
+    if (cur.resEls && cur.resEls.length) bits.push('한자 자원오행은 ' + cur.resEls.join('→') + (cur.resAssumed ? ' (일부 대표 한자)' : ''));
+    if (cur.suri) bits.push('81수리는 ' + cur.suri.n + '획(' + cur.suri.label + ')' + (cur.assumed ? ' · 한자를 아직 고르지 않아 대표 한자 기준' : ' · 고른 한자 실제 획수 기준'));
     else bits.push('한자 이름이 없어 81수리는 후보끼리 비교');
     let tail = '';
     const top = rows && rows[0];
