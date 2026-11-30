@@ -1773,8 +1773,18 @@ p.fam-note{font-size:14.5px;line-height:1.66}
               <label class="fam-field"><span>한문 이름 (선택)</span><input id="adHanja" type="text" placeholder="예: 徐濟伊" maxlength="4" autocomplete="off" spellcheck="false"></label>
             </div>
             <div class="fam-row2">
-              <label class="fam-field"><span>생년월일</span><input id="adDate" type="date" aria-label="본인 생년월일"></label>
-              <label class="fam-field"><span>태어난 시간</span><input id="adTime" type="time" aria-label="본인 태어난 시간"></label>
+              <label class="fam-field"><span>생년월일</span>
+                <div class="face"><span id="adDateFace">1980. 06. 29.</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="15.5" rx="3" stroke="#EAF0F9" stroke-width="1.7"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3" stroke="#EAF0F9" stroke-width="1.7" stroke-linecap="round"/></svg>
+                  <input id="adDate" type="date" aria-label="본인 생년월일">
+                </div>
+              </label>
+              <label class="fam-field"><span>태어난 시간</span>
+                <div class="face"><span id="adTimeFace">오후 5:25</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12.5" r="8.5" stroke="#EAF0F9" stroke-width="1.7"/><path d="M12 8v5l3 1.8" stroke="#EAF0F9" stroke-width="1.7" stroke-linecap="round"/></svg>
+                  <input id="adTime" type="time" aria-label="본인 태어난 시간">
+                </div>
+              </label>
             </div>
             <div class="fam-seg" id="adCal"><button type="button" data-adcal="solar">양력</button><button type="button" data-adcal="lunar">음력</button></div>
             <div class="fam-seg" id="adGender"><button type="button" data-adgender="male">남성</button><button type="button" data-adgender="female">여성</button></div>
@@ -6249,6 +6259,14 @@ window.FORTUNE_DEEP = (function () {
     setv('adHanja', state.hanjaName || '');
     setv('adDate', state.birth.y + '-' + pad2(state.birth.m) + '-' + pad2(state.birth.d));
     setv('adTime', pad2(state.birth.h) + ':' + pad2(state.birth.mi));
+    const df = document.getElementById('adDateFace');
+    if (df) df.textContent = state.birth.y + '. ' + pad2(state.birth.m) + '. ' + pad2(state.birth.d) + '.';
+    const tf = document.getElementById('adTimeFace');
+    if (tf) {
+      const half = state.birth.h < 12 ? '오전' : '오후';
+      let hh = state.birth.h % 12; if (!hh) hh = 12;
+      tf.textContent = half + ' ' + hh + ':' + pad2(state.birth.mi);
+    }
     $$('#adCal button').forEach(function (b) { b.classList.toggle('on', (b.dataset.adcal === 'lunar') === !!state.birth.lunar); });
     $$('#adGender button').forEach(function (b) { b.classList.toggle('on', b.dataset.adgender === state.gender); });
   }
