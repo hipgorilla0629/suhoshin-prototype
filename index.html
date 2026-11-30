@@ -4329,7 +4329,7 @@ window.FORTUNE_DEEP = (function () {
         '<div class="best-top"><span class="best-rank">BEST ' + (i + 1) + (i === 0 ? ' · 천생연분' : '') + '</span>' +
         '<span class="best-score">' + p.res.score + '점</span></div>' +
         '<div class="best-birth">' + b.solar.y + '. ' + String(b.solar.m).padStart(2, '0') + '. ' + String(b.solar.d).padStart(2, '0') +
-        ' · ' + hhmm({ hour: b.time.hour, minute: b.time.minute }) + ' · ' + b.name.animal + '띠(' + krGz(b.pillars.year) + '년)</div>' +
+        ' · ' + hhmm({ hour: b.time.hour, minute: b.time.minute }) + ' · ' + S.ZODIAC[b.pillars.year.branch] + '띠(' + krGz(b.pillars.year) + '년)</div>' +
         '<div class="best-guard">타고난 수호신 · ' + b.name.label + ' · ' + krGz(b.pillars.day) + '일주</div>' +
         '<p class="best-why">' + bestWhy(a, b, p.res) + '</p>' +
         '<button type="button" class="best-btn" data-best="' + i + '">이 사주로 바로 궁합 보기</button>' +
@@ -4367,7 +4367,7 @@ window.FORTUNE_DEEP = (function () {
     setT('duoYouName', partnerName());
     setT('pSummary', b.solar.y + '. ' + String(b.solar.m).padStart(2, '0') + '. ' + String(b.solar.d).padStart(2, '0') +
       ' · ' + hhmm({ hour: b.time.hour, minute: b.time.minute }) + ' · ' + (state.partner.lunar ? '음력' : '양력') +
-      ' · ' + b.name.animal + '띠');
+      ' · ' + S.ZODIAC[b.pillars.year.branch] + '띠');
     const today = new Date();
     setT('vDate', today.getFullYear() + '. ' + String(today.getMonth() + 1).padStart(2, '0') + '. ' + String(today.getDate()).padStart(2, '0'));
     const relLabel = (typeof REL_LABEL !== 'undefined' && REL_LABEL[state.rel]) ? REL_LABEL[state.rel] : '커플';
