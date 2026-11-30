@@ -3196,7 +3196,44 @@ window.FORTUNE_DEEP = (function () {
     const P = r.pillars;
     return r.name.stem + '(' + r.name.stemKR + ')' + (hasJong(r.name.stemKR) ? '은' : '는') + ' ' + r.name.stemWord + ', ' +
       r.name.branch + '(' + r.name.branchKR + ')' + (hasJong(r.name.branchKR) ? '은' : '는') + ' ' + r.name.animal + '. ' +
-      (ANIMAL_DESC[r.name.animal] || '') + ' 일간은 ' + STEM_DESC[S.STEM_KR[P.day.stem]] + '입니다. ' + dayPillarPara(r);
+      (ANIMAL_DESC[r.name.animal] || '') + ' 일간은 ' + STEM_DESC[S.STEM_KR[P.day.stem]] + '입니다. ' + dayPillarPara(r) + ' ' +
+      guardTailText(r);
+  }
+
+  /* 타고난 수호신이 이 사람을 어떻게 지켜 왔는지 — 사주에 맞춘 결말 문장 */
+  const GUARD_TAIL = {
+    강도: { 0: '맑은', 1: '은은한', 3: '고른', 5: '단단한' },
+    지킴: {
+      목: '멈춘 자리에서 다시 자라날 힘을 지켜 주고',
+      화: '식은 마음에 다시 온기를 붙여 주고',
+      토: '흔들리는 중심을 붙잡아 주고',
+      금: '위기마다 흔들리지 않는 뼈대를 지켜 주고',
+      수: '막힌 곳을 돌아 나갈 길을 열어 주고'
+    },
+    형용: { 갑: '곧게 뻗은', 을: '유연한', 병: '환한', 정: '은근한', 무: '묵직한', 기: '포근한', 경: '단단한', 신: '정교한', 임: '깊은', 계: '섬세한' },
+    결: { 목: '나무결', 화: '불씨', 토: '중심', 금: '쇠결', 수: '물줄기' },
+    살림: { 목: '새로 시작하기에', 화: '먼저 드러내기에', 토: '버티고 쌓기에', 금: '끝을 정확히 맺기에', 수: '속을 읽기에' },
+    앞머리: { 0: '빈자리를 먼저 채우며 ', 1: '부드럽게 흐르며 ', 3: '중심이 잡힌 채 ', 5: '강단 있고 묵묵하게 ' },
+    살아감: {
+      갑: '한번 정한 방향을 끝까지 밀고 나가는', 을: '사람들 사이를 유연하게 잇는',
+      병: '자기 자리를 밝히며 앞에 서는', 정: '가까운 사람을 조용히 챙기는',
+      무: '쉽게 흔들리지 않고 자리를 지키는', 기: '주변을 고르게 받아들이는',
+      경: '일을 정확히 매듭짓는', 신: '세밀한 것을 놓치지 않는',
+      임: '큰 흐름을 먼저 읽는', 계: '자기 길을 밀고 나가는'
+    }
+  };
+  function guardTailText(r) {
+    const P = r.pillars, day = P.day;
+    const yEl = S.STEM_EL[P.year.stem];
+    const cnt = r.counts[yEl];
+    const band = cnt >= 5 ? 5 : cnt >= 3 ? 3 : cnt >= 1 ? 1 : 0;
+    const dEl = S.STEM_EL[day.stem];
+    const dKR = S.STEM_KR[day.stem];
+    const word = GUARD_TAIL.결[dEl];
+    return '그래서 ' + r.name.label + '의 ' + GUARD_TAIL.강도[band] + ' ' + yEl + '(' + S.EL_HANJA[yEl] + ') 기운이 ' +
+      GUARD_TAIL.지킴[yEl] + ', ' + krGz(day) + '(' + S.STEMS[day.stem] + S.BRANCHES[day.branch] + ')일주의 ' +
+      GUARD_TAIL.형용[dKR] + ' ' + word + (hasJong(word) ? '이' : '가') + ' ' + GUARD_TAIL.살림[dEl] + ', ' +
+      '남들 눈에는 ' + GUARD_TAIL.앞머리[band] + GUARD_TAIL.살아감[dKR] + ' 사람으로 살아가고 있습니다.';
   }
 
   /* ---------- 상태 ---------- */
