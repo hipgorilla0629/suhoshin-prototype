@@ -2852,7 +2852,7 @@ p.footnote{font-size:16.5px;line-height:1.72}
   /* ---------- deep link for screenshots ---------- */
   const sc = params.get('screen');
   if(sc) show(sc);
-  if(params.get('mode')==='adult' && window.SUHOSHIN_SET_NAMING_MODE) window.SUHOSHIN_SET_NAMING_MODE('adult');
+  if(params.get('mode')==='adult') setTimeout(function(){ if(window.SUHOSHIN_SET_NAMING_MODE) window.SUHOSHIN_SET_NAMING_MODE('adult'); }, 80);
   if(params.get('expand')==='1') setSaju(true);
   if(params.get('mission')){ $$('.mission input').forEach((cb,i)=>{ cb.checked = i < Number(params.get('mission')); }); updateMission(); }
   if(params.get('rel')) setRel(params.get('rel'));
