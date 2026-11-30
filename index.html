@@ -760,6 +760,7 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
   .rx-item{margin-top:11px;padding:11px 12px;border-radius:11px;background:rgba(252,211,77,.07);border:1px solid rgba(252,211,77,.20)}
   .rx-item b{display:block;font-size:13.5px;color:#FDE68A;margin-bottom:4px;line-height:1.45}
   .rx-item p{margin:0;font-size:13.5px;line-height:1.62;color:#C9D6E4}
+  .hj-count{margin:5px 0 0;font-size:12px;color:#64748B;letter-spacing:-.01em}
 </style>
 </head>
 <body class="onboarding">
@@ -943,6 +944,7 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
                 <span class="hj-custom-h">1글자</span>
               </div>
               <p class="hj-hint" id="userHjMeaning">한글 이름을 넣으면 글자마다 한자를 고를 수 있어요.</p>
+              <p class="hj-count" id="hanjaCount">인명용 한자 사전 불러오는 중…</p>
               <input id="userHanja" type="hidden" value="" aria-label="한문 이름">
             </div>
             <div style="display:flex;justify-content:flex-end;margin:6px 0 2px">
@@ -3228,6 +3230,13 @@ window.FORTUNE_DEEP = (function () {
     });
   });
   window.SUHOSHIN_HANJA = HANJA;
+  (function () {
+    var el = document.getElementById('hanjaCount');
+    if (!el) return;
+    var syl = Object.keys(HANJA).length, n = 0;
+    Object.keys(HANJA).forEach(function (k) { n += HANJA[k].length; });
+    el.textContent = '인명용 한자 ' + syl + '음절 · ' + n.toLocaleString('ko-KR') + '자 수록 · 대법원 인명용 한자 기준';
+  })();
   const HANJA_CUSTOM = '__custom__';
   const HANJA_NOT = new RegExp('[^\\u3400-\\u4DBF\\u4E00-\\u9FFF\\uF900-\\uFAFF]', 'g');
 
