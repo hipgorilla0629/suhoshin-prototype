@@ -578,6 +578,8 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
   border-radius:14px;border:1px dashed rgba(245,158,11,.42);background:rgba(245,158,11,.08);color:#FDE68A;
   font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;line-height:1.4;text-align:center}
 .unlockall i{font-style:normal;font-weight:600;color:#C8A96A;font-size:12.5px}
+.unlock-mini{display:inline-flex;align-items:center;gap:4px;padding:5px 8px;border-radius:8px;background:rgba(245,158,11,.12);
+  border:1px solid rgba(245,158,11,.34);color:#FDE68A;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
 .np-lock{width:36px;height:36px;border-radius:11px;border:1px solid rgba(245,158,11,.34);background:rgba(245,158,11,.1);
   display:grid;place-items:center;color:#FCD34D}
 /* 인앱결제 기획 시안 모달 */
@@ -6355,7 +6357,7 @@ window.FORTUNE_DEEP = (function () {
     });
     const nl = document.getElementById('nameList');
     if (nl) {
-      nl.addEventListener('click', function (e) { if (e.target.closest('.unlockall')) openPayModal(); });
+      nl.addEventListener('click', function (e) { if (e.target.closest('.unlockall') || e.target.closest('.unlock-mini')) openPayModal(); });
       nl.addEventListener('keydown', function (e) {
         const card = e.target.closest && e.target.closest('.name-card.lockcard');
         if (card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openPayModal(); }
@@ -6404,9 +6406,10 @@ window.FORTUNE_DEEP = (function () {
       listHtml = '<div class="card tight" style="text-align:center;color:#8DA0B8;font-size:14.5px">조건에 맞는 후보가 없습니다. 필터를 하나 풀어 보세요.</div>';
     } else {
       if (adult) {
-        listHtml += '<div class="listhead"><span class="t">' + (namePremium ? '추천 이름 전체' : '추천 이름') + '</span><span class="s"' +
-          (namePremium ? ' style="color:#6EE7B7"' : '') + '>' +
-          (namePremium ? '체험용 잠금 해제됨' : '1번은 무료 미리보기') + '</span></div>';
+        listHtml += '<div class="listhead"><span class="t">' + (namePremium ? '추천 이름 전체' : '추천 이름') + '</span>' +
+          (namePremium
+            ? '<span class="s" style="color:#6EE7B7">체험용 잠금 해제됨</span>'
+            : '<button type="button" class="unlock-mini">🔒 전체 열기 · 3,900원</button>') + '</div>';
       }
       listHtml += rows.map(function (c, i) {
         const combos = nameHanjaCombos(c.given, c.hj, c.hjMean);
