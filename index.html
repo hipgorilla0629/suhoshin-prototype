@@ -930,6 +930,32 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
   .best-btn{margin-top:10px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.32);
     color:#8FE3C0;font-size:12.5px;font-weight:750;padding:8px 12px;border-radius:10px;cursor:pointer;font-family:inherit}
 
+/* ============ 전면광고 기획 시안 ============ */
+.interad{position:absolute;inset:0;z-index:150;display:none;flex-direction:column;padding:22px 18px 24px;
+  background:radial-gradient(120% 80% at 80% 0%,rgba(245,158,11,.16),transparent 58%),linear-gradient(180deg,#0B1220,#070C16 68%)}
+.interad.open{display:flex;animation:fadeIn .2s ease both}
+.interad-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.interad-flag{font-size:12.5px;font-weight:800;letter-spacing:.06em;color:#0B1220;background:#FCD34D;border-radius:6px;padding:4px 8px}
+.interad-left{font-size:14px;font-weight:750;color:#C6D2E2}
+.interad-left b{font-size:19px;color:#FCD34D}
+.interad-box{flex:1 1 auto;min-height:0;margin-top:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  border-radius:20px;border:1px dashed rgba(255,255,255,.18);
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 8px,transparent 8px 16px),#0C1424}
+.interad-brand{position:absolute;font-size:11px;letter-spacing:.14em;color:#93A6BC}
+.interad-box{position:relative}
+.interad-brand{top:12px;left:14px;position:absolute}
+.interad-art{font-size:44px;line-height:1}
+.interad-art-t{font-family:var(--serif);font-size:21px;color:#EAF0F9}
+.interad-art-s{font-size:14.5px;color:#C6D2E2;text-align:center;line-height:1.5;padding:0 18px}
+.interad-bar{width:70%;height:5px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden;margin-top:6px}
+.interad-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#FCD34D,#F59E0B);transition:width .95s linear}
+.interad-note{margin:14px 2px 12px;font-size:16px;line-height:1.55;color:#CFDAE8;text-align:center}
+.interad-note b{color:#FDE68A}
+#interOk{opacity:.45;transition:opacity .25s ease}
+#interOk:not([disabled]){opacity:1}
+.interad-skip{margin:10px auto 0;background:none;border:0;color:#93A6BC;font-family:inherit;font-size:14.5px;
+  text-decoration:underline;cursor:pointer;padding:6px 4px}
+
 /* ============================================================
    가독성 3차 (2026-12-01) — 본문 글자 크기 대폭 확대 · 대비 상향
    · 본문/설명/리스트/카드 내용  17.5 ~ 18.5px
@@ -2215,6 +2241,24 @@ p.footnote{font-size:18px;line-height:1.74}
         </div>
       </div>
 
+      <!-- 전면광고 기획 시안 (인기 이름 TOP 50 진입) -->
+      <div class="interad" id="interAd" role="dialog" aria-modal="true" aria-label="전면광고 기획 시안">
+        <div class="interad-top">
+          <span class="interad-flag">AD · 전면광고 기획 시안</span>
+          <span class="interad-left"><b id="interSec">3</b>초</span>
+        </div>
+        <div class="interad-box">
+          <span class="interad-brand">AdMob</span>
+          <span class="interad-art">🎬</span>
+          <span class="interad-art-t">전면광고 자리</span>
+          <span class="interad-art-s">320 × 480 · 실제 앱에서는 이 자리에 전면광고가 재생됩니다</span>
+          <div class="interad-bar"><i id="interBar"></i></div>
+        </div>
+        <p class="interad-note">짧은 전면광고 후 <b>인기 이름 TOP 50</b>이 열립니다.</p>
+        <button type="button" class="btn btn-primary" id="interOk" disabled>광고 닫고 TOP 50 열기</button>
+        <button type="button" class="interad-skip" id="interSkip">바로 건너뛰기(시안)</button>
+      </div>
+
       <div class="toast" id="toast">복사했어요</div>
     </div>
   </div>
@@ -2609,66 +2653,18 @@ p.footnote{font-size:18px;line-height:1.74}
     rank: `
       <button class="close" data-close aria-label="닫기"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
       <div class="kicker" style="letter-spacing:.16em">Popular Names</div>
-      <h4 style="margin-top:8px">그 해 가장 많이 지은 이름 TOP 50</h4>
-      <p style="margin:6px 0 0;font-size:16px;line-height:1.66;color:#C6D2E2">1~10위처럼 <b style="color:#E9D6B0">너무 흔한 이름은 피하고</b> 싶을 때 참고하세요. 최근 한국 출생신고 흐름을 예시로 정리했습니다.</p>
+      <h4 style="margin-top:8px" id="rankTitle">그 해 가장 많이 지은 이름 TOP 50</h4>
+      <p style="margin:6px 0 0;font-size:16px;line-height:1.66;color:#C6D2E2" id="rankDesc">1~10위처럼 <b style="color:#E9D6B0">너무 흔한 이름은 피하고</b> 싶을 때 참고하세요. 최근 한국 출생신고 흐름을 예시로 정리했습니다.</p>
       <div class="rank-row rk-head"><span class="rk">순위</span><span class="nm2">이름</span><span class="gd">성별</span></div>
-      <div class="rank-row top10"><span class="rk">1</span><span class="nm2">서준</span><span class="gd">남</span></div>
-      <div class="rank-row top10"><span class="rk">2</span><span class="nm2">서연</span><span class="gd">여</span></div>
-      <div class="rank-row top10"><span class="rk">3</span><span class="nm2">도윤</span><span class="gd">남</span></div>
-      <div class="rank-row top10"><span class="rk">4</span><span class="nm2">하윤</span><span class="gd">여</span></div>
-      <div class="rank-row top10"><span class="rk">5</span><span class="nm2">시우</span><span class="gd">남</span></div>
-      <div class="rank-row top10"><span class="rk">6</span><span class="nm2">지유</span><span class="gd">여</span></div>
-      <div class="rank-row top10"><span class="rk">7</span><span class="nm2">하준</span><span class="gd">남</span></div>
-      <div class="rank-row top10"><span class="rk">8</span><span class="nm2">민서</span><span class="gd">여</span></div>
-      <div class="rank-row top10"><span class="rk">9</span><span class="nm2">지호</span><span class="gd">남</span></div>
-      <div class="rank-row top10"><span class="rk">10</span><span class="nm2">지우</span><span class="gd">여</span></div>
-      <div class="rank-row"><span class="rk">11</span><span class="nm2">이준</span><span class="gd">남</span></div>
-      <div class="rank-row"><span class="rk">12</span><span class="nm2">하은</span><span class="gd">여</span></div>
-      <div class="rank-row"><span class="rk">13</span><span class="nm2">예준</span><span class="gd">남</span></div>
-      <div class="rank-row"><span class="rk">14</span><span class="nm2">지아</span><span class="gd">여</span></div>
-      <div class="rank-row"><span class="rk">15</span><span class="nm2">건우</span><span class="gd">남</span></div>
-      <div class="rank-row"><span class="rk">16</span><span class="nm2">수아</span><span class="gd">여</span></div>
-      <div class="rank-row"><span class="rk">17</span><span class="nm2">유준</span><span class="gd">남</span></div>
-      <div class="rank-row"><span class="rk">18</span><span class="nm2">지윤</span><span class="gd">여</span></div>
-      <div class="rank-row"><span class="rk">19</span><span class="nm2">지후</span><span class="gd">남</span></div>
-      <div class="rank-row"><span class="rk">20</span><span class="nm2">채원</span><span class="gd">여</span></div>
-      <div class="rank-row"><span class="rk">21</span><span class="nm2">준우</span><span class="gd">남</span></div>
-      <div class="rank-row"><span class="rk">22</span><span class="nm2">서아</span><span class="gd">여</span></div>
-      <div class="rank-row"><span class="rk">23</span><span class="nm2">준서</span><span class="gd">남</span></div>
-      <div class="rank-row"><span class="rk">24</span><span class="nm2">시은</span><span class="gd">여</span></div>
-      <div class="rank-row"><span class="rk">25</span><span class="nm2">도현</span><span class="gd">남</span></div>
-      <div class="rank-row"><span class="rk">26</span><span class="nm2">아린</span><span class="gd">여</span></div>
-      <div class="rank-row"><span class="rk">27</span><span class="nm2">지환</span><span class="gd">남</span></div>
-      <div class="rank-row"><span class="rk">28</span><span class="nm2">다은</span><span class="gd">여</span></div>
-      <div class="rank-row"><span class="rk">29</span><span class="nm2">선우</span><span class="gd">남</span></div>
-      <div class="rank-row"><span class="rk">30</span><span class="nm2">예은</span><span class="gd">여</span></div>
-      <div class="rank-row"><span class="rk">31</span><span class="nm2">연우</span><span class="gd">남</span></div>
-      <div class="rank-row"><span class="rk">32</span><span class="nm2">은서</span><span class="gd">여</span></div>
-      <div class="rank-row"><span class="rk">33</span><span class="nm2">정우</span><span class="gd">남</span></div>
-      <div class="rank-row"><span class="rk">34</span><span class="nm2">소율</span><span class="gd">여</span></div>
-      <div class="rank-row"><span class="rk">35</span><span class="nm2">승우</span><span class="gd">남</span></div>
-      <div class="rank-row"><span class="rk">36</span><span class="nm2">예린</span><span class="gd">여</span></div>
-      <div class="rank-row"><span class="rk">37</span><span class="nm2">지훈</span><span class="gd">남</span></div>
-      <div class="rank-row"><span class="rk">38</span><span class="nm2">나은</span><span class="gd">여</span></div>
-      <div class="rank-row"><span class="rk">39</span><span class="nm2">은우</span><span class="gd">남</span></div>
-      <div class="rank-row"><span class="rk">40</span><span class="nm2">유나</span><span class="gd">여</span></div>
-      <div class="rank-row"><span class="rk">41</span><span class="nm2">시윤</span><span class="gd">남</span></div>
-      <div class="rank-row"><span class="rk">42</span><span class="nm2">서영</span><span class="gd">여</span></div>
-      <div class="rank-row"><span class="rk">43</span><span class="nm2">민준</span><span class="gd">남</span></div>
-      <div class="rank-row"><span class="rk">44</span><span class="nm2">지민</span><span class="gd">여</span></div>
-      <div class="rank-row"><span class="rk">45</span><span class="nm2">이안</span><span class="gd">남</span></div>
-      <div class="rank-row"><span class="rk">46</span><span class="nm2">하린</span><span class="gd">여</span></div>
-      <div class="rank-row"><span class="rk">47</span><span class="nm2">수호</span><span class="gd">남</span></div>
-      <div class="rank-row"><span class="rk">48</span><span class="nm2">서우</span><span class="gd">여</span></div>
-      <div class="rank-row"><span class="rk">49</span><span class="nm2">지안</span><span class="gd">남</span></div>
-      <div class="rank-row"><span class="rk">50</span><span class="nm2">윤서</span><span class="gd">여</span></div>
-      <p style="margin:12px 0 0;font-size:14px;color:#9AACC0;text-align:center">예시 데이터 · 실제 통계와 다를 수 있어요.</p>
+      <div id="rankRows"></div>
+      <p style="margin:12px 0 0;font-size:14px;color:#9AACC0;text-align:center" id="rankNote">예시 데이터 · 실제 통계와 다를 수 있어요.</p>
       <button class="btn btn-ghost" data-close style="margin-top:12px">닫기</button>
     `,
     report: ''
   };
   function openSheet(kind){
     body.innerHTML = (kind === 'report' && window.SUHOSHIN_REPORT_HTML) ? window.SUHOSHIN_REPORT_HTML() : (TEMPLATES[kind] || '');
+    if (kind === 'rank') fillRankSheet();
     wrap.classList.add('open');
     if (window.SUHOSHIN_FILL_SHEET) setTimeout(window.SUHOSHIN_FILL_SHEET, 0);
     $('#sheet').scrollTop = 0;
@@ -2678,14 +2674,179 @@ p.footnote{font-size:18px;line-height:1.74}
   }
   function closeSheet(){ wrap.classList.remove('open'); }
   window.SUHOSHIN_OPEN_SHEET = openSheet;
+
+  /* ---------- 인기 이름 TOP 50 (신생아 / 성인 개명) ---------- */
+  const RANK_BABY = [
+    ['서준','남'],
+    ['서연','여'],
+    ['도윤','남'],
+    ['하윤','여'],
+    ['시우','남'],
+    ['지유','여'],
+    ['하준','남'],
+    ['민서','여'],
+    ['지호','남'],
+    ['지우','여'],
+    ['이준','남'],
+    ['하은','여'],
+    ['예준','남'],
+    ['지아','여'],
+    ['건우','남'],
+    ['수아','여'],
+    ['유준','남'],
+    ['지윤','여'],
+    ['지후','남'],
+    ['채원','여'],
+    ['준우','남'],
+    ['서아','여'],
+    ['준서','남'],
+    ['시은','여'],
+    ['도현','남'],
+    ['아린','여'],
+    ['지환','남'],
+    ['다은','여'],
+    ['선우','남'],
+    ['예은','여'],
+    ['연우','남'],
+    ['은서','여'],
+    ['정우','남'],
+    ['소율','여'],
+    ['승우','남'],
+    ['예린','여'],
+    ['지훈','남'],
+    ['나은','여'],
+    ['은우','남'],
+    ['유나','여'],
+    ['시윤','남'],
+    ['서영','여'],
+    ['민준','남'],
+    ['지민','여'],
+    ['이안','남'],
+    ['하린','여'],
+    ['수호','남'],
+    ['서우','여'],
+    ['지안','남'],
+    ['윤서','여']
+  ];
+  const RANK_ADULT = [
+    ['도현','남'],
+    ['서연','여'],
+    ['준호','남'],
+    ['하윤','여'],
+    ['성민','남'],
+    ['지우','여'],
+    ['재현','남'],
+    ['수아','여'],
+    ['태윤','남'],
+    ['채원','여'],
+    ['승현','남'],
+    ['지안','여'],
+    ['민재','남'],
+    ['예린','여'],
+    ['현우','남'],
+    ['다은','여'],
+    ['정민','남'],
+    ['소윤','여'],
+    ['영준','남'],
+    ['유나','여'],
+    ['규민','남'],
+    ['서아','여'],
+    ['태호','남'],
+    ['하은','여'],
+    ['원준','남'],
+    ['시은','여'],
+    ['재영','남'],
+    ['지아','여'],
+    ['승민','남'],
+    ['아린','여'],
+    ['우진','남'],
+    ['나윤','여'],
+    ['한결','남'],
+    ['예원','여'],
+    ['시온','남'],
+    ['가은','여'],
+    ['지훈','남'],
+    ['윤서','여'],
+    ['이준','남'],
+    ['민서','여'],
+    ['재우','남'],
+    ['은서','여'],
+    ['하람','남'],
+    ['지유','여'],
+    ['건우','남'],
+    ['수빈','여'],
+    ['정우','남'],
+    ['세아','여'],
+    ['도윤','남'],
+    ['하린','여']
+  ];
+  function rankIsAdult(){
+    return !!(window.SUHOSHIN_NAMING_IS_ADULT && window.SUHOSHIN_NAMING_IS_ADULT());
+  }
+  function fillRankSheet(){
+    const rowsEl = document.getElementById('rankRows');
+    if (!rowsEl) return;
+    const adult = rankIsAdult();
+    const list = adult ? RANK_ADULT : RANK_BABY;
+    const title = document.getElementById('rankTitle');
+    const desc = document.getElementById('rankDesc');
+    const note = document.getElementById('rankNote');
+    if (title) title.textContent = adult ? '성인 개명 인기 50선' : '그 해 가장 많이 지은 이름 TOP 50';
+    if (desc) {
+      desc.innerHTML = adult
+        ? '성인 개명에 어울리는 <b style="color:#E9D6B0">세련되고 단정한 이름</b> 50선입니다. 남 25 · 여 25로 골랐고, 1~10위처럼 <b style="color:#E9D6B0">흔한 이름은 피하고</b> 싶을 때 참고하세요.'
+        : '1~10위처럼 <b style="color:#E9D6B0">너무 흔한 이름은 피하고</b> 싶을 때 참고하세요. 최근 한국 출생신고 흐름을 예시로 정리했습니다.';
+    }
+    if (note) note.textContent = adult
+      ? '대법원 공식 성인 개명 통계는 미공개이므로 개명 트렌드 기반 예시입니다.'
+      : '예시 데이터 · 실제 통계와 다를 수 있어요.';
+    rowsEl.innerHTML = list.map(function(r, i){
+      return '<div class="rank-row' + (i < 10 ? ' top10' : '') + '"><span class="rk">' + (i + 1) +
+        '</span><span class="nm2">' + r[0] + '</span><span class="gd">' + r[1] + '</span></div>';
+    }).join('');
+  }
+
+  /* ---------- 전면광고 기획 시안 → TOP 50 ---------- */
+  let interTimer = null;
+  let interLeft = 3;
+  function paintInter(){
+    const sec = document.getElementById('interSec'); if (sec) sec.textContent = Math.max(0, interLeft);
+    const bar = document.getElementById('interBar'); if (bar) bar.style.width = Math.min(100, (3 - interLeft) / 3 * 100) + '%';
+    const ok = document.getElementById('interOk'); if (ok) ok.disabled = interLeft > 0;
+  }
+  function openInterstitial(){
+    const w = document.getElementById('interAd');
+    if (!w) { openSheet('rank'); fillRankSheet(); return; }
+    w.classList.add('open');
+    interLeft = 3;
+    paintInter();
+    clearInterval(interTimer);
+    interTimer = setInterval(function(){
+      interLeft--;
+      paintInter();
+      if (interLeft <= 0) { clearInterval(interTimer); interTimer = null; setTimeout(function(){ closeInterstitial(true); }, 400); }
+    }, 1000);
+  }
+  function closeInterstitial(openRank){
+    clearInterval(interTimer); interTimer = null;
+    const w = document.getElementById('interAd'); if (w) w.classList.remove('open');
+    if (openRank) { openSheet('rank'); fillRankSheet(); }
+  }
+  window.SUHOSHIN_OPEN_INTERSTITIAL = openInterstitial;
+  (function bindInterstitial(){
+    const ok = document.getElementById('interOk');
+    if (ok) ok.addEventListener('click', function(){ if (ok.disabled) return; closeInterstitial(true); });
+    const skip = document.getElementById('interSkip');
+    if (skip) skip.addEventListener('click', function(){ closeInterstitial(true); });
+  })();
   $('#sosBtn').addEventListener('click',()=>openSheet('sos'));
   $('#shareBtn').addEventListener('click',()=>openSheet('share'));
   $('#reportBtn').addEventListener('click',()=>{
     if (window.SUHOSHIN_NAMING_IS_ADULT && window.SUHOSHIN_NAMING_IS_ADULT() && window.SUHOSHIN_OPEN_PAY) { window.SUHOSHIN_OPEN_PAY(); return; }
     openSheet('report');
   });
-  $('#rankBtn').addEventListener('click',()=>openSheet('rank'));
-  document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeSheet(); });
+  $('#rankBtn').addEventListener('click',()=>openInterstitial());
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeSheet(); closeInterstitial(false); } });
 
   /* ---------- deep link for screenshots ---------- */
   const sc = params.get('screen');
@@ -6560,6 +6721,8 @@ window.FORTUNE_DEEP = (function () {
     $$('#fGender .fchip').forEach(function (b) { const k = b.dataset.filter; if (gl[k]) b.textContent = gl[k]; });
     const pt = document.getElementById('premTitle');
     if (pt) pt.textContent = namingMode === 'adult' ? '개명 리포트 + 개명 신청 절차 1장' : '작명 리포트 + 조부모님 설득 1장';
+    const rb = document.getElementById('rankBtn');
+    if (rb) rb.textContent = namingMode === 'adult' ? '📊 성인 개명 인기 TOP 50' : '📊 인기 이름 순위 TOP 50 보기';
     syncAdultCard();
     renderNames(CUR ? CUR.me : null);
   }
