@@ -3621,9 +3621,11 @@ window.FORTUNE_DEEP = (function () {
       const y = y0 + o;
       if (y < 1930 || y > 2040) continue;
       BEST_SEEDS.forEach(function (s, k) {
-        /* 해마다 날짜를 조금씩 밀어, 베스트 3의 생일이 겹치지 않게 합니다 */
-        const d = Math.max(1, Math.min(27, s[1] + (((o + 6) + k * 2) % 7) - 3));
-        out.push({ y: y, m: s[0], d: d, h: s[2], mi: s[3] });
+        /* 해마다 날짜·시진을 흩어, 베스트 3의 생일이 겹치지 않게 합니다 (결정적 해시) */
+        const d = 1 + ((y * 37 + k * 11) % 27);
+        const h = [7, 11, 16, 21][(y + k) % 4];
+        const mi = [30, 15, 40, 10][(y + k * 2) % 4];
+        out.push({ y: y, m: s[0], d: d, h: h, mi: mi });
       });
     }
     return out;
@@ -3664,19 +3666,21 @@ window.FORTUNE_DEEP = (function () {
   /* 왜 잘 맞는지 — 일간 관계 · 빈 오행 보완 · 천을귀인/육합을 실제 값으로 */
   function bestWhy(a, b, res) {
     const kA = S.STEM_KR[a.pillars.day.stem], kB = S.STEM_KR[b.pillars.day.stem];
-    const bits = [];
-    if (res.dayRel === '합') bits.push('일간 ' + kA + '·' + kB + '이 천간 합(合)을 이뤄 결이 정확히 맞물립니다');
-    else if (res.dayRel === '상생') bits.push('일간 ' + kA + '·' + kB + '이 서로를 살리는 상생이라 함께 있으면 편해집니다');
-    else if (res.dayRel === '비화') bits.push('일간 ' + kA + '·' + kB + '이 같은 오행이라 설명 없이도 통합니다');
-    else if (res.dayRel === '상극') bits.push('일간 ' + kA + '·' + kB + '은 상극이지만 지지와 오행에서 그 힘을 덜어 냅니다');
-    else bits.push('일간 ' + kA + '·' + kB + '의 결이 부드럽게 이어집니다');
-    if (res.fillByMe > 0) bits.push('내가 ' + (a.counts[a.bochan] === 0 ? '비어 있는 ' : '가장 얇은 ') + josa(EL_HANJA_L(a.bochan), '을를') + ' ' + res.fillByMe + '개나 채워 줍니다');
-    else if (res.fillByYou > 0) bits.push('내 기운이 상대의 빈자리 ' + EL_HANJA_L(b.bochan) + ' ' + res.fillByYou + '개를 채웁니다');
-    if (res.cheonA > 0) bits.push('상대 띠가 내 천을귀인 자리라 어려울 때 힘이 됩니다');
-    else if (res.brInfo.yuk >= 2) bits.push('지지에 육합이 ' + res.brInfo.yuk + '번 겹칩니다');
-    else if (res.brInfo.sam > 0) bits.push('지지에 삼합이 이뤄져 한 방향으로 힘이 모입니다');
-    else if (res.brInfo.bang > 0) bits.push('지지에 방합이 이뤄져 생활 리듬이 맞습니다');
-    return bits.join(', ') + '.';
+    const good = [], tail = [];
+    if (res.dayRel === '합') good.push('일간 ' + kA + '·' + kB + '이 천간 합(合)을 이뤄 결이 정확히 맞물립니다');
+    else if (res.dayRel === '상생') good.push('일간 ' + kA + '·' + kB + '이 서로를 살리는 상생이라 함께 있으면 편해집니다');
+    else if (res.dayRel === '비화') good.push('일간 ' + kA + '·' + kB + '이 같은 오행이라 설명 없이도 통합니다');
+    else if (res.dayRel === '같은 글자') good.push('일간이 ' + kA + '(으)로 같아, 설명하지 않아도 통하는 사이입니다');
+    if (res.fillByMe > 0) good.push('내가 ' + (a.counts[a.bochan] === 0 ? '비어 있는 ' : '가장 얇은 ') + josa(EL_HANJA_L(a.bochan), '을를') + ' ' + res.fillByMe + '개나 채워 줍니다');
+    else if (res.fillByYou > 0) good.push('내 기운이 상대의 빈자리 ' + EL_HANJA_L(b.bochan) + ' ' + res.fillByYou + '개를 채웁니다');
+    if (res.cheonA > 0) good.push('상대 띠가 내 천을귀인 자리라 어려울 때 힘이 됩니다');
+    else if (res.brInfo.yuk >= 2) good.push('지지에 육합이 ' + res.brInfo.yuk + '번 겹칩니다');
+    else if (res.brInfo.sam > 0) good.push('지지에 삼합이 이뤄져 한 방향으로 힘이 모입니다');
+    else if (res.brInfo.bang > 0) good.push('지지에 방합이 이뤄져 생활 리듬이 맞습니다');
+    if (res.dayRel === '상극') tail.push('일간은 서로 누르는 결이지만, 지지와 오행이 그 힘을 덜어 냅니다');
+    else if (res.dayRel === '충') tail.push('일간은 충이라 부딪히는 날이 있지만, 그만큼 서로에게 없는 것이 보입니다');
+    if (!good.length) good.push('두 사주의 합과 충이 크지 않아 부딪힘이 적습니다');
+    return good.join(', ') + '.' + (tail.length ? ' ' + tail.join(' ') + '.' : '');
   }
   function renderBestMatches(a) {
     const box = document.getElementById('bestList');
