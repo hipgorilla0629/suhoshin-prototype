@@ -228,6 +228,40 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
 .fam-seg{display:flex;gap:4px;background:#0A1120;border:1px solid var(--line);border-radius:11px;padding:3px;margin-top:8px}
 .fam-seg button{flex:1;min-height:38px;background:none;border:0;color:#8DA0B8;font-family:inherit;font-size:14px;font-weight:700;border-radius:8px;cursor:pointer}
 .fam-seg button.on{background:rgba(245,158,11,.16);color:var(--gold2)}
+.fam-note{margin:8px 0 0;padding:9px 11px;border-radius:12px;background:rgba(110,231,183,.07);
+  border:1px solid rgba(110,231,183,.22);font-size:12.5px;line-height:1.58;color:#9FE6C9}
+.fam-note b{color:#C7F4E2;font-weight:800}
+.fam-head{flex-wrap:wrap;row-gap:6px}
+.fam-skip{display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:0 8px;border-radius:9px;
+  border:1px solid rgba(255,255,255,.18);background:#0A1120;color:#7E90A6;font-family:inherit;
+  font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;flex:0 0 auto}
+.fam-skip .tk{width:11px;height:11px;border-radius:3px;border:1px solid rgba(255,255,255,.28);display:grid;place-items:center;flex:0 0 11px}
+.fam-skip .tk svg{opacity:0}
+.fam-skip.on{color:#FDE68A;background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.42)}
+.fam-skip.on .tk{background:var(--gold2);border-color:transparent}
+.fam-skip.on .tk svg{opacity:1}
+.fam-block.skip .fam-field,.fam-block.skip .fam-hj,.fam-block.skip .fam-seg,.fam-block.skip .hj-none{opacity:.34;pointer-events:none}
+.fam-block.skip .fam-sum{color:#B08A5A}
+.bsur-block{margin-top:10px;padding:12px;border-radius:15px;background:linear-gradient(180deg,rgba(245,158,11,.09),rgba(245,158,11,.02));
+  border:1px solid rgba(245,158,11,.24)}
+.bsur-head{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.bsur-head b{font-size:14px;font-weight:800;color:#FCD34D;letter-spacing:.01em}
+.bsur-head span{font-size:11.5px;color:#8DA0B8}
+.bsur-chips{display:flex;gap:6px;margin-top:9px}
+.bsur-chip{flex:1 1 0;min-width:0;min-height:44px;padding:0 6px;border-radius:11px;border:1px solid var(--line2);
+  background:#172032;color:#93A5BA;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bsur-chip.on{background:rgba(245,158,11,.16);border-color:rgba(245,158,11,.55);color:#FCD34D;box-shadow:0 0 0 2px rgba(245,158,11,.10)}
+.bsur-cur{margin:9px 0 0;font-size:12.5px;color:#8DA0B8;line-height:1.5}
+.bsur-cur b{font-family:var(--serif);font-size:15px;color:#EAF0F9;letter-spacing:.02em;font-weight:700}
+.bsur-cur i{font-style:normal;color:#7E90A6;font-size:11.5px;margin-left:5px}
+.bsur-custom{display:none;grid-template-columns:1fr 1.3fr;gap:8px;margin-top:9px}
+.bsur-custom.show{display:grid}
+.bsur-custom select{width:100%;min-width:0;height:44px;padding:0 28px 0 10px;border-radius:12px;border:1px solid var(--line);
+  background:#0A1120;color:#FCD34D;font-family:var(--serif);font-size:15px;font-weight:700;outline:none;color-scheme:dark;
+  -webkit-appearance:none;appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6' viewBox='0 0 10 6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23FCD34D' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 9px center}
 .fam-result{margin:10px 0 0;font-size:12.5px;line-height:1.6;color:#9FE6C9}
 .nm-hj{font-size:13px;color:#8DA0B8;font-weight:600;letter-spacing:0}
 /* 후보 카드 한자 조합 셀렉트 */
@@ -869,6 +903,175 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
     <path d="M70 62 v5 m0 0 l-4 3 m4 -3 l4 3" stroke="#F472B6" stroke-width="1.6" stroke-linecap="round"/>
   </symbol>
 
+  <!-- 쥐 -->
+  <symbol id="ch-rat" viewBox="0 0 120 120">
+    <circle cx="29" cy="41" r="15" fill="#C9D6E6" stroke="#8FA2B8" stroke-width="1.3"/>
+    <circle cx="29" cy="41" r="8" fill="#F5A3B4"/>
+    <circle cx="91" cy="41" r="15" fill="#C9D6E6" stroke="#8FA2B8" stroke-width="1.3"/>
+    <circle cx="91" cy="41" r="8" fill="#F5A3B4"/>
+    <path d="M28 70 h-14 M29 77 l-13 5 M92 70 h14 M91 77 l13 5" stroke="#8FA2B8" stroke-width="1.5" stroke-linecap="round" opacity=".75"/>
+    <ellipse cx="60" cy="68" rx="33" ry="30" fill="#DCE7F3" stroke="#8FA2B8" stroke-width="1.3"/>
+    <ellipse cx="60" cy="80" rx="19" ry="15" fill="#F4F8FD"/>
+    <ellipse cx="40" cy="74" rx="5.4" ry="3.2" fill="#F5A3B4" opacity=".55"/>
+    <ellipse cx="80" cy="74" rx="5.4" ry="3.2" fill="#F5A3B4" opacity=".55"/>
+    <circle cx="48" cy="64" r="5" fill="#17202E"/>
+    <circle cx="72" cy="64" r="5" fill="#17202E"/>
+    <circle cx="49.7" cy="62.3" r="1.8" fill="#fff"/>
+    <circle cx="73.7" cy="62.3" r="1.8" fill="#fff"/>
+    <path d="M56 74 h8 l-4 4z" fill="#F08FA2"/>
+    <path d="M60 78 v3 M60 81 q-4 3 -6 0 M60 81 q4 3 6 0" fill="none" stroke="#7C8CA3" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- 소 -->
+  <symbol id="ch-ox" viewBox="0 0 120 120">
+    <path d="M44 46 C32 44 20 34 17 21 C30 24 41 34 47 44 Z" fill="#F3EAD8" stroke="#C0A882" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M76 46 C88 44 100 34 103 21 C90 24 79 34 73 44 Z" fill="#F3EAD8" stroke="#C0A882" stroke-width="1.3" stroke-linejoin="round"/>
+    <ellipse cx="24" cy="64" rx="9" ry="6" fill="#D9C0A2" stroke="#A98A66" stroke-width="1.2" transform="rotate(-14 24 64)"/>
+    <ellipse cx="96" cy="64" rx="9" ry="6" fill="#D9C0A2" stroke="#A98A66" stroke-width="1.2" transform="rotate(14 96 64)"/>
+    <ellipse cx="60" cy="68" rx="33" ry="30" fill="#E4D0B6" stroke="#A98A66" stroke-width="1.3"/>
+    <path d="M48 38 q6 -7 12 -3 q3 -7 9 -2" fill="none" stroke="#C9AE8E" stroke-width="2.4" stroke-linecap="round"/>
+    <ellipse cx="60" cy="84" rx="20" ry="13" fill="#F6E7D6" stroke="#C9AE8E" stroke-width="1.1"/>
+    <ellipse cx="53" cy="84" rx="3" ry="3.6" fill="#B99A78"/>
+    <ellipse cx="67" cy="84" rx="3" ry="3.6" fill="#B99A78"/>
+    <ellipse cx="38" cy="76" rx="5.4" ry="3.2" fill="#F5A3B4" opacity=".45"/>
+    <ellipse cx="82" cy="76" rx="5.4" ry="3.2" fill="#F5A3B4" opacity=".45"/>
+    <circle cx="48" cy="64" r="5" fill="#17202E"/>
+    <circle cx="72" cy="64" r="5" fill="#17202E"/>
+    <circle cx="49.7" cy="62.3" r="1.8" fill="#fff"/>
+    <circle cx="73.7" cy="62.3" r="1.8" fill="#fff"/>
+  </symbol>
+
+  <!-- 호랑이 -->
+  <symbol id="ch-tiger" viewBox="0 0 120 120">
+    <circle cx="32" cy="42" r="12" fill="#F6C177" stroke="#A9722F" stroke-width="1.3"/>
+    <circle cx="32" cy="42" r="6" fill="#FDE3C0"/>
+    <circle cx="88" cy="42" r="12" fill="#F6C177" stroke="#A9722F" stroke-width="1.3"/>
+    <circle cx="88" cy="42" r="6" fill="#FDE3C0"/>
+    <ellipse cx="60" cy="68" rx="34" ry="31" fill="#F6C177" stroke="#A9722F" stroke-width="1.3"/>
+    <path d="M60 40 v11 M49 43 l2.5 9 M71 43 l-2.5 9" stroke="#8A5A2B" stroke-width="3" stroke-linecap="round"/>
+    <path d="M27 64 h9 M27 72 h8 M93 64 h-9 M93 72 h-8" stroke="#8A5A2B" stroke-width="2.6" stroke-linecap="round"/>
+    <ellipse cx="60" cy="80" rx="18" ry="12" fill="#FFF1DF"/>
+    <ellipse cx="38" cy="78" rx="5" ry="3" fill="#F5A3B4" opacity=".45"/>
+    <ellipse cx="82" cy="78" rx="5" ry="3" fill="#F5A3B4" opacity=".45"/>
+    <circle cx="48" cy="65" r="5" fill="#17202E"/>
+    <circle cx="72" cy="65" r="5" fill="#17202E"/>
+    <circle cx="49.7" cy="63.3" r="1.8" fill="#fff"/>
+    <circle cx="73.7" cy="63.3" r="1.8" fill="#fff"/>
+    <path d="M56 76 h8 l-4 4z" fill="#C2714B"/>
+    <path d="M60 80 v2 M60 82 q-4 3 -6 0 M60 82 q4 3 6 0" fill="none" stroke="#8A5A2B" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- 용 -->
+  <symbol id="ch-dragon" viewBox="0 0 120 120">
+    <path d="M47 40 q-2 -16 -12 -23 q-1 13 5 21 Z" fill="#FDE68A" stroke="#B58B2A" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M73 40 q2 -16 12 -23 q1 13 -5 21 Z" fill="#FDE68A" stroke="#B58B2A" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M38 52 q-7 -8 -5 -17 q9 5 11 13 Z" fill="#5FC7AC"/>
+    <path d="M82 52 q7 -8 5 -17 q-9 5 -11 13 Z" fill="#5FC7AC"/>
+    <ellipse cx="60" cy="66" rx="32" ry="30" fill="#7ED8C0" stroke="#2F9C82" stroke-width="1.3"/>
+    <ellipse cx="60" cy="82" rx="18" ry="12" fill="#DFF7EF" stroke="#2F9C82" stroke-width="1.1"/>
+    <ellipse cx="54" cy="81" rx="2.6" ry="3.2" fill="#2F9C82"/>
+    <ellipse cx="66" cy="81" rx="2.6" ry="3.2" fill="#2F9C82"/>
+    <ellipse cx="36" cy="76" rx="5" ry="3" fill="#F5A3B4" opacity=".4"/>
+    <ellipse cx="84" cy="76" rx="5" ry="3" fill="#F5A3B4" opacity=".4"/>
+    <circle cx="48" cy="63" r="5" fill="#0E3B32"/>
+    <circle cx="72" cy="63" r="5" fill="#0E3B32"/>
+    <circle cx="49.7" cy="61.3" r="1.8" fill="#fff"/>
+    <circle cx="73.7" cy="61.3" r="1.8" fill="#fff"/>
+    <path d="M28 72 q-12 6 -16 1 M92 72 q12 6 16 1" fill="none" stroke="#2F9C82" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M60 84 v3" stroke="#2F9C82" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M54 88 q6 4 12 0" fill="none" stroke="#2F9C82" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- 말 -->
+  <symbol id="ch-horse" viewBox="0 0 120 120">
+    <path d="M42 36 q-3 -13 7 -17 q4 9 -1 17z" fill="#C08A5E" stroke="#966C43" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M78 36 q3 -13 -7 -17 q-4 9 1 17z" fill="#C08A5E" stroke="#966C43" stroke-width="1.2" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="64" rx="30" ry="28" fill="#D8B08C" stroke="#966C43" stroke-width="1.3"/>
+    <path d="M46 36 q14 -12 28 0 q-7 -2 -9 6 q-5 -7 -10 0 q-2 -8 -9 -6z" fill="#8A5A2B"/>
+    <ellipse cx="60" cy="86" rx="15" ry="12" fill="#F3E1CF" stroke="#C9A583" stroke-width="1.1"/>
+    <ellipse cx="55" cy="85" rx="2.4" ry="3" fill="#B08A66"/>
+    <ellipse cx="65" cy="85" rx="2.4" ry="3" fill="#B08A66"/>
+    <ellipse cx="36" cy="74" rx="5" ry="3" fill="#F5A3B4" opacity=".4"/>
+    <ellipse cx="84" cy="74" rx="5" ry="3" fill="#F5A3B4" opacity=".4"/>
+    <circle cx="48" cy="62" r="4.8" fill="#17202E"/>
+    <circle cx="72" cy="62" r="4.8" fill="#17202E"/>
+    <circle cx="49.6" cy="60.4" r="1.7" fill="#fff"/>
+    <circle cx="73.6" cy="60.4" r="1.7" fill="#fff"/>
+    <path d="M60 89 q4 3 8 0" fill="none" stroke="#966C43" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- 양 -->
+  <symbol id="ch-sheep" viewBox="0 0 120 120">
+    <circle cx="44" cy="42" r="15" fill="#FBF7EE"/>
+    <circle cx="76" cy="42" r="15" fill="#FBF7EE"/>
+    <circle cx="60" cy="34" r="16" fill="#FBF7EE"/>
+    <circle cx="32" cy="58" r="12" fill="#FBF7EE"/>
+    <circle cx="88" cy="58" r="12" fill="#FBF7EE"/>
+    <path d="M33 52 a10 10 0 1 0 -1 14 a7 7 0 1 1 4 -12" fill="none" stroke="#E8D9B5" stroke-width="4.6" stroke-linecap="round"/>
+    <path d="M87 52 a10 10 0 1 1 1 14 a7 7 0 1 0 -4 -12" fill="none" stroke="#E8D9B5" stroke-width="4.6" stroke-linecap="round"/>
+    <ellipse cx="60" cy="70" rx="27" ry="26" fill="#F2EFE6" stroke="#C4B79B" stroke-width="1.3"/>
+    <path d="M26 60 q-10 -6 -6 -14 q9 2 10 10" fill="#EDE7D8" stroke="#C4B79B" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M94 60 q10 -6 6 -14 q-9 2 -10 10" fill="#EDE7D8" stroke="#C4B79B" stroke-width="1.2" stroke-linejoin="round"/>
+    <ellipse cx="42" cy="78" rx="5" ry="3" fill="#F5A3B4" opacity=".5"/>
+    <ellipse cx="78" cy="78" rx="5" ry="3" fill="#F5A3B4" opacity=".5"/>
+    <circle cx="50" cy="68" r="4.6" fill="#17202E"/>
+    <circle cx="70" cy="68" r="4.6" fill="#17202E"/>
+    <circle cx="51.5" cy="66.5" r="1.7" fill="#fff"/>
+    <circle cx="71.5" cy="66.5" r="1.7" fill="#fff"/>
+    <path d="M56 80 h8 l-4 4z" fill="#D9A0AC"/>
+    <path d="M60 84 v2 M60 86 q-4 3 -6 0 M60 86 q4 3 6 0" fill="none" stroke="#B0A48C" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- 닭 -->
+  <symbol id="ch-rooster" viewBox="0 0 120 120">
+    <circle cx="50" cy="33" r="7" fill="#EF4444"/>
+    <circle cx="60" cy="29" r="8" fill="#EF4444"/>
+    <circle cx="70" cy="33" r="7" fill="#EF4444"/>
+    <path d="M88 62 q12 -4 14 6 q-10 4 -14 -6z" fill="#E9D6B2" stroke="#C9A44B" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="60" cy="66" r="29" fill="#F6E7C8" stroke="#C9A44B" stroke-width="1.3"/>
+    <path d="M54 70 h12 l-6 11z" fill="#F59E0B" stroke="#C07C0B" stroke-width="1"/>
+    <ellipse cx="60" cy="88" rx="5.6" ry="7" fill="#EF4444"/>
+    <ellipse cx="40" cy="74" rx="5" ry="3" fill="#F5A3B4" opacity=".5"/>
+    <ellipse cx="80" cy="74" rx="5" ry="3" fill="#F5A3B4" opacity=".5"/>
+    <circle cx="50" cy="62" r="4.6" fill="#17202E"/>
+    <circle cx="70" cy="62" r="4.6" fill="#17202E"/>
+    <circle cx="51.5" cy="60.5" r="1.7" fill="#fff"/>
+    <circle cx="71.5" cy="60.5" r="1.7" fill="#fff"/>
+  </symbol>
+
+  <!-- 개 -->
+  <symbol id="ch-dog" viewBox="0 0 120 120">
+    <path d="M33 42 q-12 14 -6 30 q11 -9 11 -24z" fill="#B4865F" stroke="#8A6446" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M87 42 q12 14 6 30 q-11 -9 -11 -24z" fill="#B4865F" stroke="#8A6446" stroke-width="1.2" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="66" rx="31" ry="29" fill="#D9B48F" stroke="#8A6446" stroke-width="1.3"/>
+    <ellipse cx="60" cy="82" rx="16" ry="12" fill="#F5E7D8"/>
+    <ellipse cx="34" cy="74" rx="5" ry="3" fill="#F5A3B4" opacity=".4"/>
+    <ellipse cx="86" cy="74" rx="5" ry="3" fill="#F5A3B4" opacity=".4"/>
+    <circle cx="48" cy="62" r="4.8" fill="#17202E"/>
+    <circle cx="72" cy="62" r="4.8" fill="#17202E"/>
+    <circle cx="49.6" cy="60.4" r="1.7" fill="#fff"/>
+    <circle cx="73.6" cy="60.4" r="1.7" fill="#fff"/>
+    <ellipse cx="60" cy="76" rx="5.6" ry="4.2" fill="#5A4230"/>
+    <path d="M60 80 v3 M60 83 q-4 3 -6 0 M60 83 q4 3 6 0" fill="none" stroke="#8A6446" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M65 88 q3 7 -2 9 q-4 -2 -1 -9z" fill="#F472B6"/>
+  </symbol>
+
+  <!-- 돼지 -->
+  <symbol id="ch-pig" viewBox="0 0 120 120">
+    <path d="M31 44 l14 -14 l5 20z" fill="#E89AAB" stroke="#C4738A" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M89 44 l-14 -14 l-5 20z" fill="#E89AAB" stroke="#C4738A" stroke-width="1.2" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="67" rx="33" ry="30" fill="#F5B9C4" stroke="#C4738A" stroke-width="1.3"/>
+    <ellipse cx="60" cy="79" rx="15" ry="11" fill="#FBD7DE" stroke="#C4738A" stroke-width="1.1"/>
+    <ellipse cx="54" cy="79" rx="2.6" ry="3.4" fill="#C4738A"/>
+    <ellipse cx="66" cy="79" rx="2.6" ry="3.4" fill="#C4738A"/>
+    <ellipse cx="36" cy="72" rx="5.4" ry="3.2" fill="#E86C88" opacity=".35"/>
+    <ellipse cx="84" cy="72" rx="5.4" ry="3.2" fill="#E86C88" opacity=".35"/>
+    <circle cx="46" cy="60" r="4.8" fill="#17202E"/>
+    <circle cx="74" cy="60" r="4.8" fill="#17202E"/>
+    <circle cx="47.6" cy="58.4" r="1.7" fill="#fff"/>
+    <circle cx="75.6" cy="58.4" r="1.7" fill="#fff"/>
+  </symbol>
+
   <!-- 하트/별 장식 -->
   <symbol id="ch-spark" viewBox="0 0 24 24">
     <path d="M12 2l2.1 7.4L22 12l-7.9 2.6L12 22l-2.1-7.4L2 12l7.9-2.6L12 2z" fill="url(#sparkG)"/>
@@ -1027,7 +1230,7 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
             <div class="date" id="homeDateLine"><span id="homeGz">경신년 · 임오월 · 계유일 · 신시(申時) 생</span><span id="homeGender"> · 남성</span></div>
           </div>
 
-          <div class="card" style="padding:18px 18px 16px">
+          <div class="card" id="homeGuardCard" role="button" tabindex="0" aria-label="나의 수호신 자세히 보기" style="padding:18px 18px 16px;cursor:pointer">
             <div style="display:flex;align-items:center;gap:14px">
               <div class="emblem" style="width:86px;height:86px">
                 <div class="halo"></div>
@@ -1045,7 +1248,7 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
               <div style="flex:1">
                 <div class="kicker" style="font-size:12.5px;letter-spacing:.2em">나의 수호신</div>
                 <h2 class="guard-name" style="margin-top:5px" id="homeGuardName">백금 원숭이</h2>
-                <div class="guard-sub" id="homeGuardSub">경(庚)의 백금 · 신(申)의 재빠름</div>
+                <div class="guard-sub" id="homeGuardSub">검푸른 닭 · 계유(癸酉)일주</div>
               </div>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="opacity:.35"><path d="M9 6l6 6-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
@@ -1129,9 +1332,9 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
                 <svg viewBox="0 0 120 120" style="position:relative;width:100%;height:100%"><use id="guardAnimal" href="#ch-monkey"/></svg>
               </div>
               <div style="flex:1">
-                <div class="tag gold" style="display:inline-block;font-size:12.5px" id="guardYearTag">타고난 수호신 · 경신년</div>
+                <div class="tag gold" style="display:inline-block;font-size:12.5px" id="guardYearTag">타고난 수호신 · 계유(癸酉)일주</div>
                 <div style="font-family:var(--serif);font-size:22.5px;margin-top:7px;letter-spacing:-.02em" id="guardName">백금 원숭이</div>
-                <div style="font-size:13.5px;color:#8DA0B8;margin-top:4px" id="guardSub">단단한 금(金)의 방패</div>
+                <div style="font-size:13.5px;color:#8DA0B8;margin-top:4px" id="guardSub">흐르는 수(水)의 물결 · 1980 경신년 원숭이띠</div>
               </div>
             </div>
             <p style="margin:14px 0 0;font-size:15px;line-height:1.72;color:#A9BACD" id="guardDesc">경(庚)은 백금, 신(申)은 원숭이. 상황을 재빠르게 읽고, 한번 붙잡은 일은 끝까지 놓지 않는 힘입니다. 위기에서 흔들리지 않는 대신, 감정을 늦게 표현합니다.</p>
@@ -1215,7 +1418,7 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
               </div>
               <div class="dist" id="dist"></div>
               <div style="margin-top:14px;padding:11px 12px;border-radius:12px;background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.18)">
-                <p style="margin:0;font-size:13.5px;line-height:1.7;color:#D8C39A" id="sajuEvidence">일간(癸) 기준 천을귀인은 <b style="color:#FDE68A">묘(卯)·사(巳)</b> — 토끼와 뱀. 그래서 두 띠를 ‘위기의 순간 나를 구하는 별’로 읽습니다. 부족한 목(木)은 용신으로 삼아 푸른 나무를 보완 수호신으로 두었습니다.</p>
+                <p style="margin:0;font-size:13.5px;line-height:1.7;color:#D8C39A" id="sajuEvidence">내 기질(癸) 기준으로 나를 도와주는 별은 <b style="color:#FDE68A">묘(卯)·사(巳)</b> — 토끼와 뱀. 모자란 목(木)은 지금 내게 필요한 기운이라 푸른 나무를 보완 수호신으로 두었어요.</p>
               </div>
             </div>
           </div>
@@ -1363,9 +1566,10 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
             </div>
             <h3 style="margin:8px 0 0;font-family:var(--serif);font-size:19.5px;letter-spacing:-.02em">가족 사주로 짓는 이름</h3>
             <p style="margin:6px 0 0;font-size:13.5px;line-height:1.62;color:#8DA0B8">아빠·엄마·아이의 사주를 함께 놓아, 가족에게 가장 필요한 기운을 채우는 이름을 고릅니다.</p>
+            <p class="fam-note" id="famOneParentNote"><b>한부모 가정이면 계신 분 정보만 넣으셔도 됩니다.</b> 비우실 칸은 <b>한부모 · 이 칸 비워두기</b>를 눌러 두세요. 계신 분 한 분과 아이 사주만으로 필요한 기운을 채워 이름을 고릅니다.</p>
 
-            <div class="fam-block">
-              <div class="fam-head"><span class="fam-badge">아빠</span><span class="fam-sum" id="famDadSum">정보 없음</span></div>
+            <div class="fam-block" id="famDadBlock">
+              <div class="fam-head"><span class="fam-badge">아빠</span><span class="fam-sum" id="famDadSum">정보 없음</span><button type="button" class="fam-skip" id="famDadSkip" aria-pressed="false"><span class="tk"><svg width="8" height="8" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#04231A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>한부모 · 이 칸 비워두기</button></div>
               <div class="fam-row2" style="grid-template-columns:1fr">
                 <label class="fam-field"><span>한글 이름</span><input id="famDadKr" type="text" placeholder="서제이" maxlength="12" autocomplete="off" spellcheck="false"></label>
               </div>
@@ -1388,8 +1592,8 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
               <div class="fam-seg" id="famDadCal"><button type="button" data-famcal="solar" data-fam="dad">양력</button><button type="button" data-famcal="lunar" data-fam="dad">음력</button></div>
             </div>
 
-            <div class="fam-block">
-              <div class="fam-head"><span class="fam-badge" style="background:linear-gradient(135deg,#FCA5A5,#F472B6)">엄마</span><span class="fam-sum" id="famMomSum">정보 없음</span></div>
+            <div class="fam-block" id="famMomBlock">
+              <div class="fam-head"><span class="fam-badge" style="background:linear-gradient(135deg,#FCA5A5,#F472B6)">엄마</span><span class="fam-sum" id="famMomSum">정보 없음</span><button type="button" class="fam-skip" id="famMomSkip" aria-pressed="false"><span class="tk"><svg width="8" height="8" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#04231A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>한부모 · 이 칸 비워두기</button></div>
               <div class="fam-row2" style="grid-template-columns:1fr">
                 <label class="fam-field"><span>한글 이름</span><input id="famMomKr" type="text" placeholder="김하람" maxlength="12" autocomplete="off" spellcheck="false"></label>
               </div>
@@ -1410,6 +1614,20 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
                 <label class="fam-field"><span>태어난 시간</span><input id="famMomTime" type="time" aria-label="엄마 태어난 시간"></label>
               </div>
               <div class="fam-seg" id="famMomCal"><button type="button" data-famcal="solar" data-fam="mom">양력</button><button type="button" data-famcal="lunar" data-fam="mom">음력</button></div>
+            </div>
+
+            <div class="bsur-block" id="babySurBlock">
+              <div class="bsur-head"><b>아기 성씨</b><span>엄마 성씨를 이어도, 직접 넣어도 됩니다</span></div>
+              <div class="bsur-chips" id="babySurChips" role="group" aria-label="아기 성씨 선택">
+                <button type="button" class="bsur-chip on" data-bsur="dad" aria-pressed="true">아빠 성씨</button>
+                <button type="button" class="bsur-chip" data-bsur="mom" aria-pressed="false">엄마 성씨</button>
+                <button type="button" class="bsur-chip" data-bsur="custom" aria-pressed="false">직접 입력</button>
+              </div>
+              <p class="bsur-cur" id="babySurCur">지금 아기 성씨: <b>서(徐)</b></p>
+              <div class="bsur-custom" id="babySurCustom">
+                <label class="fam-field"><span>성씨 (한글)</span><input id="babySurKr" type="text" maxlength="1" placeholder="예: 이" autocomplete="off" spellcheck="false"></label>
+                <label class="fam-field"><span>성씨 한자</span><select id="babySurHj" aria-label="아기 성씨 한자 선택"></select></label>
+              </div>
             </div>
 
             <div class="fam-block">
@@ -1576,6 +1794,16 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
   }
   $$('.tab').forEach(t=>t.addEventListener('click',()=>show(t.dataset.tab)));
   $('#storyBtn').addEventListener('click',()=>show('onboard'));
+
+  /* 홈 '나의 수호신' 카드 → 수호신 탭 */
+  (function bindHomeGuardCard(){
+    const card = document.getElementById('homeGuardCard');
+    if (!card) return;
+    card.addEventListener('click', function(){ show('guardian'); });
+    card.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); show('guardian'); }
+    });
+  })();
 
   /* ---------- onboarding: story + calendar ---------- */
   const story=$('#story'), more=$('#storyMore');
@@ -2047,7 +2275,7 @@ const V6 = (function () {
     const zeroEls = EL_ALL.filter(e => counts[e] === 0);
     const excessEls = EL_ALL.filter(e => counts[e] >= 4);
     const type = (zeroEls.length || excessEls.length) ? (zeroEls.length ? 'lack' : 'flood') : 'balanced';
-    const typeName = type === 'lack' ? '결핍 보완형' : type === 'flood' ? '과다 설기형' : '균형 조율형';
+    const typeName = type === 'lack' ? '빈자리 채우기형' : type === 'flood' ? '넘침 덜어내기형' : '균형 맞추기형';
 
     const inEl = EL_GEN[dEl], outEl = EL_NEXT[dEl];
     const support = counts[dEl] + counts[inEl];
@@ -2097,48 +2325,48 @@ const V6 = (function () {
       .map(e => elT(e) + ' ' + counts[e] + '개').join(', ');
     const W = [];
     if (type === 'balanced') {
-      W.push('여덟 글자에 다섯 오행이 모두 들어 있습니다 — ' + cntList + '.');
+      W.push('여덟 글자에 다섯 기운이 골고루 들어 있어요 — ' + cntList + '.');
     } else {
-      W.push('가장 두꺼운 것은 ' + elT(maxEls[0]) + ' ' + maxCount + '개, 가장 얇은 것은 ' + lacks.map(elT).join('·') + ' ' + minCount + '개' +
-        (zeroEls.length ? '로 아예 비어 있습니다.' : '입니다.'));
-      if (maxCount >= 4) W.push('한 오행이 ' + maxCount + '개까지 몰린 구조라, 모자란 쪽만 채워서는 균형이 서지 않습니다.');
+      W.push('가장 많은 기운은 ' + elT(maxEls[0]) + ' ' + maxCount + '개, 가장 적은 기운은 ' + lacks.map(elT).join('·') + ' ' + minCount + '개' +
+        (zeroEls.length ? '로 아예 없어요.' : '예요.'));
+      if (maxCount >= 4) W.push('한 기운이 ' + maxCount + '개까지 몰려 있어서, 모자란 쪽만 채우는 걸로는 균형이 잘 안 잡혀요.');
     }
-    W.push('일간은 ' + elT(dEl) + '이고, 받쳐 주는 힘(같은 결 ' + counts[dEl] + ' + 나를 살리는 ' + elT(inEl) + ' ' + counts[inEl] + ')이 ' + support +
-      '개, 쓰는 힘(흘려보냄 ' + counts[outEl] + ' + 거둠 ' + counts[EL_KE[dEl]] + ' + 누름 ' + counts[EL_CTRL[dEl]] + ')이 ' + drain + '개라 ' +
-      (strength === 'strong' ? '힘이 센 신강 사주입니다.' : strength === 'weak' ? '힘이 약한 신약 사주입니다.' : '어느 쪽으로도 기울지 않은 중화 사주입니다.'));
-    W.push('태어난 달은 ' + jo.zi + ', 절기로는 ' + jo.term + ' 무렵 — ' + jo.season + '의 기운이 도는 때입니다. 조후로는 ' + wj(jo.p, '이', '가') + ' 먼저 필요한 자리인데, 이 사주에는 ' + counts[jo.p] + '개' +
-      (counts[jo.p] >= 2 ? '가 이미 있어 채움보다 균형이 급합니다.' : '뿐이라 그 자리가 비어 있습니다.'));
+    W.push('내 중심 기운은 ' + elT(dEl) + '이에요. 나를 받쳐 주는 힘(같은 결 ' + counts[dEl] + ' + 나를 살리는 ' + elT(inEl) + ' ' + counts[inEl] + ')이 ' + support +
+      '개, 밖으로 쓰는 힘(표현 ' + counts[outEl] + ' + 벌어들임 ' + counts[EL_KE[dEl]] + ' + 책임 ' + counts[EL_CTRL[dEl]] + ')이 ' + drain + '개라서 ' +
+      (strength === 'strong' ? '내 힘이 센 편이에요.' : strength === 'weak' ? '내 힘이 약한 편이에요.' : '어느 쪽으로도 치우치지 않은 편이에요.'));
+    W.push('태어난 달은 ' + jo.zi + ', 절기로는 ' + jo.term + ' 무렵이라 ' + jo.season + '의 기운이 도는 때예요. 이 계절에 꼭 필요한 건 ' + wj(jo.p, '이', '가') + ' 먼저인데, 이 사주에는 ' + counts[jo.p] + '개' +
+      (counts[jo.p] >= 2 ? '가 이미 있어서 채우기보다 균형이 급해요.' : '뿐이라 그 자리가 비어 있어요.'));
 
     if (type === 'balanced') {
-      W.push('0개인 자리가 없으니, 조후와 일간의 힘을 함께 보고 ' + wj(best, '을', '를') + ' 조율 자리로 골랐습니다. ' +
+      W.push('비어 있는 자리가 없어서, 계절에 필요한 기운과 내 힘의 세기를 함께 보고 ' + wj(best, '을', '를') + ' 골랐어요. ' +
         (best === jo.p
-          ? jo.season + '의 ' + wj(jo.p, '이', '가') + ' 가장 급한 자리라, 그 결을 보태면 기운이 한 바퀴 돌아갑니다.'
-          : '일간의 힘이 ' + (strength === 'strong' ? '센 편이라 ' + wj(best, '으로', '로') + ' 넘치는 힘을 흘려보내고,'
+          ? jo.season + '에 ' + wj(jo.p, '이', '가') + ' 가장 급한 자리라, 이 결을 보태면 기운이 한 바퀴 돌아요.'
+          : '내 힘이 ' + (strength === 'strong' ? '센 편이라 ' + wj(best, '으로', '로') + ' 남는 힘을 밖으로 내보내고,'
             : strength === 'weak' ? '약한 편이라 ' + wj(best, '으로', '로') + ' 모자란 힘을 받쳐 주고,'
-              : '고른 편이라 ' + wj(best, '으로', '로') + ' 한쪽으로 치우친 기운을 잡고,') +
+              : '고른 편이라 ' + wj(best, '으로', '로') + ' 한쪽으로 쏠린 기운을 잡아 주고,') +
           ' ' + jo.zi + '의 ' + wj(jo.p, '이', '가') + ' ' + counts[jo.p] + '개' +
-          (counts[jo.p] >= 2 ? '로 계절 몫을 이미 하고 있습니다.' : '로 얇아 조후의 무게가 조금 더 실립니다.')));
+          (counts[jo.p] >= 2 ? '로 계절 몫은 이미 하고 있어요.' : '로 얇아서 계절 쪽 무게를 조금 더 실었어요.')));
     } else {
-      let t = '가장 얇은 ' + lacks.map(elT).join('·') + ' 가운데 고른 것은 ' + elT(best) + '입니다. ';
-      if (best === jo.p) t += jo.phrase + ' 결이 이 사주에 모자란 자리와 정확히 맞물립니다.';
-      else if (role === '식상' && strength === 'strong') t += '일간의 힘이 센 사주라, 넘치는 힘을 밖으로 흘려보내는 ' + wj(best, '이', '가') + ' 필요합니다. ' + elT(maxEls[0]) + ' ' + maxCount + '개가 일간을 불린 만큼, ' + elT(best) + '의 자리로 그 힘을 내보내는 구조입니다.';
-      else if ((role === '인성' || role === '비겁') && strength === 'weak') t += '일간의 힘이 약한 사주라, ' + wj(best, '이', '가') + ' 일간을 받쳐 주는 자리로 가장 맞습니다.';
-      else if (role === '관성' && strength === 'strong') t += '힘이 센 일간에 기준을 세워 주는 자리라, 넘치는 기세를 다스립니다.';
-      else if (role === '재성' && strength === 'strong') t += '힘이 센 일간이 거둬들일 ' + wj(best, '이', '가') + ' 비어 있어, 그 자리를 채우면 벌인 일이 결실로 남습니다.';
-      else if (excessEls.length && EL_NEXT[excessEls[0]] === best) t += '넘치는 ' + elT(excessEls[0]) + '을 밖으로 흘려보내는 자리라, 과함을 덜어 냅니다.';
-      else t += '계절과 일간의 결을 함께 보면 ' + wj(best, '이', '가') + ' 가장 덜 어긋납니다.';
+      let t = '가장 얇은 ' + lacks.map(elT).join('·') + ' 가운데서 고른 건 ' + elT(best) + '예요. ';
+      if (best === jo.p) t += jo.phrase + ' 결이 이 사주에 모자란 자리와 딱 맞아요.';
+      else if (role === '식상' && strength === 'strong') t += '내 힘이 센 편이라 넘치는 힘을 밖으로 풀어 내는 ' + wj(best, '이', '가') + ' 필요해요. ' + elT(maxEls[0]) + ' ' + maxCount + '개가 힘을 키운 만큼, ' + elT(best) + ' 자리로 그 힘을 내보내는 구조예요.';
+      else if ((role === '인성' || role === '비겁') && strength === 'weak') t += '내 힘이 약한 편이라, ' + wj(best, '이', '가') + ' 나를 받쳐 주는 자리로 가장 잘 맞아요.';
+      else if (role === '관성' && strength === 'strong') t += '센 힘에 기준을 세워 주는 자리라, 넘치는 기세를 다스려 줘요.';
+      else if (role === '재성' && strength === 'strong') t += '힘이 센 내가 거둬들일 자리(' + wj(best, '이', '가') + ')가 비어 있어서, 그 자리를 채우면 벌인 일이 결실로 남아요.';
+      else if (excessEls.length && EL_NEXT[excessEls[0]] === best) t += '넘치는 ' + elT(excessEls[0]) + '을 밖으로 빼 주는 자리라, 과한 기운을 덜어 내요.';
+      else t += '계절과 내 중심 기운을 함께 보면 ' + wj(best, '이', '가') + ' 가장 덜 부딪혀요.';
       W.push(t);
     }
     if (second) {
       const r2 = elRole(second, dEl);
       let why;
-      if (excessEls.some(X => EL_NEXT[second] === X)) why = wj(second, '은', '는') + ' 넘치는 ' + elT(excessEls[0]) + '을 다시 살려 과함을 키웁니다';
-      else if (r2 === '인성' && strength === 'strong') why = wj(second, '은', '는') + ' 이미 두꺼운 인성을 더해 힘만 키웁니다';
-      else if (r2 === '관성' && strength === 'weak') why = wj(second, '은', '는') + ' 약한 일간을 더 눌러 버팁니다';
-      else if (r2 === '비겁' && strength === 'strong') why = wj(second, '은', '는') + ' 같은 결이 겹쳐 고집만 세집니다';
-      else if (second !== jo.p && second !== jo.s) why = wj(second, '은', '는') + ' 계절의 결(' + elT(jo.p) + ')에서 멀어 조후를 살리지 못합니다';
-      else why = wj(second, '은', '는') + ' 조후와 일간의 결에서 반 수 아래였습니다';
-      W.push('차선은 ' + wj(second, '이었', '였') + '지만, ' + why + '.');
+      if (excessEls.some(X => EL_NEXT[second] === X)) why = wj(second, '은', '는') + ' 넘치는 ' + elT(excessEls[0]) + '을 다시 살려서 과함을 키워요';
+      else if (r2 === '인성' && strength === 'strong') why = wj(second, '은', '는') + ' 이미 두꺼운 받침을 더해서 힘만 키워요';
+      else if (r2 === '관성' && strength === 'weak') why = wj(second, '은', '는') + ' 약한 힘을 더 눌러 버려요';
+      else if (r2 === '비겁' && strength === 'strong') why = wj(second, '은', '는') + ' 같은 결이 겹처서 고집만 세져요';
+      else if (second !== jo.p && second !== jo.s) why = wj(second, '은', '는') + ' 계절의 결(' + elT(jo.p) + ')에서 멀어서 계절 기운을 살리지 못해요';
+      else why = wj(second, '은', '는') + ' 계절과 내 힘 어느 쪽에서도 반 수 아래였어요';
+      W.push('다음 후보는 ' + wj(second, '이었', '였') + '지만, ' + why + '.');
     }
 
     return {
@@ -2368,11 +2596,11 @@ const V6 = (function () {
       dayElement: dayDominant,
       gender: src.gender || 'male',
       name: {
-        stemKR: STEM_KR[pillars.year.stem], branchKR: BRANCH_KR[pillars.year.branch],
-        stem: STEMS[pillars.year.stem], branch: BRANCHES[pillars.year.branch],
-        stemWord: STEM_WORD[pillars.year.stem], branchWord: BRANCH_WORD[pillars.year.branch],
-        animal: ZODIAC[pillars.year.branch], animalHanja: BRANCHES[pillars.year.branch],
-        label: ELEM[STEM_EL[pillars.year.stem]].word + ' ' + ZODIAC[pillars.year.branch]
+        stemKR: STEM_KR[pillars.day.stem], branchKR: BRANCH_KR[pillars.day.branch],
+        stem: STEMS[pillars.day.stem], branch: BRANCHES[pillars.day.branch],
+        stemWord: STEM_WORD[pillars.day.stem], branchWord: BRANCH_WORD[pillars.day.branch],
+        animal: ZODIAC[pillars.day.branch], animalHanja: BRANCHES[pillars.day.branch],
+        label: ELEM[STEM_EL[pillars.day.stem]].word + ' ' + ZODIAC[pillars.day.branch]
       }
     };
   }
@@ -2411,151 +2639,152 @@ window.FORTUNE_DEEP = (function () {
 
   var STEM = [
     { k: '갑', h: '甲', el: '목', img: '곧게 뻗는 큰나무',
-      core: '갑목은 하늘로 곧게 뻗는 큰나무입니다. 처음부터 판을 크게 그리고, 자기 기준이 또렷합니다. 남이 정해 준 길보다 스스로 세운 목표에 강해서, 한번 마음먹으면 몇 년이 걸려도 밀고 나갑니다.',
-      strength: '기획과 추진이 한 몸처럼 붙어 있어, 남들이 망설이는 자리에서 먼저 깃발을 꽂습니다. 조직에서는 방향을 정하는 사람, 혼자서는 브랜드를 만드는 사람이 됩니다.',
-      shadow: '뿌리보다 줄기를 먼저 키우려는 조급함이 있습니다. 설득하기보다 앞서 나가 버려서, 뒤따르던 사람이 지쳐 떨어지기도 합니다.',
-      money: '돈은 모으기보다 키우는 쪽입니다. 크게 벌어 크게 쓰는 구조라, 버는 힘에 비해 남기는 힘이 약합니다.',
-      biz: '새로운 판을 여는 일에 강합니다. 다만 세운 판을 지키는 일은 사람에게 맡겨야 오래갑니다.',
-      love: '좋아하면 직진합니다. 그 속도가 상대에게는 부담이 될 수 있어, 중간에 한 번 쉬어 가는 것이 필요합니다.',
-      marry: '배우자에게 기둥이 되려 합니다. 다만 내 방식이 옳다고 밀어붙이면, 함께 사는 사람이 아니라 부하가 됩니다.',
-      child: '아이에게 방향을 보여 주는 어른입니다. 답을 정해 주기보다 질문을 남겨 주면 아이가 더 크게 자랍니다.',
-      health: '간과 눈, 목·어깨의 긴장에 신호가 먼저 옵니다. 화가 나면 옆구리가 결리고 잠이 얕아집니다.',
-      rx: '결정을 내리기 전에 하루만 묵히는 규칙을 두세요. 큰나무는 하루 늦게 뻗어도 방향을 잃지 않습니다.' },
+      core: '갑목은 하늘로 곧게 뻗는 큰나무 타입이에요. 처음부터 판을 크게 그리고, 내 기준이 또렷해요. 남이 정해 준 길보다 내가 세운 목표에 강해서, 마음을 먹으면 몇 해가 걸려도 밀고 나가요.',
+      strength: '계획과 추진이 한 몸처럼 붙어 있어요. 남들이 망설이는 자리에서 먼저 깃발을 꽂죠. 조직에서는 방향을 정하는 사람, 혼자서는 브랜드를 만드는 사람이 돼요.',
+      shadow: '뿌리보다 줄기를 먼저 키우고 싶은 조급함이 있어요. 설득하기보다 앞서 나가 버려서, 따라오던 사람이 지쳐 떨어지기도 해요.',
+      money: '돈은 모으기보다 키우는 쪽이에요. 크게 벌어 크게 쓰는 구조라, 버는 힘에 비해 남기는 힘이 약해요.',
+      biz: '새로운 판을 여는 일에 강해요. 다만 한번 연 판을 지키는 일은 사람에게 맡겨야 오래가요.',
+      love: '좋아하면 직진해요. 그 속도가 상대에겐 부담이 될 수 있으니, 중간에 한 번 쉬어 가는 게 좋아요.',
+      marry: '배우자에게 기둥이 되려 해요. 다만 내 방식이 옳다고 밀어붙이면, 함께 사는 사람이 아니라 부하가 돼요.',
+      child: '아이에게 방향을 보여 주는 어른이에요. 답을 정해 주기보다 질문을 남겨 주면 아이가 더 크게 자라요.',
+      health: '간과 눈, 목·어깨 긴장에 신호가 먼저 와요. 화가 나면 옆구리가 결리고 잠이 얕아져요.',
+      rx: '결정하기 전에 하루만 묵히는 규칙을 두세요. 큰나무는 하루 늦게 뻗어도 방향을 잃지 않아요.' },
 
     { k: '을', h: '乙', el: '목', img: '담을 감아 오르는 덩굴',
-      core: '을목은 돌담을 감아 오르는 덩굴입니다. 부드러워 보이지만 어디로든 뻗어 나가는 생명력이 강하고, 환경에 맞춰 모양을 바꾸는 데 능합니다.',
-      strength: '사람과 상황을 유연하게 엮어 내는 힘이 있습니다. 정면으로 부딪히지 않고도 원하는 자리에 도달하는, 외교의 재주입니다.',
-      shadow: '부드러움이 때로 우유부단으로 읽힙니다. 싫은 말을 삼키다가 한 번에 터지면 관계가 크게 다칩니다.',
-      money: '작은 돈이 여러 갈래로 들어오는 구조입니다. 한곳에 크게 걸기보다 여러 곳에 나눠 두는 편이 안전합니다.',
-      biz: '혼자 크게 벌이기보다 사람과 손잡고 키우는 일에 강합니다. 네트워크가 곧 자산입니다.',
-      love: '상대에게 맞춰 주는 힘이 커서 사랑이 깊어지지만, 내 몫을 말하지 않으면 서운함이 쌓입니다.',
-      marry: '함께 사는 자리에서 분위기를 만드는 사람입니다. 다만 참는 일이 습관이 되면 어느 순간 마음이 닫힙니다.',
-      child: '아이의 마음을 잘 읽습니다. 다만 아이가 넘어질 때 대신 정리해 주지 말고 스스로 일어나게 두세요.',
-      health: '신경이 곤두서면 소화가 먼저 멈춥니다. 목·어깨 결림과 수면이 얕아지는 일이 반복됩니다.',
-      rx: '부드러운 사람일수록 “지금은 안 됩니다” 한 문장을 미리 준비해 두세요. 그 한마디가 관계를 오래 살립니다.' },
+      core: '을목은 돌담을 감아 오르는 덩굴 타입이에요. 부드러워 보이지만 어디로든 뻗어 나가는 생명력이 강하고, 상황에 맞춰 모양을 바꾸는 데 능해요.',
+      strength: '사람과 상황을 유연하게 엮어 내는 힘이 있어요. 정면으로 부딪히지 않고도 원하는 자리에 도달하는, 외교의 재주예요.',
+      shadow: '부드러움이 때로 우유부단으로 읽혀요. 싫은 말을 삼키다가 한 번에 터지면 관계가 크게 다쳐요.',
+      money: '작은 돈이 여러 갈래로 들어오는 구조예요. 한곳에 크게 걸기보다 여러 곳에 나눠 두는 편이 안전해요.',
+      biz: '혼자 크게 벌이기보다 사람과 손잡고 키우는 일에 강해요. 네트워크가 곧 자산이에요.',
+      love: '상대에게 맞춰 주는 힘이 커서 사랑이 깊어지지만, 내 몫을 말하지 않으면 서운함이 쌓여요.',
+      marry: '함께 사는 자리에서 분위기를 만드는 사람이에요. 다만 참는 일이 습관이 되면 어느 순간 마음이 닫혀요.',
+      child: '아이의 마음을 잘 읽어요. 다만 아이가 넘어질 때 대신 정리해 주지 말고 스스로 일어나게 두세요.',
+      health: '신경이 곤두서면 소화가 먼저 멈춰요. 목·어깨 결림과 얕은 잠이 반복돼요.',
+      rx: '부드러운 사람일수록 “지금은 안 돼요” 한마디를 미리 준비해 두세요. 그 한마디가 관계를 오래 살려요.' },
 
     { k: '병', h: '丙', el: '화', img: '한낮의 태양',
-      core: '병화는 하늘 한가운데 뜬 태양입니다. 숨기지 않고 환하게 비추며, 기분이 그대로 얼굴과 말에 나옵니다. 사람들 사이에서 존재감이 또렷한 사람입니다.',
-      strength: '사람을 끌어당기는 밝음이 있습니다. 처음 만난 자리에서도 분위기를 데우고, 무거운 공기를 바꾸는 힘이 있습니다.',
-      shadow: '열이 오르면 말이 앞섭니다. 한 번 상한 감정이 오래가고, 후회할 말을 남기기 쉽습니다.',
-      money: '돈이 사람을 따라옵니다. 다만 기분이 좋을 때 크게 쓰는 습관이 새는 구멍입니다.',
-      biz: '알리는 일, 보여 주는 일에 강합니다. 무대가 있으면 성과가 나고, 무대가 없으면 힘이 빠집니다.',
-      love: '사랑에 빠지면 온도가 확 올라갑니다. 그 불꽃이 오래 타려면 상대의 속도를 존중해야 합니다.',
-      marry: '집 안에 온기를 만드는 사람입니다. 다만 감정이 앞서면 잔소리로 들리니 표현을 고르는 연습이 필요합니다.',
-      child: '아이에게 밝은 에너지를 줍니다. 다만 아이의 조용한 시간을 빼앗지 않도록 해야 합니다.',
-      health: '심장과 혈압, 눈에 신호가 옵니다. 얼굴이 붉어지고 잠이 얕아지면 열이 과한 것입니다.',
-      rx: '화가 올라올 때 세 번 숨을 내쉬고 말하세요. 태양은 서두르지 않아도 충분히 밝습니다.' },
+      core: '병화는 하늘 한가운데 뜬 태양 타입이에요. 숨기지 않고 환하게 비추고, 기분이 그대로 얼굴과 말에 나와요. 사람들 사이에서 존재감이 또렷해요.',
+      strength: '사람을 끌어당기는 밝음이 있어요. 처음 만난 자리에서도 분위기를 데우고, 무거운 공기를 바꾸는 힘이 있어요.',
+      shadow: '열이 오르면 말이 앞서요. 한 번 상한 감정이 오래가고, 후회할 말을 남기기 쉬워요.',
+      money: '돈이 사람을 따라와요. 다만 기분이 좋을 때 크게 쓰는 습관이 새는 구멍이에요.',
+      biz: '알리는 일, 보여 주는 일에 강해요. 무대가 있으면 성과가 나고, 무대가 없으면 힘이 빠져요.',
+      love: '사랑에 빠지면 온도가 확 올라가요. 그 불꽃이 오래 타려면 상대의 속도를 존중해야 해요.',
+      marry: '집 안에 온기를 만드는 사람이에요. 다만 감정이 앞서면 잔소리로 들리니 표현을 고르는 연습이 필요해요.',
+      child: '아이에게 밝은 에너지를 줘요. 다만 아이의 조용한 시간을 빼앗지 않도록 해요.',
+      health: '심장과 혈압, 눈에 신호가 와요. 얼굴이 붉어지고 잠이 얕아지면 열이 과한 거예요.',
+      rx: '화가 올라올 때 세 번 숨을 내쉬고 말하세요. 태양은 서두르지 않아도 충분히 밝아요.' },
 
     { k: '정', h: '丁', el: '화', img: '한자리를 지키는 촛불',
-      core: '정화는 어둠 속 촛불입니다. 크게 비추기보다 한 자리를 오래 밝히고, 가까운 사람의 표정을 먼저 알아차립니다.',
-      strength: '집중이 깊고 섬세합니다. 남들이 지나치는 작은 결을 잡아내는 눈이 있어, 정밀한 일에서 두각을 나타냅니다.',
-      shadow: '생각이 많아 혼자 끓입니다. 속마음을 잘 드러내지 않아 가까운 사람도 눈치로만 알게 됩니다.',
-      money: '돈을 쓰는 데 신중합니다. 다만 안전하다는 이유로 묶어 두면 기회를 놓칩니다.',
-      biz: '전문성으로 승부하는 쪽입니다. 좁고 깊게 파서 대체하기 어려운 사람이 되는 길이 맞습니다.',
-      love: '마음이 깊어 천천히 데워집니다. 다만 표현이 늦어 상대가 사랑을 확인하지 못할 수 있습니다.',
-      marry: '살림과 생활의 결을 세심하게 챙깁니다. 다만 말하지 않은 기대가 쌓이면 섭섭함이 됩니다.',
-      child: '아이의 기분을 잘 살핍니다. 다만 지나친 걱정이 아이를 작게 만들 수 있습니다.',
-      health: '심장과 소화, 수면이 약합니다. 밤에 생각이 많아지면 몸이 먼저 지칩니다.',
-      rx: '잠들기 전 오늘 고마웠던 일 하나를 적어 두세요. 작은 불은 그렇게 오래갑니다.' },
+      core: '정화는 어둠 속 촛불 타입이에요. 크게 비추기보다 한자리를 오래 밝히고, 가까운 사람의 표정을 먼저 알아차려요.',
+      strength: '집중이 깊고 섬세해요. 남들이 지나치는 작은 결을 잡아내는 눈이 있어서, 정밀한 일에서 두각을 나타내요.',
+      shadow: '생각이 많아 혼자 끓여요. 속마음을 잘 드러내지 않아서 가까운 사람도 눈치로만 알게 돼요.',
+      money: '돈을 쓰는 데 신중해요. 다만 안전하다는 이유로 묶어 두면 기회를 놓쳐요.',
+      biz: '전문성으로 승부하는 쪽이에요. 좁고 깊게 파서 대체하기 어려운 사람이 되는 길이 맞아요.',
+      love: '마음이 깊어 천천히 데워져요. 다만 표현이 늦어 상대가 사랑을 확인하지 못할 수 있어요.',
+      marry: '살림과 생활의 결을 세심하게 챙겨요. 다만 말하지 않은 기대가 쌓이면 섭섭함이 돼요.',
+      child: '아이의 기분을 잘 살펴요. 다만 지나친 걱정이 아이를 작게 만들 수 있어요.',
+      health: '심장과 소화, 수면이 약해요. 밤에 생각이 많아지면 몸이 먼저 지쳐요.',
+      rx: '잠들기 전에 오늘 고마웠던 일 하나를 적어 두세요. 작은 불은 그렇게 오래가요.' },
 
     { k: '무', h: '戊', el: '토', img: '움직이지 않는 큰산',
-      core: '무토는 움직이지 않는 큰산입니다. 쉽게 흔들리지 않고 맡은 자리를 묵묵히 지킵니다. 말보다 태도로 신뢰를 쌓는 사람입니다.',
-      strength: '신뢰가 곧 무기입니다. 한 번 맡으면 끝까지 해내는 사람으로 기억되어, 중요한 자리에 자연스레 서게 됩니다.',
-      shadow: '변화를 늦게 받아들입니다. 익숙함에 머무는 사이 판이 바뀌어 있는 경우가 있습니다.',
-      money: '돈을 모으는 힘이 좋습니다. 부동산·실물처럼 무게 있는 자산과 인연이 깊습니다.',
-      biz: '조직을 안정시키는 힘이 있습니다. 다만 혼자 다 짊어지면 몸이 먼저 상합니다.',
-      love: '표현이 적지만 한결같습니다. 다만 무뚝뚝함이 서운함으로 쌓이지 않게 말을 조금 보태세요.',
-      marry: '가정의 기둥입니다. 다만 내 기준이 강해 배우자의 방식이 틀린 것처럼 보일 때가 있습니다.',
-      child: '아이에게 안전한 울타리가 됩니다. 다만 울타리가 높으면 아이가 세상을 못 봅니다.',
-      health: '위와 소화기, 허리와 무릎이 약합니다. 스트레스를 먹는 것으로 풀면 몸이 무거워집니다.',
-      rx: '한 달에 한 번 익숙한 방식을 하나씩 바꿔 보세요. 산도 계절에는 모양을 바꿉니다.' },
+      core: '무토는 움직이지 않는 큰산 타입이에요. 쉽게 흔들리지 않고 맡은 자리를 묵묵히 지켜요. 말보다 태도로 신뢰를 쌓는 사람이에요.',
+      strength: '신뢰가 곧 무기예요. 한 번 맡으면 끝까지 해내는 사람으로 기억돼서, 중요한 자리에 자연스레 서게 돼요.',
+      shadow: '변화를 늦게 받아들여요. 익숙함에 머무는 사이 판이 바뀌어 있는 경우가 있어요.',
+      money: '돈을 모으는 힘이 좋아요. 부동산·실물처럼 무게 있는 자산과 인연이 깊어요.',
+      biz: '조직을 안정시키는 힘이 있어요. 다만 혼자 다 짊어지면 몸이 먼저 상해요.',
+      love: '표현이 적지만 한결같아요. 다만 무뚝뚝함이 서운함으로 쌓이지 않게 말을 조금 보태세요.',
+      marry: '가정의 기둥이에요. 다만 내 기준이 강해서 배우자의 방식이 틀린 것처럼 보일 때가 있어요.',
+      child: '아이에게 안전한 울타리가 돼요. 다만 울타리가 높으면 아이가 세상을 못 봐요.',
+      health: '위와 소화기, 허리와 무릎이 약해요. 스트레스를 먹는 걸로 풀면 몸이 무거워져요.',
+      rx: '한 달에 한 번, 익숙한 방식을 하나씩 바꿔 보세요. 산도 계절에는 모양을 바꿔요.' },
 
     { k: '기', h: '己', el: '토', img: '곡식을 기르는 밭흙',
-      core: '기토는 곡식을 기르는 밭흙입니다. 남을 키우고 돌보는 일에 본능적 재주가 있고, 실속을 챙기는 감각이 좋습니다.',
-      strength: '사람을 기르는 힘이 있습니다. 후배·아이를 자라게 하는 데 탁월하고, 살림과 조직의 살림을 잘합니다.',
-      shadow: '속을 잘 드러내지 않습니다. 참다가 어느 순간 선을 긋기 때문에 상대는 이유를 모른 채 멀어집니다.',
-      money: '새는 돈을 막는 재주가 있습니다. 작은 지출을 정리하는 힘이 곧 재산입니다.',
-      biz: '실무와 관리에 강합니다. 화려한 기획보다 뒤에서 굴러가게 만드는 역할이 맞습니다.',
-      love: '돌보고 챙기는 방식으로 사랑합니다. 다만 상대가 원하는 방식인지 확인해야 합니다.',
-      marry: '생활을 단단히 받쳐 줍니다. 다만 내가 다 해야 직성이 풀리는 습관은 나눠야 합니다.',
-      child: '아이의 생활을 꼼꼼히 챙깁니다. 다만 아이가 스스로 해 볼 틈을 남겨 주세요.',
-      health: '비장과 위, 피부가 예민합니다. 걱정이 많아지면 입맛과 수면이 먼저 흔들립니다.',
-      rx: '챙기고 싶은 마음이 올라올 때 “이건 상대 몫”이라고 한 번만 되뇌세요.' },
+      core: '기토는 곡식을 기르는 밭흙 타입이에요. 남을 키우고 돌보는 일에 본능적 재주가 있고, 실속을 챙기는 감각이 좋아요.',
+      strength: '사람을 기르는 힘이 있어요. 후배·아이를 자라게 하는 데 탁월하고, 살림과 조직의 살림을 잘해요.',
+      shadow: '속을 잘 드러내지 않아요. 참다가 어느 순간 선을 그어서, 상대는 이유를 모른 채 멀어져요.',
+      money: '새는 돈을 막는 재주가 있어요. 작은 지출을 정리하는 힘이 곧 재산이에요.',
+      biz: '실무와 관리에 강해요. 화려한 기획보다 뒤에서 굴러가게 만드는 역할이 맞아요.',
+      love: '돌보고 챙기는 방식으로 사랑해요. 다만 상대가 원하는 방식인지 확인해야 해요.',
+      marry: '생활을 단단히 받쳐 줘요. 다만 내가 다 해야 직성이 풀리는 습관은 나눠야 해요.',
+      child: '아이의 생활을 꼼꼼히 챙겨요. 다만 아이가 스스로 해 볼 틈을 남겨 주세요.',
+      health: '위와 피부가 예민해요. 걱정이 많아지면 입맛과 잠이 먼저 흔들려요.',
+      rx: '챙기고 싶은 마음이 올라올 때 “이건 상대 몫”이라고 한 번만 되뇌어 보세요.' },
 
     { k: '경', h: '庚', el: '금', img: '벼려진 백금',
-      core: '경금은 벼려진 쇠입니다. 옳고 그름이 분명하고 결정이 빠르며, 맺고 끊는 데 미련이 없습니다.',
-      strength: '결단과 실행력이 뛰어납니다. 어수선한 판에서 한 칼에 정리하는 힘이 있어, 위기 때 가장 빛납니다.',
-      shadow: '칼날이 사람을 향할 때가 있습니다. 맞는 말도 세게 하면 관계가 상합니다.',
-      money: '벌이의 감각이 좋습니다. 다만 크게 걸었다가 크게 잃는 변동이 있습니다.',
-      biz: '경쟁에서 이기는 힘이 있습니다. 다만 혼자 이기면 오래 못 갑니다.',
-      love: '좋다 싫다가 분명합니다. 다만 판단이 빨라 상대의 서툰 표현을 오해합니다.',
-      marry: '약속을 지키는 힘이 강합니다. 다만 기준이 높아 배우자를 자주 교정하려 합니다.',
-      child: '아이에게 규칙을 가르칩니다. 다만 규칙보다 먼저 마음을 봐 주세요.',
-      health: '폐와 기관지, 피부가 약합니다. 건조함과 찬 바람에 민감합니다.',
-      rx: '말하기 전에 “이 말이 필요한가” 한 번만 물으세요. 칼은 쓸 때만 빛납니다.' },
+      core: '경금은 벼려진 쇠 타입이에요. 옳고 그름이 분명하고 결정이 빨라요. 맺고 끊는 데 미련이 없어요.',
+      strength: '결단과 실행력이 뛰어나요. 어수선한 판을 한 칼에 정리하는 힘이 있어서, 위기 때 가장 빛나요.',
+      shadow: '칼날이 사람을 향할 때가 있어요. 맞는 말도 세게 하면 관계가 상해요.',
+      money: '벌이의 감각이 좋아요. 다만 크게 걸었다가 크게 잃는 변동이 있어요.',
+      biz: '경쟁에서 이기는 힘이 있어요. 다만 혼자 이기면 오래 못 가요.',
+      love: '좋다 싫다가 분명해요. 다만 판단이 빨라서 상대의 서툰 표현을 오해해요.',
+      marry: '약속을 지키는 힘이 강해요. 다만 기준이 높아 배우자를 자주 교정하려 해요.',
+      child: '아이에게 규칙을 가르쳐요. 다만 규칙보다 먼저 마음을 봐 주세요.',
+      health: '폐와 기관지, 피부가 약해요. 건조함과 찬 바람에 민감해요.',
+      rx: '말하기 전에 “이 말이 필요한가” 한 번만 물으세요. 칼은 쓸 때만 빛나요.' },
 
     { k: '신', h: '辛', el: '금', img: '다듬어진 보석',
-      core: '신금은 다듬어진 보석입니다. 감각이 예민하고 취향이 분명하며, 겉으로는 부드러워도 속은 단단합니다.',
-      strength: '정교함과 심미안이 뛰어납니다. 브랜드·디자인·글처럼 결이 중요한 일에서 이름을 얻습니다.',
-      shadow: '예민함이 곧 상처가 됩니다. 작은 말에도 오래 마음이 상하고, 그 상처를 혼자 삭힙니다.',
-      money: '값을 아는 눈이 있습니다. 싸게 사서 오래 쓰는 감각이 재산이 됩니다.',
-      biz: '품질로 승부합니다. 대량보다 소수에게 깊게 파는 쪽이 맞습니다.',
-      love: '마음을 열기까지 오래 걸립니다. 한 번 열면 오래갑니다.',
-      marry: '관계의 디테일을 챙깁니다. 다만 지적이 잦으면 사랑이 검사처럼 느껴집니다.',
-      child: '아이의 재능을 알아보는 눈이 있습니다. 다만 비교하지 않도록 조심하세요.',
-      health: '폐와 피부, 신경이 예민합니다. 건조하고 찬 곳에서 몸이 굳습니다.',
-      rx: '상처받은 날은 결론을 내지 마세요. 하루가 지나면 대개 다듬어집니다.' },
+      core: '신금은 다듬어진 보석 타입이에요. 감각이 예민하고 취향이 분명해요. 겉으로는 부드러워도 속은 단단해요.',
+      strength: '정교함과 심미안이 뛰어나요. 브랜드·디자인·글처럼 결이 중요한 일에서 이름을 얻어요.',
+      shadow: '예민함이 곧 상처가 돼요. 작은 말에도 오래 마음이 상하고, 그 상처를 혼자 삭혀요.',
+      money: '값을 아는 눈이 있어요. 싸게 사서 오래 쓰는 감각이 재산이 돼요.',
+      biz: '품질로 승부해요. 대량보다 소수에게 깊게 파는 쪽이 맞아요.',
+      love: '마음을 열기까지 오래 걸려요. 한 번 열면 오래가요.',
+      marry: '관계의 디테일을 챙겨요. 다만 지적이 잦으면 사랑이 검사처럼 느껴져요.',
+      child: '아이의 재능을 알아보는 눈이 있어요. 다만 비교하지 않도록 조심하세요.',
+      health: '폐와 피부, 신경이 예민해요. 건조하고 찬 곳에서 몸이 굳어요.',
+      rx: '상처받은 날은 결론을 내지 마세요. 하루가 지나면 대개 다듬어져요.' },
 
     { k: '임', h: '壬', el: '수', img: '넓게 흐르는 큰물',
-      core: '임수는 넓게 흐르는 큰물입니다. 생각이 넓고 스케일이 크며, 사람과 정보를 담아 두는 그릇이 큽니다.',
-      strength: '큰 그림을 그리는 힘이 있습니다. 여러 사람과 자원을 엮어 판을 키우는 데 능합니다.',
-      shadow: '흐름을 따라가다 중심을 잃습니다. 벌인 일이 많아 마무리가 흐려집니다.',
-      money: '돈이 크게 들고 크게 나갑니다. 흐름을 읽는 감각은 좋지만 고정 장치가 필요합니다.',
-      biz: '규모를 키우는 일에 강합니다. 다만 살림은 다른 사람에게 맡겨야 합니다.',
-      love: '마음이 넓어 사람을 품습니다. 다만 그 넓음이 상대에게는 “나만 특별하지 않다”로 느껴집니다.',
-      marry: '가정에 여유를 줍니다. 다만 결정을 미루면 배우자가 혼자 짊어집니다.',
-      child: '아이에게 세상을 보여 줍니다. 다만 약속은 작은 것부터 지키세요.',
-      health: '신장과 방광, 귀와 뼈가 약합니다. 냉증과 부종이 신호입니다.',
-      rx: '벌인 일 목록을 적고 오늘 하나만 끝내세요. 큰물도 방향이 있어야 바다에 닿습니다.' },
+      core: '임수는 넓게 흐르는 큰물 타입이에요. 생각이 넓고 스케일이 커요. 사람과 정보를 담아 두는 그릇이 커요.',
+      strength: '큰 그림을 그리는 힘이 있어요. 여러 사람과 자원을 엮어 판을 키우는 데 능해요.',
+      shadow: '흐름을 따라가다 중심을 잃어요. 벌인 일이 많아 마무리가 흐려져요.',
+      money: '돈이 크게 들어오고 크게 나가요. 흐름을 읽는 감각은 좋지만 고정 장치가 필요해요.',
+      biz: '규모를 키우는 일에 강해요. 다만 살림은 다른 사람에게 맡겨야 해요.',
+      love: '마음이 넓어 사람을 품어요. 다만 그 넓음이 상대에겐 “나만 특별하지 않다”로 느껴져요.',
+      marry: '가정에 여유를 줘요. 다만 결정을 미루면 배우자가 혼자 짊어져요.',
+      child: '아이에게 세상을 보여 줘요. 다만 약속은 작은 것부터 지키세요.',
+      health: '신장과 방광, 귀와 뼈가 약해요. 냉증과 붓기가 신호예요.',
+      rx: '벌인 일 목록을 적고 오늘 하나만 끝내세요. 큰물도 방향이 있어야 바다에 닿아요.' },
 
     { k: '계', h: '癸', el: '수', img: '조용히 스며드는 이슬비',
-      core: '계수는 조용히 스며드는 이슬비입니다. 말수는 적지만 관찰이 깊고, 사람의 마음을 읽는 감각이 뛰어납니다.',
-      strength: '섬세한 통찰이 있습니다. 남들이 놓친 흐름을 먼저 알아차려 조용히 판을 바꿉니다.',
-      shadow: '생각이 많아 실행이 늦습니다. 완벽해질 때까지 미루다 때를 놓칩니다.',
-      money: '새는 돈을 막고 조용히 모읍니다. 다만 지나친 절약이 기회를 막기도 합니다.',
-      biz: '기획과 분석에 강합니다. 다만 혼자 오래 준비하지 말고 일단 내놓으세요.',
-      love: '조용히 오래 좋아합니다. 다만 표현하지 않으면 상대는 모릅니다.',
-      marry: '배우자의 마음을 먼저 헤아립니다. 다만 혼자 결론 내리고 서운함을 쌓지 마세요.',
-      child: '아이의 마음을 깊이 읽습니다. 다만 걱정을 말로 옮기면 아이가 위축됩니다.',
-      health: '신장과 방광, 수면이 약합니다. 밤에 생각이 많으면 몸이 차가워집니다.',
-      rx: '70퍼센트면 내놓으세요. 이슬비는 완벽하지 않아도 땅을 적십니다.' }
+      core: '계수는 조용히 스며드는 이슬비 타입이에요. 말수는 적지만 관찰이 깊고, 사람 마음을 읽는 감각이 뛰어나요.',
+      strength: '섬세한 통찰이 있어요. 남들이 놓친 흐름을 먼저 알아차려 조용히 판을 바꿔요.',
+      shadow: '생각이 많아 실행이 늦어요. 완벽해질 때까지 미루다 때를 놓쳐요.',
+      money: '새는 돈을 막고 조용히 모아요. 다만 지나친 절약이 기회를 막기도 해요.',
+      biz: '기획과 분석에 강해요. 다만 혼자 오래 준비하지 말고 일단 내놓으세요.',
+      love: '조용히 오래 좋아해요. 다만 표현하지 않으면 상대는 몰라요.',
+      marry: '배우자의 마음을 먼저 헤아려요. 다만 혼자 결론 내리고 서운함을 쌓지 마세요.',
+      child: '아이의 마음을 깊이 읽어요. 다만 걱정을 말로 옮기면 아이가 위축돼요.',
+      health: '신장과 방광, 수면이 약해요. 밤에 생각이 많으면 몸이 차가워져요.',
+      rx: '70퍼센트면 내놓으세요. 이슬비는 완벽하지 않아도 땅을 적셔요.' }
   ];
 
-  /* 재성(돈) 오행별 결 */
+
+  /* 돈이 들어오는 통로 — 오행별 결 */
   var MONEY = {
-    목: '이 사주의 돈은 나무처럼 자라는 결입니다. 한 번 심으면 몇 해에 걸쳐 커지므로 단기 수익보다 오래 기르는 자산 — 사람, 브랜드, 기술 — 에 두는 편이 맞습니다. 처음에는 더디지만 3년쯤 뒤부터 눈에 보이게 자랍니다.',
-    화: '돈이 불처럼 빠르게 오가는 결입니다. 기회가 왔을 때 짧고 굵게 잡는 감각이 좋지만 열이 식으면 남는 것이 적으니, 수익의 일부를 건드리지 않는 통장에 먼저 옮겨 두어야 합니다.',
-    토: '돈이 흙처럼 쌓이는 결입니다. 급하게 늘리기보다 한 칸씩 쌓아 올릴 때 가장 안전하고, 부동산·실물처럼 무게 있는 자산과 인연이 깊습니다. 버는 속도보다 지키는 두께가 재산이 됩니다.',
-    금: '돈이 쇠처럼 단단하게 맺히는 결입니다. 계약·급여·정산처럼 정해진 통로로 들어올 때 안정적이고, 숫자를 문서로 남기는 습관이 재산을 지킵니다. 받을 돈은 반드시 글로 남기세요.',
-    수: '돈이 물처럼 흐르는 결입니다. 여러 갈래로 들어오지만 고이지 않으니 통장을 나누고 자동이체로 먼저 빼 두는 구조가 답입니다. 흐르는 돈을 막지 말고 길을 만들어 주세요.'
+    목: '이 사주의 돈은 나무처럼 자라는 결이에요. 한 번 심으면 몇 해에 걸쳐 크니까, 단기 수익보다 오래 기를 수 있는 것 — 사람, 브랜드, 기술 — 에 두는 편이 맞아요. 처음엔 더디지만 3년쯤 뒤부터 눈에 보이게 자라요.',
+    화: '돈이 불처럼 빠르게 오가는 결이에요. 기회가 왔을 때 짧고 굵게 잡는 감각이 좋지만, 열이 식으면 남는 게 적어요. 수익의 일부를 건드리지 않는 통장에 먼저 옮겨 두세요.',
+    토: '돈이 흙처럼 쌓이는 결이에요. 급하게 늘리기보다 한 칸씩 쌓을 때 가장 안전하고, 부동산·실물처럼 무게 있는 자산과 인연이 깊어요. 버는 속도보다 지키는 두께가 재산이에요.',
+    금: '돈이 쇠처럼 단단하게 맺히는 결이에요. 계약·급여·정산처럼 정해진 통로로 들어올 때 안정적이고, 숫자를 문서로 남기는 습관이 재산을 지켜요. 받을 돈은 꼭 글로 남기세요.',
+    수: '돈이 물처럼 흐르는 결이에요. 여러 갈래로 들어오지만 고이지 않으니, 통장을 나누고 자동이체로 먼저 빼 두는 구조가 답이에요. 흐르는 돈을 막지 말고 길을 만들어 주세요.'
   };
 
-  /* 관성(일·조직) 오행별 결 */
+  /* 일·책임의 자리 — 오행별 결 */
   var BIZ = {
-    목: '일의 그릇이 나무처럼 자라나는 구조입니다. 맡은 일이 커지고 조직이 넓어지며, 새 분야를 처음 여는 자리에 서게 됩니다. 다만 처음부터 큰 판을 세우면 뿌리가 얕아지니, 첫해는 몸으로 익히는 시간으로 쓰세요.',
-    화: '일이 불처럼 밝게 드러나는 구조입니다. 성과가 눈에 보이고 사람들 앞에 서는 자리가 잦습니다. 대신 열이 오르면 관계가 타므로, 성과를 나누는 말 한마디가 오래가는 비결입니다.',
-    토: '일이 흙처럼 쌓여 단단해지는 구조입니다. 크게 뛰지 않아도 맡은 자리에서 신뢰를 얻고, 조직의 기둥이 됩니다. 화려한 기회보다 꾸준한 자리에서 복이 큽니다.',
-    금: '일이 쇠처럼 정교해지는 구조입니다. 규칙과 기준이 분명한 일, 자격과 전문성이 필요한 자리에서 강합니다. 대신 융통성이 부족해 보이지 않도록 사람을 먼저 챙기세요.',
-    수: '일이 물처럼 흐르며 넓어지는 구조입니다. 여러 일을 동시에 다루고 사람과 정보를 잇는 자리가 맞습니다. 다만 마무리가 흐려지지 않도록 끝맺는 사람을 곁에 두세요.'
+    목: '일의 그릇이 나무처럼 자라나는 구조예요. 맡은 일이 커지고 조직이 넓어지며, 새 분야를 처음 여는 자리에 서게 돼요. 다만 처음부터 큰 판을 세우면 뿌리가 얕아지니, 첫해는 몸으로 익히는 시간으로 쓰세요.',
+    화: '일이 불처럼 밝게 드러나는 구조예요. 성과가 눈에 보이고 사람들 앞에 서는 자리가 잦아요. 대신 열이 오르면 관계가 타니까, 성과를 나누는 말 한마디가 오래가는 비결이에요.',
+    토: '일이 흙처럼 쌓여 단단해지는 구조예요. 크게 뛰지 않아도 맡은 자리에서 신뢰를 얻고, 조직의 기둥이 돼요. 화려한 기회보다 꾸준한 자리에서 복이 커요.',
+    금: '일이 쇠처럼 정교해지는 구조예요. 규칙과 기준이 분명한 일, 자격과 전문성이 필요한 자리에서 강해요. 대신 융통성이 없어 보이지 않도록 사람을 먼저 챙기세요.',
+    수: '일이 물처럼 흐르며 넓어지는 구조예요. 여러 일을 동시에 다루고 사람과 정보를 잇는 자리가 맞아요. 다만 마무리가 흐려지지 않게 끝맺는 사람을 곁에 두세요.'
   };
 
   /* 부족 오행별 건강 자리 */
   var HEALTH = {
-    목: { organ: '간과 눈, 목·어깨의 긴장', sym: '화가 나면 옆구리가 결리고 눈이 뻑뻑해지며, 잠이 얕아집니다.', rx: '해 지기 전 초록이 보이는 길로 10분, 잠들기 전 눈을 감고 3분' },
-    화: { organ: '심장과 혈압, 얼굴의 열', sym: '얼굴이 붉어지고 가슴이 두근거리며, 밤에 잠이 얕아집니다.', rx: '따뜻한 차 한 잔, 불 끄고 10분, 자기 전 화면 멀리 두기' },
-    토: { organ: '위와 소화기, 허리와 무릎', sym: '스트레스를 먹는 것으로 풀면 몸이 무거워지고, 속이 자주 체합니다.', rx: '미지근한 물 한 잔과 허리 펴기 3분, 저녁엔 집 안 정리 10분' },
-    금: { organ: '폐와 기관지, 피부', sym: '건조함과 찬 바람에 목이 칼칼해지고 피부가 뒤집어집니다.', rx: '찬물 세수로 손끝까지 깨우기, 실내 습도 한 단계 올리기' },
-    수: { organ: '신장과 방광, 허리 아래의 냉기', sym: '손발이 차고 몸이 붓거나, 밤에 화장실을 자주 갑니다.', rx: '물 한 잔 천천히, 화면 끄고 조용히 10분, 발 담그기' }
+    목: { organ: '간과 눈, 목·어깨의 긴장', sym: '화가 나면 옆구리가 결리고 눈이 뻑뻑해지고, 잠이 얕아져요.', rx: '해 지기 전에 초록이 보이는 길로 10분, 잠들기 전 눈 감고 3분' },
+    화: { organ: '심장과 혈압, 얼굴의 열', sym: '얼굴이 붉어지고 가슴이 두근거리며, 밤에 잠이 얕아져요.', rx: '따뜻한 차 한 잔, 불 끄고 10분, 자기 전엔 화면을 멀리' },
+    토: { organ: '위와 소화기, 허리와 무릎', sym: '스트레스를 먹는 걸로 풀면 몸이 무거워지고, 속이 자주 체해요.', rx: '미지근한 물 한 잔과 허리 펴기 3분, 저녁엔 집 안 정리 10분' },
+    금: { organ: '폐와 기관지, 피부', sym: '건조함과 찬 바람에 목이 칼칼해지고 피부가 뒤집어져요.', rx: '찬물 세수로 손끝까지 깨우기, 실내 습도를 한 단계 올리기' },
+    수: { organ: '신장과 방광, 허리 아래의 냉기', sym: '손발이 차고 몸이 붓거나, 밤에 화장실을 자주 가요.', rx: '물 한 잔 천천히, 화면 끄고 조용히 10분, 발 담그기' }
   };
 
   /* 오행 이름 + 조사 ('수(水)와' 처럼) */
@@ -2568,41 +2797,42 @@ window.FORTUNE_DEEP = (function () {
   function seasonText(target, noun) {
     return SEASONS.map(function (s) {
       var r = relText(s[1], target);
-      var tail = r === '같은 결' ? '기운이 그대로 실려 ' + noun + '이 잘 움직입니다'
-        : r === '살리는 결' ? noun + '이 한 단계 자라나는 때입니다'
-          : r === '받쳐 주는 결' ? '바깥의 도움이 ' + noun + '으로 들어옵니다'
+      var tail = r === '같은 결' ? '기운이 그대로 실려 ' + noun + '이 잘 움직여요'
+        : r === '살리는 결' ? noun + '이 한 단계 자라나는 때예요'
+          : r === '받쳐 주는 결' ? '바깥의 도움이 ' + noun + '으로 들어와요'
             : r === '누르는 결' ? noun + '이 눌리니 무리하지 마세요'
-              : '속도를 늦추고 확인이 필요한 때입니다';
+              : '속도를 늦추고 확인이 필요한 때예요';
       return s[0] + '은 ' + EL_WORD[s[1]] + '의 계절 — ' + tail + '.';
     }).join(' ');
   }
 
-  /* 과다·결핍 오행의 결 */
+  /* 기운이 센 쪽의 결 */
   var STRONG = {
-    목: '목이 두꺼우면 시작이 빠르고 추진이 강합니다. 다만 뿌리 없이 가지가 먼저 뻗어, 벌인 일이 여러 갈래로 흩어지기 쉽습니다.',
-    화: '화가 두꺼우면 드러내는 힘이 좋아 사람을 끌어당깁니다. 다만 열이 빨리 오르고 빨리 꺼져, 감정의 기복이 일이 됩니다.',
-    토: '토가 두꺼우면 중심이 단단해 쉽게 흔들리지 않습니다. 다만 굳어진 자리를 떠나지 못해 지나가는 기회를 놓칩니다.',
-    금: '금이 두꺼우면 판단이 빠르고 기준이 분명합니다. 다만 칼날이 앞서 사람을 베고, 융통성이 없어 보일 때가 있습니다.',
-    수: '수가 두꺼우면 생각이 깊고 흐름을 읽는 힘이 좋습니다. 다만 생각이 많아 실행이 늦고, 중심을 잡기 어려울 때가 있습니다.'
+    목: '나무 기운이 두꺼우면 시작이 빠르고 추진이 강해요. 다만 뿌리 없이 가지가 먼저 뻗어서, 벌인 일이 여러 갈래로 흩어지기 쉬워요.',
+    화: '불 기운이 두꺼우면 드러내는 힘이 좋아 사람을 끌어당겨요. 다만 열이 빨리 오르고 빨리 꺼져서, 감정의 기복이 일이 되기도 해요.',
+    토: '흙 기운이 두꺼우면 중심이 단단해 쉽게 흔들리지 않아요. 다만 굳어진 자리를 떠나지 못해 지나가는 기회를 놓쳐요.',
+    금: '쇠 기운이 두꺼우면 판단이 빠르고 기준이 분명해요. 다만 칼날이 앞서 사람을 베고, 융통성이 없어 보일 때가 있어요.',
+    수: '물 기운이 두꺼우면 생각이 깊고 흐름을 읽는 힘이 좋아요. 다만 생각이 많아 실행이 늦고, 중심을 잡기 어려울 때가 있어요.'
   };
+  /* 기운이 빈 쪽의 결 */
   var LACK = {
-    목: '목이 비어 있으면 시작하는 힘이 약해, 좋은 생각을 실행으로 옮기는 데 시간이 걸립니다. 대신 사람을 통해 그 자리를 채울 수 있습니다.',
-    화: '화가 비어 있으면 표현이 늦어 마음이 잘 전달되지 않습니다. 대신 깊이가 있어 오래 가는 관계를 만듭니다.',
-    토: '토가 비어 있으면 중심이 흔들려 결정을 미루기 쉽습니다. 대신 유연해 상황을 잘 받아들입니다.',
-    금: '금이 비어 있으면 맺고 끊는 결단이 늦습니다. 대신 부드러워 사람이 편하게 따릅니다.',
-    수: '수가 비어 있으면 쉬어 가는 법을 잊고 달립니다. 대신 추진력이 강해 멈추지 않고 나아갑니다.'
+    목: '나무 기운이 비어 있으면 시작하는 힘이 약해서, 좋은 생각을 실행으로 옮기는 데 시간이 걸려요. 대신 사람을 통해 그 자리를 채울 수 있어요.',
+    화: '불 기운이 비어 있으면 표현이 늦어 마음이 잘 전달되지 않아요. 대신 깊이가 있어서 오래 가는 관계를 만들어요.',
+    토: '흙 기운이 비어 있으면 중심이 흔들려 결정을 미루기 쉬워요. 대신 유연해서 상황을 잘 받아들여요.',
+    금: '쇠 기운이 비어 있으면 맺고 끊는 결단이 늦어요. 대신 부드러워서 사람이 편하게 따라요.',
+    수: '물 기운이 비어 있으면 쉬어 가는 법을 잊고 달려요. 대신 추진력이 강해서 멈추지 않고 나아가요.'
   };
 
   /* 카테고리별 실천 3가지 */
   var PRACTICE = {
-    total: '이번 해에 붙잡을 세 가지입니다. 첫째, 결정을 하루 묵히는 규칙을 지키세요 — 급한 결정일수록 하루가 값을 합니다. 둘째, 부족한 기운을 채우는 사람을 곁에 두세요. 나와 결이 다른 사람이 오히려 나를 완성합니다. 셋째, 한 달에 한 번은 지난달의 나와 비교해 보세요. 사주는 방향을 알려 줄 뿐, 걷는 것은 내 몫입니다.',
-    daeun: '10년을 크게 쓰는 세 가지입니다. 첫째, 대운이 바뀌는 해에는 큰 결정을 겹치지 마세요 — 이사·이직·투자를 한 해에 몰아 하지 않는 것이 안전합니다. 둘째, 이 10년의 기운을 미리 익히세요. 다음 대운의 오행과 친해지는 취미 하나가 넘어가는 해를 가볍게 만듭니다. 셋째, 매년 1월에 그해의 목표를 세 문장으로 적어 두세요. 10년 뒤 그 세 문장이 자서전이 됩니다.',
-    money: '돈을 지키는 세 가지입니다. 첫째, 들어오는 즉시 10퍼센트를 건드리지 않는 통장으로 옮기세요 — 남기는 것은 의지가 아니라 구조입니다. 둘째, 큰 지출은 48시간 뒤에 결정하세요. 셋째, 받을 돈과 줄 돈을 문서로 남기세요. 이 세 가지가 지켜지면 재물의 결이 얇아도 새지 않습니다.',
-    biz: '일의 그릇을 키우는 세 가지입니다. 첫째, 이번 분기에 끝낼 일 하나를 정해 반드시 끝내세요 — 마무리가 평판이 됩니다. 둘째, 나를 대신할 사람을 한 명 키우세요. 혼자 다 하는 사람은 자리가 커지지 않습니다. 셋째, 계약과 정산은 구두로 끝내지 마세요. 문서 하나가 10년의 신뢰를 지킵니다.',
-    love: '인연을 오래 가게 하는 세 가지입니다. 첫째, 좋을 때 말로 남기세요 — 마음은 말하지 않으면 상대에게 전달되지 않습니다. 둘째, 화가 오른 날에는 결론을 내리지 마세요. 하루가 지나면 대개 다르게 보입니다. 셋째, 나만의 시간을 지키세요. 온전한 사람이 온전한 관계를 만듭니다.',
-    marry: '함께 사는 자리를 단단히 하는 세 가지입니다. 첫째, 매주 지킬 작은 약속을 하나 정하세요 — 신뢰는 큰일이 아니라 반복에서 쌓입니다. 둘째, 서운함은 쌓기 전에 한 문장으로 말하세요. 셋째, 각자의 방 하나를 남겨 두세요. 가까운 사이일수록 숨 쉴 자리가 필요합니다.',
-    child: '아이를 크게 하는 세 가지입니다. 첫째, 답을 정해 주기 전에 질문을 한 번 더 하세요. 둘째, 아이가 스스로 결정할 일을 하나씩 남겨 두세요 — 실패도 경험이 됩니다. 셋째, 비교하지 않겠다는 약속을 스스로에게 하세요. 아이는 비교당할 때 움츠러듭니다.',
-    health: '몸을 지키는 세 가지입니다. 첫째, 잠을 일정한 시간에 시작하세요 — 열이 오르고 얇은 기운은 수면에서 먼저 회복됩니다. 둘째, 스트레스를 먹는 것으로 풀지 마세요. 셋째, 증상이 반복되면 원인을 찾으세요. 몸은 한 번 보내는 신호를 세 번까지 반복하지 않습니다.'
+    total: '올해 붙잡을 세 가지예요. 첫째, 결정을 하루 묵히는 규칙을 지켜 보세요 — 급한 결정일수록 하루가 값을 해요. 둘째, 부족한 기운을 채워 주는 사람을 곁에 두세요. 나와 결이 다른 사람이 오히려 나를 완성해 줘요. 셋째, 한 달에 한 번은 지난달의 나와 비교해 보세요. 사주는 방향만 알려 주고, 걷는 건 내 몫이에요.',
+    daeun: '10년을 크게 쓰는 세 가지예요. 첫째, 흐름이 바뀌는 해에는 큰 결정을 겹치지 마세요 — 이사·이직·투자를 한 해에 몰아 하지 않는 게 안전해요. 둘째, 이 10년의 기운을 미리 익혀 두세요. 다음 흐름과 친해지는 취미 하나가 넘어가는 해를 가볍게 만들어요. 셋째, 매년 1월에 그해 목표를 세 문장으로 적어 두세요. 10년 뒤 그 세 문장이 자서전이 돼요.',
+    money: '돈을 지키는 세 가지예요. 첫째, 들어오는 즉시 10퍼센트를 건드리지 않는 통장으로 옮기세요 — 남기는 건 의지가 아니라 구조예요. 둘째, 큰 지출은 48시간 뒤에 결정하세요. 셋째, 받을 돈과 줄 돈은 문서로 남기세요. 이 세 가지가 지켜지면 재물의 결이 얇아도 새지 않아요.',
+    biz: '일의 그릇을 키우는 세 가지예요. 첫째, 이번 분기에 끝낼 일 하나를 정해 꼭 끝내세요 — 마무리가 평판이 돼요. 둘째, 나를 대신할 사람을 한 명 키우세요. 혼자 다 하는 사람은 자리가 커지지 않아요. 셋째, 계약과 정산은 말로 끝내지 마세요. 문서 하나가 10년의 신뢰를 지켜요.',
+    love: '인연을 오래 가게 하는 세 가지예요. 첫째, 좋을 때 말로 남기세요 — 마음은 말하지 않으면 상대에게 전달되지 않아요. 둘째, 화가 오른 날엔 결론을 내리지 마세요. 하루가 지나면 대개 다르게 보여요. 셋째, 나만의 시간을 지키세요. 온전한 사람이 온전한 관계를 만들어요.',
+    marry: '함께 사는 자리를 단단히 하는 세 가지예요. 첫째, 매주 지킬 작은 약속을 하나 정하세요 — 신뢰는 큰일이 아니라 반복에서 쌓여요. 둘째, 서운함은 쌓기 전에 한 문장으로 말하세요. 셋째, 각자의 방 하나를 남겨 두세요. 가까운 사이일수록 숨 쉴 자리가 필요해요.',
+    child: '아이를 크게 하는 세 가지예요. 첫째, 답을 정해 주기 전에 질문을 한 번 더 하세요. 둘째, 아이가 스스로 결정할 일을 하나씩 남겨 두세요 — 실패도 경험이 돼요. 셋째, 비교하지 않겠다는 약속을 나 자신에게 하세요. 아이는 비교당할 때 움츠러들어요.',
+    health: '몸을 지키는 세 가지예요. 첫째, 잠은 늘 같은 시간에 시작하세요 — 기운이 얇을수록 수면에서 먼저 회복돼요. 둘째, 스트레스를 먹는 걸로 풀지 마세요. 셋째, 증상이 반복되면 원인을 찾으세요. 몸은 한 번 보낸 신호를 세 번까지 반복하지 않아요.'
   };
 
   var RXTIP = { 목: '창문 열고 3분 바깥 공기 들이기', 화: '햇빛 드는 자리에서 3분 손바닥 펴기', 토: '미지근한 물 한 잔과 허리 펴기', 금: '찬물 세수로 손끝까지 깨우기', 수: '물 한 잔 천천히 마시며 창밖 보기' };
@@ -2660,7 +2890,7 @@ window.FORTUNE_DEEP = (function () {
     var dText = '';
     if (d) {
       var dEl1 = S.STEM_EL[d.stem], dEl2 = S.BRANCH_EL[d.branch];
-      dText = GANJI_KR[d.stem] + ZHI_KR[d.branch] + '(' + S.STEMS[d.stem] + S.BRANCHES[d.branch] + ') 대운 · ' +
+      dText = GANJI_KR[d.stem] + ZHI_KR[d.branch] + '(' + S.STEMS[d.stem] + S.BRANCHES[d.branch] + ') 10년 흐름 · ' +
         d.age + '~' + (d.age + 9) + '세 · ' + EL_NAME[dEl1] + '·' + EL_NAME[dEl2] + '의 ' + relText(dEl1, dEl);
     }
 
@@ -2669,21 +2899,21 @@ window.FORTUNE_DEEP = (function () {
     /* ── 총운 ───────────────────────────────────────── */
     if (key === 'total') {
       out.head = '지금 내 사주의 균형';
-      out.summary = '일간 ' + P.k + '(' + P.h + ') · ' + P.img + '. 여덟 글자에서 ' + josa(maxEl, '은는') + ' ' + counts[maxEl] + '개로 가장 두껍고, ' +
-        josa(lack, '은는') + ' ' + counts[lack] + '개로 가장 얇습니다. 이 두 기운의 간격이 지금 삶의 과제입니다.';
+      out.summary = '내 중심 기질은 ' + P.k + '(' + P.h + ') — ' + P.img + '. 여덟 글자에서는 ' + josa(maxEl, '은는') + ' ' + counts[maxEl] + '개로 가장 많고, ' +
+        josa(lack, '은는') + ' ' + counts[lack] + '개로 가장 적어요. 이 둘의 간격이 지금 내가 풀어야 할 숙제예요.';
       out.blocks = [
         { t: '타고난 기질과 흐름', p: P.core + ' ' + P.strength },
-        { t: yearName + '의 기회', p: '올해는 ' + (tEl === tEl2 ? elJ(tEl, '이가') + ' 겹치는 해입니다' : EL_NAME[tEl] + '·' + EL_NAME[tEl2] + '의 해입니다') + '. 내 일간 ' + elJ(dEl, '과와') + ' ' + relText(tEl, dEl) + '으로 만나, ' +
-          (tEl === dEl ? '내 힘이 그대로 커지는 해입니다. 미뤄 둔 일을 밀어붙이기 좋고, 몸이 버티는 만큼 성과가 남습니다.'
-            : NEXT[dEl] === tEl ? '내가 키운 것이 밖으로 드러나는 해입니다. 결과물을 세상에 내놓고 평가받기에 가장 좋은 때입니다.'
-              : NEXT[tEl] === dEl ? '바깥에서 나를 밀어 주는 힘이 들어오는 해입니다. 사람을 잘 만나면 혼자서는 못 갈 자리까지 갑니다.'
-                : '나를 눌러 오는 기운이 도는 해입니다. 새로 벌이기보다 지키고 다지는 쪽이 이득입니다.') +
-          ' ' + (dText ? '여기에 ' + dText + jt(dText, '이가') + ' 겹칩니다. 10년의 큰 흐름과 1년의 흐름이 같은 방향을 보는지가 올해의 관건입니다.' : '') },
-        { t: '조심할 지점', p: P.shadow + ' ' + josa(maxEl, '이가') + ' ' + counts[maxEl] + '개로 두꺼워 ' + josa(maxEl, '의') + ' 방식이 지나치게 앞설 수 있습니다. ' +
-          '특히 ' + EL_WORD[maxEl] + '의 기운이 강한 날은 말과 결정이 빨라지니, 중요한 답장은 한 박자 늦게 보내세요. ' +
-          (counts[lack] === 0 ? '부족한 ' + elJ(lack, '이가') + ' 아예 없는 구조라, 이 자리를 채워 주는 사람과 공간을 곁에 두는 것이 오래 갑니다.' : '') },
-        { t: '수호신의 처방', p: P.rx + ' 이번 달은 ' + josa(bo, '을를') + ' 채우는 선택을 하나만 정해 보세요. ' + S.ELEM[bo].trait + '이 필요한 순간입니다. ' +
-          '아침에 ' + window.RX_TIP(bo) + ' — 작은 습관 하나가 사주의 빈자리를 채웁니다.' }
+        { t: '올해의 기회', p: '올해는 ' + (tEl === tEl2 ? elJ(tEl, '이가') + ' 겹치는 해예요' : EL_NAME[tEl] + '·' + EL_NAME[tEl2] + ' 기운이 함께 도는 해예요') + '. 내 중심 기질 ' + elJ(dEl, '과와') + ' ' + relText(tEl, dEl) + '으로 만나서, ' +
+          (tEl === dEl ? '내 힘이 그대로 커지는 해예요. 미뤄 둔 일을 밀어붙이기 좋고, 몸이 버티는 만큼 성과가 남아요.'
+            : NEXT[dEl] === tEl ? '내가 키운 게 밖으로 드러나는 해예요. 결과물을 세상에 내놓고 평가받기에 가장 좋은 때예요.'
+              : NEXT[tEl] === dEl ? '바깥에서 나를 밀어 주는 힘이 들어오는 해예요. 사람을 잘 만나면 혼자서는 못 갈 자리까지 가요.'
+                : '나를 살짝 누르는 기운이 도는 해예요. 새로 벌이기보다 지키고 다지는 쪽이 이득이에요.') +
+          ' ' + (dText ? '여기에 ' + dText + jt(dText, '이가') + ' 겹쳐요. 10년 큰 흐름과 올해 흐름이 같은 방향을 보는지가 관건이에요.' : '') },
+        { t: '조심할 지점', p: P.shadow + ' ' + josa(maxEl, '이가') + ' ' + counts[maxEl] + '개로 두꺼워서 ' + josa(maxEl, '의') + ' 방식이 지나치게 앞설 수 있어요. ' +
+          '특히 ' + EL_WORD[maxEl] + ' 기운이 강한 날은 말과 결정이 빨라지니까, 중요한 답장은 한 박자 늦게 보내세요. ' +
+          (counts[lack] === 0 ? '모자란 ' + elJ(lack, '이가') + ' 아예 없는 구조라, 이 자리를 채워 주는 사람과 공간을 곁에 두는 게 오래가요.' : '') },
+        { t: '수호신의 처방', p: P.rx + ' 이번 달은 ' + elJ(bo, '을를') + ' 채우는 선택을 하나만 정해 보세요. 지금 내게 필요한 건 ' + S.ELEM[bo].trait + '이에요. ' +
+          '아침에 ' + window.RX_TIP(bo) + ' — 작은 습관 하나가 사주의 빈자리를 채워 줘요.' }
       ];
       out.tags = [maxEl, bo];
     }
@@ -2692,23 +2922,23 @@ window.FORTUNE_DEEP = (function () {
     else if (key === 'daeun') {
       out.head = '10년 단위 큰 흐름';
       var nx = cur ? cur.list[cur.list.indexOf(cur.current) + 1] : null;
-      out.summary = dText || '대운 정보를 계산하지 못했습니다.';
+      out.summary = dText || '10년 흐름을 계산하지 못했어요.';
       out.blocks = [
-        { t: '이 10년의 결', p: d ? ('지금은 ' + GANJI_KR[d.stem] + ZHI_KR[d.branch] + ' 대운의 ' + (cur.age - d.age) + '년 차입니다. ' +
-          elJ(S.STEM_EL[d.stem], '과와') + ' ' + elJ(S.BRANCH_EL[d.branch], '이가') + ' 함께 들어온 10년이라, ' + P.k + '(' + P.h + ') 일간인 나에게 ' +
-          relText(S.STEM_EL[d.stem], dEl) + '으로 작동합니다. ' +
-          (S.STEM_EL[d.stem] === dEl ? '내 힘이 그대로 커지는 시기 — 하고 싶은 일을 미룰 이유가 없는 10년입니다.'
-            : NEXT[dEl] === S.STEM_EL[d.stem] ? '내가 키워 온 것이 결실로 돌아오는 시기 — 심어 둔 일이 눈에 보이기 시작합니다.'
-              : NEXT[S.STEM_EL[d.stem]] === dEl ? '바깥의 도움으로 크는 시기 — 사람을 잘 만나는 것이 곧 실력입니다.'
-                : '버티는 힘이 시험받는 시기 — 무리한 확장보다 내실을 다지는 쪽이 남습니다.')) : '대운은 10년마다 바뀌며, 바뀌는 해 전후 2년이 가장 크게 흔들립니다.' },
-        { t: '이 10년에 열리는 문', p: d ? ('대운의 천간은 겉으로 드러나는 일, 지지는 실제로 놓이는 자리입니다. ' + GANJI_KR[d.stem] + '(' + S.STEMS[d.stem] + ')' + jt(GANJI_KR[d.stem], '은는') + ' ' +
-          EL_NAME[S.STEM_EL[d.stem]] + '의 결로 ' + (S.STEM_EL[d.stem] === '목' ? '시작과 성장' : S.STEM_EL[d.stem] === '화' ? '드러남과 확장' : S.STEM_EL[d.stem] === '토' ? '안정과 축적' : S.STEM_EL[d.stem] === '금' ? '정리와 결단' : '흐름과 이동') +
-          '을 앞세우고, ' + ZHI_KR[d.branch] + '(' + S.BRANCHES[d.branch] + ')' + jt(ZHI_KR[d.branch], '은는') + ' ' + EL_NAME[S.BRANCH_EL[d.branch]] + '의 자리에서 그것을 실제로 굳힙니다. ' +
-          '그래서 이 시기에는 ' + (d.age >= 40 ? '자리를 지키며 사람을 기르는 일' : '새로 배우고 옮겨 가는 일') + '에서 성과가 크게 남습니다.') : '' },
-        { t: '조심할 지점', p: (d ? '대운이 바뀌는 해의 앞뒤 1~2년은 판이 흔들립니다. 이때는 이사·이직·투자처럼 되돌리기 어려운 결정을 겹치지 않게 두는 것이 안전합니다. ' : '') +
-          '일간 ' + P.k + '의 ' + P.shadow + ' 또한 이 10년에 한 번 크게 드러나니, 그때의 판단 하나가 다음 대운의 방향을 정합니다.' },
-        { t: '다음 대운과 처방', p: (nx ? '다음은 ' + nx.age + '세에 들어서는 ' + GANJI_KR[nx.stem] + ZHI_KR[nx.branch] + '(' + S.STEMS[nx.stem] + S.BRANCHES[nx.branch] + ') 대운입니다. ' +
-          EL_NAME[S.STEM_EL[nx.stem]] + '·' + EL_NAME[S.BRANCH_EL[nx.branch]] + '의 결이라, 지금부터 그 기운을 미리 익혀 두면 넘어가는 해가 가볍습니다.' : '') +
+        { t: '이 10년의 결', p: d ? ('지금은 ' + GANJI_KR[d.stem] + ZHI_KR[d.branch] + ' 흐름의 ' + (cur.age - d.age) + '년 차예요. ' +
+          elJ(S.STEM_EL[d.stem], '과와') + ' ' + elJ(S.BRANCH_EL[d.branch], '이가') + ' 함께 들어온 10년이라, ' + P.k + '(' + P.h + ') 중심의 나에게 ' +
+          relText(S.STEM_EL[d.stem], dEl) + '으로 작동해요. ' +
+          (S.STEM_EL[d.stem] === dEl ? '내 힘이 그대로 커지는 시기예요 — 하고 싶은 일을 미룰 이유가 없는 10년이에요.'
+            : NEXT[dEl] === S.STEM_EL[d.stem] ? '내가 키워 온 게 결실로 돌아오는 시기예요 — 심어 둔 일이 눈에 보이기 시작해요.'
+              : NEXT[S.STEM_EL[d.stem]] === dEl ? '바깥 도움으로 크는 시기예요 — 사람을 잘 만나는 게 곧 실력이에요.'
+                : '버티는 힘이 시험받는 시기예요 — 무리한 확장보다 내실을 다지는 쪽이 남아요.')) : '10년 흐름은 10년마다 바뀌고, 바뀌는 해 앞뒤 2년이 가장 크게 흔들려요.' },
+        { t: '이 10년에 열리는 문', p: d ? ('이 흐름의 앞 글자는 겉으로 드러나는 일, 뒷 글자는 실제로 놓이는 자리를 말해요. ' + GANJI_KR[d.stem] + '(' + S.STEMS[d.stem] + ')' + jt(GANJI_KR[d.stem], '은는') + ' ' +
+          EL_NAME[S.STEM_EL[d.stem]] + '의 결로 ' + josa((S.STEM_EL[d.stem] === '목' ? '시작과 성장' : S.STEM_EL[d.stem] === '화' ? '드러냄과 확장' : S.STEM_EL[d.stem] === '토' ? '안정과 쌓기' : S.STEM_EL[d.stem] === '금' ? '정리와 결단' : '흐름과 이동'), '을를') +
+          ' 앞세우고, ' + ZHI_KR[d.branch] + '(' + S.BRANCHES[d.branch] + ')' + jt(ZHI_KR[d.branch], '은는') + ' ' + EL_NAME[S.BRANCH_EL[d.branch]] + ' 자리에서 그걸 실제로 굳혀요. ' +
+          '그래서 이 시기에는 ' + (d.age >= 40 ? '자리를 지키며 사람을 기르는 일' : '새로 배우고 옮겨 가는 일') + '에서 성과가 크게 남아요.') : '' },
+        { t: '조심할 지점', p: (d ? '흐름이 바뀌는 해의 앞뒤 1~2년은 판이 흔들려요. 이때는 이사·이직·투자처럼 되돌리기 어려운 결정을 겹치지 않게 두는 게 안전해요. ' : '') +
+          '또 ' + P.shadow + ' 이 그림자가 이 10년에 한 번 크게 드러나니까, 그때의 판단 하나가 다음 흐름의 방향을 정해요.' },
+        { t: '다음 흐름과 처방', p: (nx ? '다음은 ' + nx.age + '세에 들어서는 ' + GANJI_KR[nx.stem] + ZHI_KR[nx.branch] + '(' + S.STEMS[nx.stem] + S.BRANCHES[nx.branch] + ') 흐름이에요. ' +
+          EL_NAME[S.STEM_EL[nx.stem]] + '·' + EL_NAME[S.BRANCH_EL[nx.branch]] + '의 결이라, 지금부터 그 기운을 미리 익혀 두면 넘어가는 해가 가벼워요.' : '') +
           ' ' + P.rx }
       ];
       out.tags = [maxEl, bo];
@@ -2718,23 +2948,23 @@ window.FORTUNE_DEEP = (function () {
     else if (key === 'money') {
       var m = counts[moneyEl];
       out.head = '돈이 들어오는 결';
-      out.summary = '이 사주의 재물 자리는 ' + EL_NAME[moneyEl] + '입니다. 지금 ' + m + '개 — ' +
-        (m >= 3 ? '돈이 머무는 자리가 넓은 편입니다.' : m >= 1 ? '들어오는 자리는 있지만 오래 머물지는 않습니다.' : '돈이 스치는 자리라 남기는 장치가 먼저 필요합니다.');
+      out.summary = '이 사주에서 돈이 들어오는 통로는 ' + EL_NAME[moneyEl] + '이에요. 지금 ' + m + '개 — ' +
+        (m >= 3 ? '돈이 머무는 자리가 넓은 편이에요.' : m >= 1 ? '들어오는 길은 있지만 오래 머물지는 않아요.' : '돈이 스치는 자리라, 남기는 장치가 먼저 필요해요.');
       out.blocks = [
-        { t: '타고난 재물의 결', p: '일간 ' + P.k + '(' + P.h + ')' + jt(P.k, '은는') + ' ' + P.money + ' ' + MONEY[moneyEl] },
-        { t: yearName + '의 돈 흐름', p: '올해 ' + EL_NAME[tEl] + '의 기운은 내 재물 자리 ' + elJ(moneyEl, '과와') + ' ' + relText(tEl, moneyEl) + '입니다. ' +
-          (tEl === moneyEl ? '들어오는 돈이 그대로 쌓이기 좋은 해입니다. 통장을 하나 더 만들어 옮겨 두면 그대로 남습니다.'
-            : NEXT[moneyEl] === tEl ? '번 돈이 새는 해입니다. 고정 지출을 먼저 점검하고, 큰 결제는 한 달 미루어 보세요.'
-              : NEXT[tEl] === moneyEl ? '돈이 나를 살리는 방향으로 들어오는 해입니다. 예상하지 못한 곳에서 이익이 생깁니다.'
-                : '돈이 눌리는 해입니다. 새로운 투자보다 기존 수입의 구멍을 막는 쪽이 이득입니다.') +
-          ' ' + (m >= 3 ? '재성이 두꺼워 기회를 보는 눈은 좋지만, 그만큼 쓰는 손도 큽니다.' : '재성이 얇아 들어오는 길을 여러 개 만들어 두는 편이 안전합니다.') },
-        { t: '대운이 주는 재물의 자리', p: d ? (GANJI_KR[d.stem] + ZHI_KR[d.branch] + ' 대운은 ' + EL_NAME[S.STEM_EL[d.stem]] + '의 결로, 내 재물 자리 ' + elJ(moneyEl, '과와') + ' ' +
-          relText(S.STEM_EL[d.stem], moneyEl) + '입니다. ' +
-          (S.STEM_EL[d.stem] === moneyEl ? '이 10년은 돈이 실제로 쌓이는 시기 — 버는 것보다 남기는 구조를 만드는 데 집중하세요.'
-            : NEXT[S.STEM_EL[d.stem]] === moneyEl ? '돈이 되는 일을 벌이기 좋은 10년 — 부업과 새 수입원을 이때 심어 두세요.'
-              : '들어오는 돈보다 나가는 돈이 큰 시기 — 지출 구조를 먼저 손보면 10년이 달라집니다.')) : '재물의 큰 흐름은 대운과 세운이 겹치는 해에 크게 열립니다.' },
-        { t: '수호신의 처방', p: '이번 분기 안에 ' + josa(moneyEl, '을를') + ' 살리는 ' + (P.el === '목' || P.el === '화' ? '사람에게 쓰는 돈' : '실물 자산') + '으로 한 번만 움직여 보세요. ' +
-          '아울러 ' + S.ELEM[bo].trait + '을 채우는 지출은 아끼지 마세요 — ' + EL_WORD[bo] + '의 기운이 재물의 길을 넓힙니다. ' + window.RX_TIP(bo) }
+        { t: '타고난 재물의 결', p: '내 중심 기질 ' + P.k + '(' + P.h + ')' + jt(P.k, '은는') + ' ' + P.money + ' ' + MONEY[moneyEl] },
+        { t: '올해의 돈 흐름', p: '올해 ' + EL_NAME[tEl] + ' 기운은 내 돈 통로 ' + elJ(moneyEl, '과와') + ' ' + relText(tEl, moneyEl) + '이에요. ' +
+          (tEl === moneyEl ? '들어온 돈이 그대로 쌓이기 좋은 해예요. 통장을 하나 더 만들어 옮겨 두면 그대로 남아요.'
+            : NEXT[moneyEl] === tEl ? '번 돈이 새는 해예요. 고정 지출을 먼저 점검하고, 큰 결제는 한 달 미뤄 보세요.'
+              : NEXT[tEl] === moneyEl ? '돈이 나를 살리는 방향으로 들어오는 해예요. 예상하지 못한 곳에서 이익이 생겨요.'
+                : '돈이 살짝 눌리는 해예요. 새로운 투자보다 기존 수입의 구멍을 막는 쪽이 이득이에요.') +
+          ' ' + (m >= 3 ? '돈 자리가 두꺼워서 기회를 보는 눈은 좋지만, 그만큼 쓰는 손도 커요.' : '돈 자리가 얇아서 들어오는 길을 여러 개 만들어 두는 편이 안전해요.') },
+        { t: '10년 흐름이 주는 돈그릇', p: d ? (GANJI_KR[d.stem] + ZHI_KR[d.branch] + ' 흐름은 ' + EL_NAME[S.STEM_EL[d.stem]] + '의 결이라, 내 돈 통로 ' + elJ(moneyEl, '과와') + ' ' +
+          relText(S.STEM_EL[d.stem], moneyEl) + '이에요. ' +
+          (S.STEM_EL[d.stem] === moneyEl ? '이 10년은 돈이 실제로 쌓이는 시기예요 — 버는 것보다 남기는 구조를 만드는 데 집중하세요.'
+            : NEXT[S.STEM_EL[d.stem]] === moneyEl ? '돈이 되는 일을 벌이기 좋은 10년이에요 — 부업과 새 수입원을 이때 심어 두세요.'
+              : '들어오는 돈보다 나가는 돈이 큰 시기예요 — 지출 구조를 먼저 손보면 10년이 달라져요.')) : '돈의 큰 흐름은 10년 흐름과 올해 흐름이 겹치는 해에 크게 열려요.' },
+        { t: '수호신의 처방', p: '이번 분기 안에 ' + elJ(moneyEl, '을를') + ' 살리는 ' + (P.el === '목' || P.el === '화' ? '사람에게 쓰는 돈' : '실물 자산') + '으로 한 번만 움직여 보세요. ' +
+          '아울러 ' + S.ELEM[bo].trait + '을 채우는 지출은 아끼지 마세요 — ' + EL_WORD[bo] + ' 기운이 돈길을 넓혀 줘요. ' + window.RX_TIP(bo) }
       ];
       out.tags = [moneyEl, bo];
     }
@@ -2743,19 +2973,19 @@ window.FORTUNE_DEEP = (function () {
     else if (key === 'biz') {
       var g = counts[gwanEl];
       out.head = '일과 사업의 결';
-      out.summary = '일과 조직을 보는 자리는 ' + EL_NAME[gwanEl] + '입니다. 지금 ' + g + '개 — ' +
-        (g >= 3 ? '맡는 자리가 넓고 책임도 큰 편입니다.' : g >= 1 ? '적당한 책임이 실력이 되는 자리입니다.' : '조직의 압박이 적은 대신 스스로 기준을 세워야 합니다.');
+      out.summary = '일과 책임을 보는 자리는 ' + EL_NAME[gwanEl] + '이에요. 지금 ' + g + '개 — ' +
+        (g >= 3 ? '맡는 자리가 넓고 책임도 큰 편이에요.' : g >= 1 ? '적당한 책임이 실력이 되는 자리예요.' : '조직의 압박은 적은 대신, 스스로 기준을 세워야 해요.');
       out.blocks = [
-        { t: '타고난 일의 결', p: '일간 ' + P.k + '(' + P.h + ')' + jt(P.k, '은는') + ' ' + P.biz + ' ' + BIZ[gwanEl] },
-        { t: yearName + '의 일 흐름', p: '올해 ' + elJ(tEl, '은는') + ' ' + elJ(gwanEl, '과와') + ' ' + relText(tEl, gwanEl) + '입니다. ' +
-          (tEl === gwanEl ? '책임이 늘고 이름이 오르는 해 — 맡은 일에서 성과를 내면 자리가 올라갑니다.'
-            : NEXT[gwanEl] === tEl ? '맡은 일이 밖으로 드러나는 해 — 결과를 보여 주는 자리에 서세요.'
-              : NEXT[tEl] === gwanEl ? '위에서 밀어 주는 해 — 상사·발주처·투자자의 손을 잡으면 빨라집니다.'
-                : '일이 버거워지는 해 — 새 프로젝트를 늘리기보다 하나를 끝내는 데 집중하세요.') },
-        { t: '사업의 문이 열리는 자리', p: '내 사업의 성패는 ' + josa(maxEl, '과와') + ' ' + josa(bo, '의') + ' 균형에서 갈립니다. ' + P.biz + ' ' +
-          '지금은 ' + josa(maxEl, '을를') + ' 앞세워 열고, ' + josa(bo, '을를') + ' 채워 마무리하는 방식이 맞습니다. ' + S.ELEM[bo].name + ' — ' + S.ELEM[bo].trait + '을 사람과 시스템으로 두세요.' },
-        { t: '수호신의 처방', p: '이번 달엔 매출보다 ' + (g >= 3 ? '사람' : '기준') + '을 점검하세요. ' + P.rx + ' ' +
-          '계약서와 정산은 반드시 글로 남기고, 새 거래처는 한 번의 미팅보다 한 번의 작은 일로 검증하세요.' }
+        { t: '타고난 일의 결', p: '내 중심 기질 ' + P.k + '(' + P.h + ')' + jt(P.k, '은는') + ' ' + P.biz + ' ' + BIZ[gwanEl] },
+        { t: '올해의 일 흐름', p: '올해 ' + elJ(tEl, '은는') + ' ' + elJ(gwanEl, '과와') + ' ' + relText(tEl, gwanEl) + '이에요. ' +
+          (tEl === gwanEl ? '책임이 늘고 이름이 오르는 해예요 — 맡은 일에서 성과를 내면 자리가 올라가요.'
+            : NEXT[gwanEl] === tEl ? '맡은 일이 밖으로 드러나는 해예요 — 결과를 보여 주는 자리에 서 보세요.'
+              : NEXT[tEl] === gwanEl ? '위에서 밀어 주는 해예요 — 상사·발주처·투자자의 손을 잡으면 빨라져요.'
+                : '일이 버거워지는 해예요 — 새 프로젝트를 늘리기보다 하나를 끝내는 데 집중하세요.') },
+        { t: '사업의 문이 열리는 자리', p: '내 사업의 성패는 ' + josa(maxEl, '과와') + ' ' + josa(bo, '의') + ' 균형에서 갈려요. ' + P.biz + ' ' +
+          '지금은 ' + josa(maxEl, '을를') + ' 앞세워 열고, ' + josa(bo, '을를') + ' 채우면서 마무리하는 방식이 맞아요. ' + S.ELEM[bo].name + ' — ' + S.ELEM[bo].trait + '을 사람과 시스템으로 두세요.' },
+        { t: '수호신의 처방', p: '이번 달엔 매출보다 ' + (g >= 3 ? '사람' : '기준') + '을 점검해 보세요. ' + P.rx + ' ' +
+          '계약서와 정산은 꼭 글로 남기고, 새 거래처는 한 번의 미팅보다 한 번의 작은 일로 먼저 검증하세요.' }
       ];
       out.tags = [gwanEl, bo];
     }
@@ -2765,20 +2995,20 @@ window.FORTUNE_DEEP = (function () {
       var fire = counts['화'], water = counts['수'];
       out.head = '사랑의 온도';
       out.summary = '이 사주는 화(火) ' + fire + '개, 수(水) ' + water + '개 — ' +
-        (fire >= 3 ? '감정이 먼저 뜨거워지는 편입니다.' : water >= 3 ? '마음이 깊고 조용한 편입니다.' : '온도가 고른 편입니다.') +
-        ' 내 천을귀인 띠는 ' + r.cheon.map(function (b) { return S.ZODIAC[b]; }).join('·') + '입니다.';
+        (fire >= 3 ? '감정이 먼저 뜨거워지는 편이에요.' : water >= 3 ? '마음이 깊고 조용한 편이에요.' : '온도가 고른 편이에요.') +
+        ' 나를 도와주는 띠는 ' + r.cheon.map(function (b) { return S.ZODIAC[b]; }).join('·') + '이에요.';
       out.blocks = [
-        { t: '타고난 사랑의 결', p: '일간 ' + P.k + '(' + P.h + ')' + jt(P.k, '은는') + ' ' + P.love + ' ' + (fire >= 3 ? '화가 강해 시작이 빠른 대신, 오래 타는 힘은 상대와 함께 만들어야 합니다.' :
-          water >= 3 ? '수가 깊어 감정이 천천히 차오르고, 한 번 정하면 쉽게 흔들리지 않습니다.' :
-            '화와 수가 고르게 있어 상대의 속도에 맞추는 힘이 좋습니다.') },
-        { t: yearName + '의 인연', p: '올해 ' + EL_NAME[tEl] + '의 기운은 감정의 온도를 ' + (tEl === '화' ? '확 올립니다. 짧고 강한 인연이 들어오기 쉬운 해입니다.' :
-          tEl === '수' ? '깊게 가라앉힙니다. 말보다 함께 있는 시간이 중요한 해입니다.' :
-            tEl === '목' ? '새로 시작하게 합니다. 오래 망설인 마음을 꺼내기 좋습니다.' :
-              tEl === '금' ? '정리하게 합니다. 애매한 관계를 정리할 결단이 서는 해입니다.' : '안정시킵니다. 이미 있는 인연을 굳히기 좋습니다.') +
-          ' ' + (d ? GANJI_KR[d.stem] + ZHI_KR[d.branch] + ' 대운의 ' + EL_NAME[S.STEM_EL[d.stem]] + ' 기운이 그 위에 겹칩니다.' : '') },
-        { t: '조심할 지점', p: P.shadow + ' ' + (fire >= 3 ? '특히 화가 오른 날의 말은 상대에게 오래 남습니다. 그날의 감정으로 결론을 내지 마세요.' :
-          water >= 3 ? '표현이 늦어 상대가 사랑을 확인하지 못할 수 있습니다. 좋을 때 말로 한 번 더 남기세요.' : '판단이 앞서 상대의 서툰 표현을 오해하지 않도록, 한 번 더 물어보세요.') },
-        { t: '수호신의 처방', p: '인연은 ' + r.cheon.map(function (b) { return S.ZODIAC[b]; }).join('·') + ' 띠에서 오래갑니다. 이 계절엔 ' + S.ELEM[bo].trait + '을 보여 주는 자리로 나가세요. ' + P.rx }
+        { t: '타고난 사랑의 결', p: '내 중심 기질 ' + P.k + '(' + P.h + ')' + jt(P.k, '은는') + ' ' + P.love + ' ' + (fire >= 3 ? '불이 강해 시작은 빠른데, 오래 타는 힘은 상대와 함께 만들어 가야 해요.' :
+          water >= 3 ? '물이 깊어 감정이 천천히 차오르고, 한 번 정하면 쉽게 흔들리지 않아요.' :
+            '불과 물이 고르게 있어서 상대의 속도에 맞추는 힘이 좋아요.') },
+        { t: '올해의 인연', p: '올해 ' + EL_NAME[tEl] + ' 기운은 감정의 온도를 ' + (tEl === '화' ? '확 올려요. 짧고 강한 인연이 들어오기 쉬운 해예요.' :
+          tEl === '수' ? '깊게 가라앉혀요. 말보다 함께 있는 시간이 중요한 해예요.' :
+            tEl === '목' ? '새로 시작하게 해요. 오래 망설인 마음을 꺼내기 좋아요.' :
+              tEl === '금' ? '정리하게 해요. 애매한 관계를 정리할 결단이 서는 해예요.' : '안정시켜요. 이미 있는 인연을 굳히기 좋아요.') +
+          ' ' + (d ? GANJI_KR[d.stem] + ZHI_KR[d.branch] + ' 10년 흐름의 ' + EL_NAME[S.STEM_EL[d.stem]] + ' 기운이 그 위에 겹쳐요.' : '') },
+        { t: '조심할 지점', p: P.shadow + ' ' + (fire >= 3 ? '특히 화가 오른 날의 말은 상대에게 오래 남아요. 그날의 감정으로 결론을 내지 마세요.' :
+          water >= 3 ? '표현이 늦어서 상대가 사랑을 확인하지 못할 수 있어요. 좋을 때 말로 한 번 더 남기세요.' : '판단이 앞서서 상대의 서툰 표현을 오해하지 않도록, 한 번 더 물어보세요.') },
+        { t: '수호신의 처방', p: '인연은 ' + r.cheon.map(function (b) { return S.ZODIAC[b]; }).join('·') + ' 띠에서 오래가요. 이 계절엔 ' + S.ELEM[bo].trait + '을 보여 주는 자리로 나가 보세요. ' + P.rx }
       ];
       out.tags = ['화', '수'];
     }
@@ -2787,18 +3017,18 @@ window.FORTUNE_DEEP = (function () {
     else if (key === 'marry') {
       var tCount = counts['토'] + counts['금'];
       out.head = '함께 사는 결';
-      out.summary = '배우자 자리는 토(土)의 안정과 금(金)의 약속으로 봅니다. 토 ' + counts['토'] + '개, 금 ' + counts['금'] + '개 — ' +
-        (tCount >= 6 ? '약속을 지키는 힘이 커, 늦게 시작해도 오래갑니다.' : '관계를 굳히는 데 시간이 걸리는 편, 말보다 행동으로 쌓아야 합니다.');
+      out.summary = '배우자 자리는 흙(土)의 안정과 쇠(金)의 약속으로 봐요. 흙 ' + counts['토'] + '개, 쇠 ' + counts['금'] + '개 — ' +
+        (tCount >= 6 ? '약속을 지키는 힘이 커서, 늦게 시작해도 오래가요.' : '관계를 굳히는 데 시간이 걸리는 편이라, 말보다 행동으로 쌓아야 해요.');
       out.blocks = [
-        { t: '타고난 배우자운', p: '일간 ' + P.k + '(' + P.h + ')' + jt(P.k, '은는') + ' ' + P.marry + ' ' + (tCount >= 6 ? '토와 금이 두터워 한 번 맺은 인연을 끝까지 지키는 힘이 있습니다. 대신 굳어진 뒤에는 표현이 줄어드는 것이 흠입니다.' :
-          '토와 금이 얇아 관계를 굳히는 데 시간이 걸립니다. 서두르지 말고 같은 자리를 함께 견디는 시간이 약이 됩니다.') },
-        { t: '시기와 흐름', p: '결혼은 대운이 바뀌는 해의 앞뒤 2년, 또는 배우자 자리 ' + EL_NAME['토'] + '·' + EL_NAME['금'] + '이 세운에서 들어오는 해에 자연스럽습니다. ' +
-          '올해 ' + EL_NAME[tEl] + '의 기운은 ' + (tEl === '토' || tEl === '금' ? '이 자리를 직접 밀어 주는 해 — 결정을 미룰 이유가 적습니다.'
-            : '이 자리를 흔드는 해 — 감정보다 생활의 조건을 먼저 맞춰 보세요.') },
-        { t: '조심할 지점', p: '같이 사는 자리에서 ' + P.shadow + ' ' + (tCount >= 6 ? '한 번 정한 방식을 바꾸기 어려워, 상대가 다른 방식을 택하면 틀린 것처럼 보일 수 있습니다.' :
-          '확신이 서기 전까지 마음을 닫아 두어, 상대가 벽을 느낄 수 있습니다.') },
+        { t: '타고난 배우자운', p: '내 중심 기질 ' + P.k + '(' + P.h + ')' + jt(P.k, '은는') + ' ' + P.marry + ' ' + (tCount >= 6 ? '흙과 쇠가 두터워서 한 번 맺은 인연을 끝까지 지키는 힘이 있어요. 대신 굳어진 뒤엔 표현이 줄어드는 게 흠이에요.' :
+          '흙과 쇠가 얇아서 관계를 굳히는 데 시간이 걸려요. 서두르지 말고 같은 자리를 함께 견디는 시간이 약이 돼요.') },
+        { t: '시기와 흐름', p: '결혼은 10년 흐름이 바뀌는 해의 앞뒤 2년, 또는 배우자 자리 ' + EL_NAME['토'] + '·' + EL_NAME['금'] + '이 올해 흐름으로 들어오는 해에 자연스러워요. ' +
+          '올해 ' + EL_NAME[tEl] + ' 기운은 ' + (tEl === '토' || tEl === '금' ? '이 자리를 직접 밀어 주는 해예요 — 결정을 미룰 이유가 적어요.'
+            : '이 자리를 흔드는 해예요 — 감정보다 생활의 조건을 먼저 맞춰 보세요.') },
+        { t: '조심할 지점', p: '같이 사는 자리에서 ' + P.shadow + ' ' + (tCount >= 6 ? '한 번 정한 방식을 바꾸기 어려워서, 상대가 다른 방식을 택하면 틀린 것처럼 보일 수 있어요.' :
+          '확신이 서기 전까지 마음을 닫아 둬서, 상대가 벽을 느낄 수 있어요.') },
         { t: '수호신의 처방', p: '이번 계절엔 함께하는 작은 약속을 하나 정해 매주 지켜 보세요. ' + S.ELEM['토'].trait + '이 관계의 바닥을 만들고, ' +
-          S.ELEM['금'].trait + '이 그 위에 신뢰를 세웁니다. ' + P.rx }
+          S.ELEM['금'].trait + '이 그 위에 신뢰를 세워요. ' + P.rx }
       ];
       out.tags = ['토', '금'];
     }
@@ -2807,19 +3037,19 @@ window.FORTUNE_DEEP = (function () {
     else if (key === 'child') {
       var c2 = counts[sikEl];
       out.head = '자식·후배의 결';
-      out.summary = '자식과 후배를 보는 자리는 내가 살려 주는 ' + EL_NAME[sikEl] + '입니다. 지금 ' + c2 + '개 — ' +
-        (c2 >= 3 ? '기르고 돌보는 일에 재주가 있습니다.' : c2 >= 1 ? '한 사람을 깊게 돌보는 쪽이 맞습니다.' : '돌보는 자리가 비어 있어, 사람을 기르는 일에 마음이 먼저 갈 수 있습니다.');
+      out.summary = '자식과 후배를 보는 자리는 내가 키워 주는 ' + EL_NAME[sikEl] + '이에요. 지금 ' + c2 + '개 — ' +
+        (c2 >= 3 ? '기르고 돌보는 일에 재주가 있어요.' : c2 >= 1 ? '한 사람을 깊게 돌보는 쪽이 맞아요.' : '돌보는 자리가 비어 있어서, 사람을 기르는 일에 마음이 먼저 갈 수 있어요.');
       out.blocks = [
-        { t: '타고난 기르는 힘', p: '일간 ' + P.k + '(' + P.h + ')' + jt(P.k, '은는') + ' ' + P.child + ' ' + (c2 >= 3 ? '식상이 두터워 아이와 후배가 자연스레 따르고, 가르치는 일에서 성과가 남습니다.' :
-          c2 >= 1 ? '한 명을 끝까지 돌보는 힘이 있습니다. 여럿보다 한 사람에게 깊은 편이 맞습니다.' :
-            '기르는 자리가 얇아, 아이보다 일에서 성취를 느끼기 쉽습니다. 그럴수록 관계의 시간을 의식적으로 떼어 두세요.') },
-        { t: yearName + '의 흐름', p: '올해 ' + elJ(tEl, '은는') + ' ' + elJ(sikEl, '과와') + ' ' + relText(tEl, sikEl) + '입니다. ' +
-          (tEl === sikEl ? '아이·후배와의 일이 크게 움직이는 해 — 함께하는 시간이 곧 성과입니다.'
-            : NEXT[sikEl] === tEl ? '기른 것이 드러나는 해 — 아이의 성장을 눈으로 확인하게 됩니다.'
-              : '돌보는 일이 버거워지는 해 — 혼자 짊어지지 말고 나눠 맡기세요.') },
-        { t: '조심할 지점', p: '아이에게 내 방식을 그대로 옮기려 할 때가 있습니다. ' + P.shadow + ' ' +
+        { t: '타고난 기르는 힘', p: '내 중심 기질 ' + P.k + '(' + P.h + ')' + jt(P.k, '은는') + ' ' + P.child + ' ' + (c2 >= 3 ? '표현하고 키우는 자리가 두터워서 아이와 후배가 자연스레 따르고, 가르치는 일에서 성과가 남아요.' :
+          c2 >= 1 ? '한 명을 끝까지 돌보는 힘이 있어요. 여럿보다 한 사람에게 깊은 편이 맞아요.' :
+            '기르는 자리가 얇아서 아이보다 일에서 성취를 느끼기 쉬워요. 그럴수록 관계의 시간을 일부러 떼어 두세요.') },
+        { t: '올해의 흐름', p: '올해 ' + elJ(tEl, '은는') + ' ' + elJ(sikEl, '과와') + ' ' + relText(tEl, sikEl) + '이에요. ' +
+          (tEl === sikEl ? '아이·후배와의 일이 크게 움직이는 해예요 — 함께하는 시간이 곧 성과예요.'
+            : NEXT[sikEl] === tEl ? '기른 게 드러나는 해예요 — 아이의 성장을 눈으로 확인하게 돼요.'
+              : '돌보는 일이 버거워지는 해예요 — 혼자 짊어지지 말고 나눠 맡기세요.') },
+        { t: '조심할 지점', p: '아이에게 내 방식을 그대로 옮기려 할 때가 있어요. ' + P.shadow + ' ' +
           '특히 ' + josa(maxEl, '의') + ' 기운이 강한 날은 훈육이 아니라 지시가 되기 쉬우니, 물음을 먼저 던지세요.' },
-        { t: '수호신의 처방', p: '이번 달엔 아이(또는 후배)가 스스로 결정할 일을 하나 남겨 두세요. ' + S.ELEM[sikEl].trait + '이 자라는 자리입니다. ' + P.rx }
+        { t: '수호신의 처방', p: '이번 달엔 아이(또는 후배)가 스스로 결정할 일을 하나 남겨 두세요. ' + S.ELEM[sikEl].trait + '이 자라는 자리예요. ' + P.rx }
       ];
       out.tags = [sikEl];
     }
@@ -2828,20 +3058,20 @@ window.FORTUNE_DEEP = (function () {
     else if (key === 'health') {
       var h = HEALTH[lack];
       out.head = '몸이 보내는 신호';
-      out.summary = '가장 얇은 오행은 ' + EL_NAME[lack] + '입니다. 몸에서는 ' + h.organ + ' 자리 — 이곳이 먼저 피로를 말합니다.';
+      out.summary = '가장 얇은 기운은 ' + EL_NAME[lack] + '이에요. 몸에서는 ' + h.organ + ' 자리 — 이곳이 먼저 피로를 말해요.';
       out.blocks = [
-        { t: '타고난 몸의 결', p: '일간 ' + P.k + '(' + P.h + ')' + jt(P.k, '은는') + ' ' + P.health + ' ' + '여덟 글자에서 ' + elJ(lack, '이가') + ' ' + counts[lack] + '개로 가장 얇아, ' + h.organ + '이 먼저 신호를 보냅니다. ' + h.sym },
-        { t: yearName + '의 몸 흐름', p: '올해 ' + EL_NAME[tEl] + '의 기운은 ' + elJ(lack, '과와') + ' ' + relText(tEl, lack) + '입니다. ' +
-          (tEl === lack ? '얇은 자리를 그대로 누르는 해 — 무리한 일정을 줄이고 수면을 먼저 지키세요.'
-            : NEXT[tEl] === lack ? '얇은 자리를 채워 주는 해 — 지금 시작하는 관리가 몇 해를 버팁니다.'
-              : '몸의 균형이 흔들리기 쉬운 해 — 정기 검진을 미루지 마세요.') +
-          ' ' + (counts[maxEl] >= 4 ? '특히 ' + elJ(maxEl, '이가') + ' ' + counts[maxEl] + '개로 두꺼워 ' + EL_NAME[lack] + '을 누르는 구조입니다. 강한 쪽을 덜어 내는 것이 약한 쪽을 채우는 것보다 빠릅니다.' : '') },
-        { t: '조심할 지점', p: (maxEl === '금' ? '찬 기운과 건조함이 반복되면 신호로 받아들이세요. 목·피부가 먼저 굳습니다.'
-          : maxEl === '화' ? '열과 불면이 반복되면 신호입니다. 밤늦은 화면과 늦은 식사가 서로를 키웁니다.'
-            : maxEl === '수' ? '냉증과 붓기가 반복되면 신호입니다. 하체를 차게 두지 마세요.'
-              : maxEl === '토' ? '체함과 무거움이 반복되면 신호입니다. 저녁 식사 시간을 앞당기세요.'
-                : '결림과 긴장이 반복되면 신호입니다. 같은 자세를 오래 두지 마세요.') +
-          ' 스트레스를 ' + (P.el === '토' ? '먹는 것' : P.el === '화' ? '말과 감정' : '일') + '으로 풀면 그대로 몸에 남습니다.' },
+        { t: '타고난 몸의 결', p: '내 중심 기질 ' + P.k + '(' + P.h + ')' + jt(P.k, '은는') + ' ' + P.health + ' ' + '여덟 글자에서 ' + elJ(lack, '이가') + ' ' + counts[lack] + '개로 가장 얇아서, ' + h.organ + '이 먼저 신호를 보내요. ' + h.sym },
+        { t: '올해의 몸 흐름', p: '올해 ' + EL_NAME[tEl] + ' 기운은 ' + elJ(lack, '과와') + ' ' + relText(tEl, lack) + '이에요. ' +
+          (tEl === lack ? '얇은 자리를 그대로 누르는 해예요 — 무리한 일정을 줄이고 잠을 먼저 지키세요.'
+            : NEXT[tEl] === lack ? '얇은 자리를 채워 주는 해예요 — 지금 시작하는 관리가 몇 해를 버텨 줘요.'
+              : '몸의 균형이 흔들리기 쉬운 해예요 — 정기 검진을 미루지 마세요.') +
+          ' ' + (counts[maxEl] >= 4 ? '특히 ' + elJ(maxEl, '이가') + ' ' + counts[maxEl] + '개로 두꺼워서 ' + EL_NAME[lack] + '을 누르는 구조예요. 센 쪽을 덜어 내는 게 약한 쪽을 채우는 것보다 빨라요.' : '') },
+        { t: '조심할 지점', p: (maxEl === '금' ? '찬 기운과 건조함이 반복되면 신호로 받아들이세요. 목·피부가 먼저 굳어요.'
+          : maxEl === '화' ? '열과 불면이 반복되면 신호예요. 밤늦은 화면과 늦은 식사가 서로를 키워요.'
+            : maxEl === '수' ? '냉증과 붓기가 반복되면 신호예요. 하체를 차게 두지 마세요.'
+              : maxEl === '토' ? '체함과 무거움이 반복되면 신호예요. 저녁 식사 시간을 앞당기세요.'
+                : '결림과 긴장이 반복되면 신호예요. 같은 자세를 오래 두지 마세요.') +
+          ' 스트레스를 ' + (P.el === '토' ? '먹는 것' : P.el === '화' ? '말과 감정' : '일') + '으로 풀면 그대로 몸에 남아요.' },
         { t: '수호신의 처방', p: h.rx + '. ' + P.rx }
       ];
       out.tags = [lack, bo];
@@ -2850,7 +3080,7 @@ window.FORTUNE_DEEP = (function () {
     /* 공통: 계절별 흐름 + 이번 해 실천 3가지 */
     var TARGET = { total: dEl, daeun: dEl, money: moneyEl, biz: gwanEl, love: '화', marry: '토', child: sikEl, health: lack };
     var NOUN = { total: '삶의 흐름', daeun: '일', money: '재물', biz: '일', love: '인연', marry: '관계', child: '아이', health: '몸' };
-    out.blocks.splice(Math.min(1, out.blocks.length), 0, { t: '강한 기운과 빈자리', p: STRONG[maxEl] + ' ' + LACK[lack] });
+    out.blocks.splice(Math.min(1, out.blocks.length), 0, { t: '센 기운과 빈자리', p: STRONG[maxEl] + ' ' + LACK[lack] });
     if (key !== 'daeun') out.blocks.splice(Math.min(3, out.blocks.length), 0, { t: '계절별 흐름', p: seasonText(TARGET[key], NOUN[key]) });
     if (PRACTICE[key]) out.blocks.push({ t: key === 'daeun' ? '10년을 쓰는 세 가지' : '이번 해 실천 세 가지', p: PRACTICE[key] });
 
@@ -2882,7 +3112,10 @@ window.FORTUNE_DEEP = (function () {
     토: 'linear-gradient(90deg,#FCD34D,#D97706)', 금: 'linear-gradient(90deg,#F8FAFC,#CBD5E1)',
     수: 'linear-gradient(90deg,#7DD3FC,#3B82F6)'
   };
-  const ZODIAC_ICON = { 卯: 'ch-rabbit', 巳: 'ch-snake', 申: 'ch-monkey' };
+  const ZODIAC_ICON = {
+    子: 'ch-rat', 丑: 'ch-ox', 寅: 'ch-tiger', 卯: 'ch-rabbit', 辰: 'ch-dragon', 巳: 'ch-snake',
+    午: 'ch-horse', 未: 'ch-sheep', 申: 'ch-monkey', 酉: 'ch-rooster', 戌: 'ch-dog', 亥: 'ch-pig'
+  };
 
   const GUARD_SUB = {
     목: '자라나는 목(木)의 기둥', 화: '환한 화(火)의 불꽃', 토: '받쳐 주는 토(土)의 언덕',
@@ -2913,18 +3146,18 @@ window.FORTUNE_DEEP = (function () {
     수: [['아침', '물 한 잔 천천히, 창밖 3분'], ['책상', '파란 계열 소품 하나, 북쪽에'], ['저녁', '화면 끄고 조용히 10분']]
   };
   const ANIMAL_DESC = {
-    쥐: '무엇이든 먼저 살피고 먼저 챙기는 재주가 있습니다. 대신 마음이 앞서면 말이 빨라지니, 한 박자 두고 꺼내세요.',
-    소: '느려 보이지만 한번 정하면 흔들리지 않습니다. 고집이 아니라 신뢰로 읽히게, 이유를 한 줄 덧붙이면 좋습니다.',
-    호랑이: '물러서지 않는 기세로 판을 엽니다. 그 힘이 사람을 누르지 않도록, 결정을 나누어 말하는 것이 관건입니다.',
-    토끼: '분위기를 읽고 자리를 만드는 감각이 좋습니다. 다만 안전한 쪽으로만 기울면 기회를 놓치니, 작은 시도가 약이 됩니다.',
-    용: '크게 그리고 크게 시작하는 힘이 있습니다. 끝맺음이 흐려지지 않도록, 중간 점검을 습관으로 두세요.',
-    뱀: '말없이 흐름을 읽고 결정적인 순간에 움직입니다. 침묵이 오해가 되지 않도록, 생각을 조금씩 흘려 주세요.',
-    말: '빠르게 달리고 빠르게 잊는 힘이 있습니다. 그 속도가 주변을 지치게 하니, 속도를 맞추는 연습이 재산이 됩니다.',
-    양: '부드럽게 사람을 감싸는 힘이 있습니다. 거절을 미루다 지치는 일이 많으니, 미리 선을 그어 두세요.',
-    원숭이: '상황을 재빠르게 읽고, 한번 붙잡은 일은 끝까지 놓지 않는 힘입니다. 위기에서 흔들리지 않는 대신, 감정을 늦게 표현합니다.',
-    닭: '정확하고 야무집니다. 세세한 것까지 챙기는 대신, 사람의 마음을 놓치지 않도록 여유를 조금 두세요.',
-    개: '의리와 책임으로 사람을 지킵니다. 혼자 다 짊어지려 하니, 나눠 맡기는 연습이 필요합니다.',
-    돼지: '베풀고 품는 힘이 큽니다. 넉넉함이 당연해지지 않도록, 경계를 함께 세워 두세요.'
+    쥐: '무엇이든 먼저 살피고 먼저 챙기는 재주가 있어요. 대신 마음이 앞서면 말이 빨라지니, 한 박자 두고 꺼내세요.',
+    소: '느려 보이지만 한번 정하면 흔들리지 않아요. 고집이 아니라 신뢰로 읽히게, 이유를 한 줄 덧붙이면 좋아요.',
+    호랑이: '물러서지 않는 기세로 판을 열어요. 그 힘이 사람을 누르지 않게, 결정을 나눠서 말하는 게 관건이에요.',
+    토끼: '분위기를 읽고 자리를 만드는 감각이 좋아요. 다만 안전한 쪽으로만 기울면 기회를 놓치니, 작은 시도가 약이 돼요.',
+    용: '크게 그리고 크게 시작하는 힘이 있어요. 끝맺음이 흐려지지 않게, 중간 점검을 습관으로 두세요.',
+    뱀: '말없이 흐름을 읽고 결정적인 순간에 움직여요. 침묵이 오해가 되지 않게, 생각을 조금씩 흘려 주세요.',
+    말: '빠르게 달리고 빠르게 잊는 힘이 있어요. 그 속도가 주변을 지치게 하니, 속도를 맞추는 연습이 재산이 돼요.',
+    양: '부드럽게 사람을 감싸는 힘이 있어요. 거절을 미루다 지치는 일이 많으니, 미리 선을 그어 두세요.',
+    원숭이: '상황을 재빠르게 읽고, 한번 붙잡은 일은 끝까지 놓지 않는 힘이에요. 위기에서 흔들리지 않는 대신, 감정을 늦게 표현해요.',
+    닭: '정확하고 야무져요. 세세한 것까지 챙기는 대신, 사람 마음을 놓치지 않게 여유를 조금 두세요.',
+    개: '의리와 책임으로 사람을 지켜요. 혼자 다 짊어지려 하니, 나눠 맡기는 연습이 필요해요.',
+    돼지: '베풀고 품는 힘이 커요. 넉넉함이 당연해지지 않게, 경계를 함께 세워 두세요.'
   };
   const STEM_TAG = {
     갑: '곧게 뻗는 일간', 을: '감아 오르는 일간', 병: '환하게 비추는 일간', 정: '한자리 지키는 일간', 무: '받쳐 주는 일간',
@@ -2965,31 +3198,31 @@ window.FORTUNE_DEEP = (function () {
 
   /* 일지(태어난 날의 자리) — 띠와 별개로 '그날'의 기질을 읽는 자리 */
   const DAY_ZHI_LINE = {
-    자: '태어난 날의 자리(子)는 밤의 물 — 사람이 잠든 시간에 머리가 가장 맑아지는 기질입니다.',
-    축: '태어난 날의 자리(丑)는 겨울의 땅 — 한번 정하면 좀처럼 흔들리지 않는 인내입니다.',
-    인: '태어난 날의 자리(寅)는 이른 봄의 나무 — 먼저 나서서 문을 여는 기세입니다.',
-    묘: '태어난 날의 자리(卯)는 봄의 풀 — 사람의 마음을 부드럽게 여는 감각입니다.',
-    진: '태어난 날의 자리(辰)는 봄 끝의 습지 — 크게 품고 크게 벌이는 포부입니다.',
-    사: '태어난 날의 자리(巳)는 초여름의 불 — 말없이 흐름을 읽다가 결정적인 순간에 움직입니다.',
-    오: '태어난 날의 자리(午)는 한낮의 해 — 한자리에서 끝까지 타오르는 열정입니다.',
-    미: '태어난 날의 자리(未)는 늦여름의 흙 — 사람을 감싸 안고 오래 품는 온화함입니다.',
-    신: '태어난 날의 자리(申)는 가을의 쇠 — 상황을 재빠르게 읽고 위기에서 흔들리지 않습니다.',
-    유: '태어난 날의 자리(酉)는 다듬어진 칼 — 끝을 정확히 맺는 결단입니다.',
-    술: '태어난 날의 자리(戌)는 가을의 언덕 — 한번 맺은 인연을 끝까지 지키는 의리입니다.',
-    해: '태어난 날의 자리(亥)는 초겨울의 큰물 — 넓게 받아들이고 크게 품는 포용입니다.'
+    자: '태어난 날의 자리(子)는 밤의 물 — 사람이 잠든 시간에 머리가 가장 맑아지는 기질이에요.',
+    축: '태어난 날의 자리(丑)는 겨울의 땅 — 한번 정하면 좀처럼 흔들리지 않는 인내예요.',
+    인: '태어난 날의 자리(寅)는 이른 봄의 나무 — 먼저 나서서 문을 여는 기세예요.',
+    묘: '태어난 날의 자리(卯)는 봄의 풀 — 사람의 마음을 부드럽게 여는 감각이에요.',
+    진: '태어난 날의 자리(辰)는 봄 끝의 습지 — 크게 품고 크게 벌이는 포부예요.',
+    사: '태어난 날의 자리(巳)는 초여름의 불 — 말없이 흐름을 읽다가 결정적인 순간에 움직여요.',
+    오: '태어난 날의 자리(午)는 한낮의 해 — 한자리에서 끝까지 타오르는 열정이에요.',
+    미: '태어난 날의 자리(未)는 늦여름의 흙 — 사람을 감싸 안고 오래 품는 온화함이에요.',
+    신: '태어난 날의 자리(申)는 가을의 쇠 — 상황을 재빠르게 읽고 위기에서도 흔들리지 않아요.',
+    유: '태어난 날의 자리(酉)는 다듬어진 칼 — 끝을 정확히 맺는 결단이에요.',
+    술: '태어난 날의 자리(戌)는 가을의 언덕 — 한번 맺은 인연을 끝까지 지키는 의리예요.',
+    해: '태어난 날의 자리(亥)는 초겨울의 큰물 — 넓게 받아들이고 크게 품는 포용이에요.'
   };
   /* 일간과 일지의 오행 관계 — 같은 생일이어도 일진에 따라 달라지는 결 */
   function dayPairLine(r) {
     const se = S.STEM_EL[r.pillars.day.stem], be = S.BRANCH_EL[r.pillars.day.branch];
-    if (se === be) return '같은 오행이 두 번 겹친 자리라, 겉과 속의 결이 같아 판단이 흔들리지 않습니다.';
-    if (V6_NEXT[se] === be) return '겉의 결이 안의 자리로 흘러 들어가는 구조라, 밖으로 쓴 힘이 안에 차곡차곡 쌓입니다.';
-    if (V6_NEXT[be] === se) return '안에서 기른 것이 겉으로 드러나는 구조라, 마음먹은 것이 늦게라도 반드시 표가 납니다.';
-    if (V6_KE[se] === be) return '겉의 결이 안의 자리를 누르는 구조라, 스스로를 채찍질해 남보다 먼저 지치는 편입니다.';
-    return '안의 자리가 겉의 결을 누르는 구조라, 겉은 부드러운데 속으로 삭이는 시간이 있습니다.';
+    if (se === be) return '같은 기운이 두 번 겹친 자리라, 겉과 속의 결이 같아서 판단이 잘 안 흔들려요.';
+    if (V6_NEXT[se] === be) return '겉의 결이 안의 자리로 흘러 들어가는 구조라, 밖으로 쓴 힘이 안에 차곡차곡 쌓여요.';
+    if (V6_NEXT[be] === se) return '안에서 기른 게 겉으로 드러나는 구조라, 마음먹은 건 늦게라도 꼭 표가 나요.';
+    if (V6_KE[se] === be) return '겉의 결이 안의 자리를 누르는 구조라, 스스로를 채찍질하다 남보다 먼저 지치는 편이에요.';
+    return '안의 자리가 겉의 결을 누르는 구조라, 겉은 부드러운데 속으로 삭이는 시간이 있어요.';
   }
-  function dayPillarPara(r) {
+  function dayPillarPara(r, noLead) {
     const P = r.pillars.day;
-    return '태어난 날은 ' + krGz(P) + '(' + S.STEMS[P.stem] + S.BRANCHES[P.branch] + ')일주입니다. ' +
+    return (noLead ? '' : '태어난 날은 ' + krGz(P) + '(' + S.STEMS[P.stem] + S.BRANCHES[P.branch] + ')일주입니다. ') +
       DAY_ZHI_LINE[S.BRANCH_KR[P.branch]] + ' ' + dayPairLine(r) +
       ' 띠가 같아도 태어난 날이 다르면 이 자리의 결이 달라집니다.';
   }
@@ -3191,13 +3424,13 @@ window.FORTUNE_DEEP = (function () {
     return BO_MISSION[r.bochan].map(function (m) { return [v6fill(m[0], c), v6fill(m[1], c)]; });
   }
 
-  /* 타고난 수호신 본문 — 띠(연주) + 태어난 날(일주)을 함께 읽는다 */
+  /* 타고난 수호신 본문 — 태어난 날(일주)의 수호신을 읽는다 */
   function guardDescText(r) {
-    const P = r.pillars;
-    return r.name.stem + '(' + r.name.stemKR + ')' + (hasJong(r.name.stemKR) ? '은' : '는') + ' ' + r.name.stemWord + ', ' +
-      r.name.branch + '(' + r.name.branchKR + ')' + (hasJong(r.name.branchKR) ? '은' : '는') + ' ' + r.name.animal + '. ' +
-      (ANIMAL_DESC[r.name.animal] || '') + ' 일간은 ' + STEM_DESC[S.STEM_KR[P.day.stem]] + '입니다. ' + dayPillarPara(r) + ' ' +
-      guardTailText(r);
+    const P = r.pillars, D = P.day;
+    const dKR = S.STEM_KR[D.stem], bKR = S.BRANCH_KR[D.branch];
+    return '당신을 지키는 타고난 수호신은 태어난 날, ' + krGz(D) + '(' + S.STEMS[D.stem] + S.BRANCHES[D.branch] + ')일주에서 온 ' + r.name.label + '이에요. ' +
+      josa(dKR + '(' + r.name.stem + ')', '은는') + ' ' + STEM_DESC[dKR] + ', ' + josa(bKR + '(' + r.name.branch + ')', '은는') + ' ' + r.name.animal + ' — ' +
+      (ANIMAL_DESC[r.name.animal] || '') + ' ' + dayPillarPara(r, true) + ' ' + guardTailText(r);
   }
 
   /* 타고난 수호신이 이 사람을 어떻게 지켜 왔는지 — 사주에 맞춘 결말 문장 */
@@ -3224,16 +3457,15 @@ window.FORTUNE_DEEP = (function () {
   };
   function guardTailText(r) {
     const P = r.pillars, day = P.day;
-    const yEl = S.STEM_EL[P.year.stem];
-    const cnt = r.counts[yEl];
-    const band = cnt >= 5 ? 5 : cnt >= 3 ? 3 : cnt >= 1 ? 1 : 0;
     const dEl = S.STEM_EL[day.stem];
+    const cnt = r.counts[dEl];
+    const band = cnt >= 5 ? 5 : cnt >= 3 ? 3 : cnt >= 1 ? 1 : 0;
     const dKR = S.STEM_KR[day.stem];
     const word = GUARD_TAIL.결[dEl];
-    return '그래서 ' + r.name.label + '의 ' + GUARD_TAIL.강도[band] + ' ' + yEl + '(' + S.EL_HANJA[yEl] + ') 기운이 ' +
-      GUARD_TAIL.지킴[yEl] + ', ' + krGz(day) + '(' + S.STEMS[day.stem] + S.BRANCHES[day.branch] + ')일주의 ' +
+    return '그래서 ' + r.name.label + '의 ' + GUARD_TAIL.강도[band] + ' ' + dEl + '(' + S.EL_HANJA[dEl] + ') 기운이 ' +
+      GUARD_TAIL.지킴[dEl] + ', ' + krGz(day) + '(' + S.STEMS[day.stem] + S.BRANCHES[day.branch] + ')일주의 ' +
       GUARD_TAIL.형용[dKR] + ' ' + word + (hasJong(word) ? '이' : '가') + ' ' + GUARD_TAIL.살림[dEl] + ', ' +
-      '남들 눈에는 ' + GUARD_TAIL.앞머리[band] + GUARD_TAIL.살아감[dKR] + ' 사람으로 살아가고 있습니다.';
+      '남들 눈에는 ' + GUARD_TAIL.앞머리[band] + GUARD_TAIL.살아감[dKR] + ' 사람으로 살아가고 있어요.';
   }
 
   /* ---------- 상태 ---------- */
@@ -3347,21 +3579,22 @@ window.FORTUNE_DEEP = (function () {
     const el = document.getElementById(id);
     if (!el) return;
     const icon = ZODIAC_ICON[r.name.branch];
-    el.setAttribute('href', icon ? '#' + icon : '#ch-z' + r.pillars.year.branch);
+    el.setAttribute('href', icon ? '#' + icon : '#ch-z' + r.pillars.day.branch);
   }
 
   /* ---------- 수호신 ---------- */
   function renderGuardian(r) {
     const info = S.ELEM, P = r.pillars;
     const yEl = S.STEM_EL[P.year.stem];
-    setT('guardYearTag', '타고난 수호신 · ' + krGz(P.year) + '년');
+    const dEl = S.STEM_EL[P.day.stem];
+    setT('guardYearTag', '타고난 수호신 · ' + krGz(P.day) + '(' + S.STEMS[P.day.stem] + S.BRANCHES[P.day.branch] + ')일주');
     setT('guardName', r.name.label);
-    setT('guardSub', GUARD_SUB[yEl] + ' · ' + krGz(P.day) + '(' + S.STEMS[P.day.stem] + S.BRANCHES[P.day.branch] + ')일주');
+    setT('guardSub', GUARD_SUB[dEl] + ' · ' + r.solar.y + ' ' + krGz(P.year) + '년 ' + S.ZODIAC[P.year.branch] + '띠');
     setAnimal('guardAnimal', r);
     setT('guardDesc', guardDescText(r));
 
-    const cnt = r.counts[yEl];
-    setT('guardElLabel', '내 사주 속 ' + yEl + '(' + S.EL_HANJA[yEl] + ') 기운');
+    const cnt = r.counts[dEl];
+    setT('guardElLabel', '내 사주 속 ' + dEl + '(' + S.EL_HANJA[dEl] + ') 기운');
     setT('guardElCount', '8글자 중 ' + cnt + '개 · ' +
       (cnt === 0 ? '비어 있음' : cnt <= 2 ? '적당한 기본기' : cnt <= 4 ? '탄탄한 편' : '매우 강함 (쏠림 주의)'));
     setH('guardPips', [0, 1, 2, 3, 4].map(i => '<i class="pip' + (i < Math.min(cnt, 5) ? '' : ' off') + '"></i>').join(''));
@@ -3411,19 +3644,19 @@ window.FORTUNE_DEEP = (function () {
       tag(krGz(P.year) + '년', '')
     ].join(''));
 
-    setT('sajuP1', '일간은 ' + dStemKR + '(' + S.STEMS[P.day.stem] + '), ' + STEM_DESC[dStemKR] +
-      '입니다. ' + dEl + '(' + S.EL_HANJA[dEl] + ')의 결이 삶의 중심을 잡고, 결정의 속도와 말의 온도를 만듭니다.');
+    setT('sajuP1', '내 중심 기질은 ' + dStemKR + '(' + S.STEMS[P.day.stem] + ') — ' + STEM_DESC[dStemKR] +
+      '이에요. ' + dEl + '(' + S.EL_HANJA[dEl] + ')의 결이 삶의 중심을 잡고, 결정의 속도와 말의 온도를 만들어요.');
     const lackTxt = r.lacks.join('·');   // 한글만: 줄바꿈·조사 자연스럽게
-    setT('sajuP2', '여덟 글자에서 ' + maxEl + '(' + S.EL_HANJA[maxEl] + ')' + (hasJong(maxEl) ? '이' : '가') + ' ' + r.counts[maxEl] + '개로 가장 두껍고, ' +
+    setT('sajuP2', '여덟 글자에서 ' + maxEl + '(' + S.EL_HANJA[maxEl] + ')' + (hasJong(maxEl) ? '이' : '가') + ' ' + r.counts[maxEl] + '개로 가장 많고, ' +
       josa(lackTxt, '은는') + ' ' + r.counts[r.lacks[0]] +
-      '개로 비어 있습니다. 두꺼운 쪽은 무기이고, 빈 쪽은 사람을 부르는 자리입니다.');
+      '개로 비어 있어요. 많은 쪽은 내 무기이고, 빈 쪽은 사람을 부르는 자리예요.');
     const now = new Date();
     const thisYear = S.compute({ year: now.getFullYear(), month: now.getMonth() + 1, day: now.getDate(), hour: 12, minute: 0 });
     const tY = thisYear.pillars.year;
     const tEl = S.STEM_EL[tY.stem];
-    setT('sajuP3', '올해는 ' + krGz(tY) + '년, ' + tEl + '(' + S.EL_HANJA[tEl] + ')의 기운이 도는 해입니다. ' +
-      '일간 ' + josa(dStemKR + '(' + S.STEMS[P.day.stem] + ')', '와과') + ' ' + (S.STEM_EL[P.day.stem] === tEl ? '같은 결이라 힘이 실리는 해' : '다른 결이라 속도를 조절할 해') +
-      '입니다. 벌이기보다 손에 쥔 것을 단단히 하고, ' + josa(r.bochan + '(' + S.EL_HANJA[r.bochan] + ')', '을를') + ' 채우는 선택이 이득이 됩니다.');
+    setT('sajuP3', '올해는 ' + krGz(tY) + '년, ' + tEl + '(' + S.EL_HANJA[tEl] + ') 기운이 도는 해예요. ' +
+      '내 중심 기질 ' + josa(dStemKR + '(' + S.STEMS[P.day.stem] + ')', '와과') + ' ' + (S.STEM_EL[P.day.stem] === tEl ? '같은 결이라 힘이 실리는 해' : '다른 결이라 속도를 조절할 해') +
+      '예요. 새로 벌이기보다 손에 쥔 것을 단단히 하고, ' + josa(r.bochan + '(' + S.EL_HANJA[r.bochan] + ')', '을를') + ' 채우는 선택이 이득이 돼요.');
 
     // 8글자 원국
     const labels = ['년주', '월주', '일주', '시주'];
@@ -3451,10 +3684,10 @@ window.FORTUNE_DEEP = (function () {
       ' ' + S.BRANCH_KR[P.hour.branch] + '시');
     setT('sajuGender', ' · ' + (r.gender === 'female' ? '여성' : '남성'));
 
-    setH('sajuEvidence', '일간(' + S.STEMS[P.day.stem] + ') 기준 천을귀인은 <b style="color:#FDE68A">' +
+    setH('sajuEvidence', '내 기질 ' + S.STEMS[P.day.stem] + ' 기준으로, 위기의 순간 나를 구해 주는 별(천을귀인)은 <b style="color:#FDE68A">' +
       r.cheon.map(b => S.BRANCHES[b] + '(' + S.BRANCH_KR[b] + ')').join('·') + '</b> — ' +
-      r.cheon.map(b => S.ZODIAC[b]).join('와 ') + '. 그래서 두 띠를 ‘위기의 순간 나를 구하는 별’로 읽습니다. 부족한 ' +
-      josa(r.bochan + '(' + S.EL_HANJA[r.bochan] + ')', '은는') + ' 용신으로 삼아 ' + josa(info[r.bochan].name, '을를') + ' 보완 수호신으로 두었습니다.');
+      r.cheon.map(b => S.ZODIAC[b]).join('와 ') + '띠예요. 그리고 모자란 ' +
+      josa(r.bochan + '(' + S.EL_HANJA[r.bochan] + ')', '은는') + ' 지금 내게 꼭 필요한 기운이라, ' + josa(info[r.bochan].name, '을를') + ' 보완 수호신으로 두었어요.');
 
     setT('sajuInputNote', r.solar.y + '.' + String(r.solar.m).padStart(2, '0') + '.' + String(r.solar.d).padStart(2, '0') +
       ' ' + hhmm({ hour: r.time.hour, minute: r.time.minute }) + (r.lunar && r.lunar.leap ? ' (음력 윤' + r.lunar.m + '월)' : state.birth.lunar ? ' 음력' : ' 양력'));
@@ -3844,7 +4077,7 @@ window.FORTUNE_DEEP = (function () {
     const ft = card.querySelector('.sc-foot');
     const use = card.querySelector('.sc-ch use');
     if (nm) nm.textContent = myName() ? myName() + '님의 수호신' : '당신의 수호신';
-    if (sb) sb.textContent = krGz(r.pillars.year) + '년 · ' + r.name.label + ' · ' + krGz(r.pillars.day) + '일주';
+    if (sb) sb.textContent = r.solar.y + '년생 · ' + r.name.label + ' · ' + krGz(r.pillars.day) + '일주';
     if (ln) ln.innerHTML = '“' + dayLine(r).q.split('. ')[0] + '.”<br>나는 그 별에게 이름을 붙였다.';
     if (ft) ft.innerHTML = '<span>보완 수호신 · ' + S.ELEM[r.bochan].name + '</span><span>suhoshin.app</span>';
     if (use) use.setAttribute('href', '#' + S.ELEM[r.bochan].icon);
@@ -4120,14 +4353,15 @@ window.FORTUNE_DEEP = (function () {
       return list.length ? list[0].h : '';
     }).join('');
   }
-  function openNameReport(given, hj, label, title) {
+  function openNameReport(given, hj, label, title, surOv) {
     const kidMode = familyMode && family.kid && family.kid.set;
     const p = kidMode ? family.kid : state.birth;
     const g = kidMode ? (family.kid.gender === 'girl' ? 'female' : 'male') : state.gender;
-    const sur = surnameOf();
+    const surInfo = surOv || { kr: surnameOf(), hj: SURNAME_HANJA[surnameOf()] || defaultSurHj(surnameOf()) };
+    const sur = surInfo.kr;
     const birth = { y: p.y, m: p.m, d: p.d, h: p.h, mi: p.mi, lunar: !!p.lunar };
     const saju = sajuOfPerson({ y: birth.y, m: birth.m, d: birth.d, h: birth.h, mi: birth.mi, lunar: birth.lunar, gender: g });
-    const surHj = SURNAME_HANJA[sur] || '';
+    const surHj = surInfo.hj || SURNAME_HANJA[sur] || '';
     const givenHj = (hj || '').trim();
     let fullHj = surHj + (givenHj || defaultHanjaFor(given));
     if (givenHj && givenHj.length === sur.length + given.length) fullHj = givenHj;   // 전체 한자 이름이 들어온 경우
@@ -4150,7 +4384,8 @@ window.FORTUNE_DEEP = (function () {
     }
     setT('meName', dispName() + ' (나)');
     setT('meAvatar', nm ? (nm.length >= 2 ? nm.charAt(1) : nm.charAt(0)) : '나');
-    setT('surNameText', surnameText());
+    const bsInf = namingSurInfo();
+    setT('surNameText', bsInf.kr + (bsInf.hj ? '(' + bsInf.hj + ')' : ''));
     setT('duoMeName', dispName());
     setT('duoYouName', partnerName());
     setT('repTitle', fullNameOf('하람') + ' · 작명 리포트');
@@ -4264,7 +4499,7 @@ window.FORTUNE_DEEP = (function () {
           if (v) p.noHj = false;
           p.touched = true; p.auto = false;
           syncFamilyInputs();
-          if (familyMode) renderNames(CUR ? CUR.me : null);
+          renderNames(CUR ? CUR.me : null);
         }
       });
       famPicks[k].syncKr();
@@ -4275,7 +4510,7 @@ window.FORTUNE_DEEP = (function () {
         p.hj = p.noHj ? '' : (famPicks[k] ? famPicks[k].getValue() : '');
         p.touched = true; p.auto = false;
         syncFamilyInputs();
-        if (familyMode) renderNames(CUR ? CUR.me : null);
+        renderNames(CUR ? CUR.me : null);
       });
     });
 
@@ -4380,14 +4615,14 @@ window.FORTUNE_DEEP = (function () {
         const el = document.getElementById(m[f]);
         if (el) el.addEventListener('input', function () {
           readFamilyField(k, true);
-          if (familyMode) renderNames(CUR ? CUR.me : null);
+          renderNames(CUR ? CUR.me : null);
         });
       });
       [m.date, m.time].forEach(function (id) {
         const el = document.getElementById(id);
         if (el) el.addEventListener('change', function () {
           readFamilyField(k);
-          if (familyMode) renderNames(CUR ? CUR.me : null);
+          renderNames(CUR ? CUR.me : null);
         });
       });
       const cal = document.getElementById(m.cal);
@@ -4403,7 +4638,7 @@ window.FORTUNE_DEEP = (function () {
       const el = document.getElementById(id);
       if (el) el.addEventListener('change', function () {
         readFamilyField('kid');
-        if (familyMode) renderNames(CUR ? CUR.me : null);
+        renderNames(CUR ? CUR.me : null);
       });
     });
     ['famKidCal', 'famKidGender'].forEach(function (id) {
@@ -4414,12 +4649,67 @@ window.FORTUNE_DEEP = (function () {
           $$('button', box).forEach(function (x) { x.classList.remove('on'); });
           b.classList.add('on');
           readFamilyField('kid');
-          if (familyMode) renderNames(CUR ? CUR.me : null);
+          renderNames(CUR ? CUR.me : null);
         });
       });
     });
     const famBtn = document.getElementById('famApply');
     if (famBtn) famBtn.addEventListener('click', function (e) { e.preventDefault(); applyFamily(); });
+
+    /* 아기 성씨 칩 · 직접 입력 · 한부모 칸 비우기 */
+    (function bindBabySur() {
+      const chips = document.getElementById('babySurChips');
+      if (chips) chips.addEventListener('click', function (e) {
+        const b = e.target.closest('.bsur-chip');
+        if (!b) return;
+        const next = b.dataset.bsur;
+        if (next === 'custom' && !(babySur.kr || '').trim()) {
+          const inf = namingSurInfo();
+          babySur.kr = inf.kr; babySur.hj = inf.hj;
+        }
+        babySur.mode = next;
+        babySur.picked = true;
+        syncFamilyInputs();
+        refreshNamingNames();
+        pToast(next === 'dad' ? '아기 성씨를 아빠 성씨로 맞췄어요'
+          : next === 'mom' ? '아기 성씨를 엄마 성씨로 맞췄어요' : '아기 성씨를 한글로 넣어 주세요');
+      });
+      const krEl = document.getElementById('babySurKr');
+      if (krEl) krEl.addEventListener('input', function () {
+        const v = krEl.value.replace(/[^가-힣]/g, '').slice(0, 1);
+        if (krEl.value !== v) krEl.value = v;
+        babySur.kr = v; babySur.hj = ''; babySur.mode = 'custom'; babySur.picked = true;
+        fillBabySurHjSelect();
+        syncBabySurUI();
+        refreshNamingNames();
+      });
+      const hjEl = document.getElementById('babySurHj');
+      if (hjEl) hjEl.addEventListener('change', function () {
+        babySur.hj = hjEl.value;
+        syncBabySurUI();
+        refreshNamingNames();
+      });
+      ['dad', 'mom'].forEach(function (k) {
+        const btn = document.getElementById(k === 'dad' ? 'famDadSkip' : 'famMomSkip');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          const p = family[k];
+          p.skip = !p.skip;
+          if (p.skip) {
+            p.kr = ''; p.hj = ''; p.noHj = false; p.touched = true; p.auto = false;
+            const nb = document.getElementById(k === 'dad' ? 'famDadHjNone' : 'famMomHjNone');
+            if (nb) { nb.classList.remove('on'); nb.setAttribute('aria-pressed', 'false'); }
+          } else {
+            p.touched = false; p.auto = false;
+            syncFamilyFromMe();
+          }
+          syncFamilyInputs();
+          refreshNamingNames();
+          pToast(p.skip ? (k === 'dad' ? '아빠 칸을 비워 두었어요 · 엄마 성씨로 이어집니다' : '엄마 칸을 비워 두었어요 · 아빠 성씨로 이어집니다')
+            : '다시 넣을 수 있어요');
+        });
+      });
+    })();
 
     // 관계 유형 칩 → 궁합 재렌더 (기존 핸들러 이후 실행)
     $$('.chip[data-rel]').forEach(function (c) {
@@ -4587,8 +4877,8 @@ window.FORTUNE_DEEP = (function () {
         '<div class="fb-p">' + b.p + '</div></div>';
     }).join('');
     const tags = '<div class="fb-foot">' +
-      (t.stem ? tag('일간 ' + t.stem.k + '(' + t.stem.h + ') · ' + t.stem.el, 'em') : '') +
-      tag('보완 ' + r.bochan + '(' + S.EL_HANJA[r.bochan] + ')', 'em') +
+      (t.stem ? tag('내 중심 기질 ' + t.stem.k + '(' + t.stem.h + ') · ' + t.stem.el, 'em') : '') +
+      tag('보완 기운 ' + r.bochan + '(' + S.EL_HANJA[r.bochan] + ')', 'em') +
       tag(S.ELEM[r.bochan].name, '') + '</div>';
     card.innerHTML = head + summary + blocks + tags;
   }
@@ -4920,12 +5210,122 @@ window.FORTUNE_DEEP = (function () {
     kid: { label: '아이', date: 'famKidDate', time: 'famKidTime', cal: 'famKidCal', sum: 'famKidSum' }
   };
   const family = {
-    dad: { kr: '', hj: '', y: 1980, m: 6, d: 29, h: 17, mi: 25, lunar: false, touched: false },
-    mom: { kr: '', hj: '', y: 1985, m: 4, d: 12, h: 8, mi: 30, lunar: false, touched: false },
+    dad: { kr: '', hj: '', y: 1980, m: 6, d: 29, h: 17, mi: 25, lunar: false, touched: false, skip: false },
+    mom: { kr: '', hj: '', y: 1985, m: 4, d: 12, h: 8, mi: 30, lunar: false, touched: false, skip: false },
     kid: { gender: 'boy', y: 2026, m: 11, d: 30, h: 12, mi: 0, lunar: false, set: false }
   };
   let familyMode = false;
   let familyNeed = null;
+
+  /* ---------- 아기 성씨: 아빠 · 엄마 · 직접 입력 ---------- */
+  const babySur = { mode: 'dad', kr: '', hj: '', picked: false };
+  const CHO_LIST = ['ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄸ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅃ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅉ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+  const SOUND_CHO = {
+    'ㄱ': '목', 'ㄲ': '목', 'ㅋ': '목', 'ㄴ': '화', 'ㄷ': '화', 'ㄸ': '화', 'ㄹ': '화', 'ㅌ': '화',
+    'ㅇ': '토', 'ㅎ': '토', 'ㅅ': '금', 'ㅆ': '금', 'ㅈ': '금', 'ㅉ': '금', 'ㅊ': '금',
+    'ㅁ': '수', 'ㅂ': '수', 'ㅃ': '수', 'ㅍ': '수'
+  };
+  function soundElOf(ch) {
+    if (!ch) return null;
+    const c = ch.charCodeAt(0) - 0xAC00;
+    if (c < 0 || c > 11171) return null;
+    return SOUND_CHO[CHO_LIST[Math.floor(c / 588)]] || null;
+  }
+  function surHanjaOf(syl, ch) {
+    const list = hanjaChoices(syl);
+    for (let i = 0; i < list.length; i++) if (list[i].h === ch) return ch;
+    return '';
+  }
+  function defaultSurHj(syl) {
+    if (SURNAME_HANJA[syl]) return SURNAME_HANJA[syl];
+    const list = hanjaChoices(syl);
+    return list.length ? list[0].h : '';
+  }
+  function surFromPerson(p) {
+    if (!p || !p.kr || p.skip) return null;
+    const kr = p.kr.charAt(0);
+    const hj = (p.hj && surHanjaOf(kr, p.hj.charAt(0))) || SURNAME_HANJA[kr] || '';
+    return { kr: kr, hj: hj || defaultSurHj(kr), from: p.kr };
+  }
+  function namingSurInfo() {
+    let r = null, src = 'me';
+    if (babySur.mode === 'mom') { r = surFromPerson(family.mom); src = 'mom'; }
+    else if (babySur.mode === 'dad') { r = surFromPerson(family.dad); src = 'dad'; }
+    else {
+      const kr = (babySur.kr || '').trim().charAt(0);
+      if (kr) { r = { kr: kr, hj: babySur.hj || defaultSurHj(kr) }; src = 'custom'; }
+      else {
+        r = surFromPerson(family.mom);
+        if (r) src = 'mom';
+        else { r = surFromPerson(family.dad); if (r) src = 'dad'; }
+      }
+    }
+    if (!r) {
+      const s = myName() ? myName().charAt(0) : DEFAULT_SURNAME;
+      r = { kr: s, hj: SURNAME_HANJA[s] || defaultSurHj(s) };
+      src = 'me';
+    }
+    return { kr: r.kr, hj: r.hj || defaultSurHj(r.kr), mode: babySur.mode, src: src, from: r.from || '' };
+  }
+  /* 아빠·엄마 한쪽이 비어 있으면 있는 쪽 성씨로 자연스럽게 넘긴다 (사용자가 직접 고른 뒤에는 그 선택을 지킨다) */
+  function normalizeBabySur() {
+    if (!babySur.picked) {
+      if (surFromPerson(family.dad)) { babySur.mode = 'dad'; return; }
+      if (surFromPerson(family.mom)) { babySur.mode = 'mom'; return; }
+    }
+    if (babySur.mode === 'dad' && !surFromPerson(family.dad) && surFromPerson(family.mom)) babySur.mode = 'mom';
+    else if (babySur.mode === 'mom' && !surFromPerson(family.mom) && surFromPerson(family.dad)) babySur.mode = 'dad';
+  }
+  function fillBabySurHjSelect() {
+    const sel = document.getElementById('babySurHj');
+    if (!sel) return;
+    const syl = (babySur.kr || '').trim().charAt(0);
+    const list = syl ? hanjaChoices(syl) : [];
+    if (!list.length) {
+      sel.innerHTML = '<option value="">' + (syl ? '등록된 한자 없음' : '성씨 먼저 입력') + '</option>';
+      sel.value = '';
+      return;
+    }
+    const pre = SURNAME_HANJA[syl];
+    const ordered = list.slice().sort(function (a, b) {
+      if (a.h === pre) return -1;
+      if (b.h === pre) return 1;
+      return 0;
+    });
+    const want = babySur.hj || '';
+    const found = ordered.filter(function (o) { return o.h === want; })[0];
+    if (!found) { babySur.hj = ordered[0].h; }
+    sel.innerHTML = ordered.map(function (o) {
+      return '<option value="' + o.h + '"' + (o.h === babySur.hj ? ' selected' : '') + '>' + o.h + ' · ' + o.m + ' ' + syl + '</option>';
+    }).join('');
+    sel.value = babySur.hj;
+  }
+  function syncBabySurUI() {
+    const chips = document.getElementById('babySurChips');
+    if (chips) $$('.bsur-chip', chips).forEach(function (b) {
+      const on = b.dataset.bsur === babySur.mode;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    const custom = document.getElementById('babySurCustom');
+    if (custom) custom.classList.toggle('show', babySur.mode === 'custom');
+    const krEl = document.getElementById('babySurKr');
+    if (krEl && document.activeElement !== krEl && krEl.value !== (babySur.kr || '')) krEl.value = babySur.kr || '';
+    fillBabySurHjSelect();
+    const inf = namingSurInfo();
+    const cur = document.getElementById('babySurCur');
+    if (cur) {
+      let extra = '';
+      if (inf.src === 'dad') extra = inf.from ? '아빠 ' + inf.from : '아빠 성씨';
+      else if (inf.src === 'mom') extra = inf.from ? '엄마 ' + inf.from : '엄마 성씨';
+      else if (inf.src === 'custom') extra = '직접 입력';
+      else extra = '내 성씨';
+      cur.innerHTML = '지금 아기 성씨: <b>' + inf.kr + (inf.hj ? '(' + inf.hj + ')' : '') + '</b><i>' + extra + '</i>';
+    }
+    const sn = document.getElementById('surNameText');
+    if (sn) sn.textContent = inf.kr + (inf.hj ? '(' + inf.hj + ')' : '');
+  }
+  function refreshNamingNames() { renderNames(CUR ? CUR.me : null); }
 
   function pad2(n) { return String(n).padStart(2, '0'); }
   function dateVal(p) { return p.y + '-' + pad2(p.m) + '-' + pad2(p.d); }
@@ -4940,8 +5340,8 @@ window.FORTUNE_DEEP = (function () {
     const key = JSON.stringify([family.dad, family.mom, family.kid]);
     if (famCacheVal && key === famCacheKey) return famCacheVal;
     const out = [];
-    if (family.dad.kr) out.push({ key: 'dad', label: '아빠', r: sajuOfPerson(family.dad), weight: 1 });
-    if (family.mom.kr) out.push({ key: 'mom', label: '엄마', r: sajuOfPerson(family.mom), weight: 1 });
+    if (family.dad.kr && !family.dad.skip) out.push({ key: 'dad', label: '아빠', r: sajuOfPerson(family.dad), weight: 1 });
+    if (family.mom.kr && !family.mom.skip) out.push({ key: 'mom', label: '엄마', r: sajuOfPerson(family.mom), weight: 1 });
     if (family.kid.set) out.push({ key: 'kid', label: '아이', r: sajuOfPerson(family.kid), weight: 2 });
     famCacheKey = key; famCacheVal = out;
     return out;
@@ -4976,6 +5376,7 @@ window.FORTUNE_DEEP = (function () {
     const b = state.birth;
     const k = state.gender === 'female' ? 'mom' : 'dad';
     const p = family[k];
+    if (p.skip) return;
     // 성별을 바꾸면 반대쪽에 자동으로 들어갔던 '나' 정보는 비운다
     const other = family[k === 'dad' ? 'mom' : 'dad'];
     if (!other.touched && other.auto) { other.kr = ''; other.hj = ''; other.noHj = false; other.auto = false; }
@@ -5000,7 +5401,7 @@ window.FORTUNE_DEEP = (function () {
       const pick = famPicks[k];
       if (pick) {
         const nameChanged = pick.setKr(p.kr || '');
-        pick.setDisabled(!!p.noHj);
+        pick.setDisabled(!!p.noHj || !!p.skip);
         if (!p.noHj) {
           // 이름이 바뀌었으면 예전 한자를 끌어오지 않고 비터 새로 고르게 한다
           if (!nameChanged && (p.hj || '') !== pick.lastPushed) pick.setValue(p.hj || '');
@@ -5009,14 +5410,22 @@ window.FORTUNE_DEEP = (function () {
         }
       }
       const noBtn = document.getElementById(m.hj + 'None');
-      if (noBtn) { noBtn.classList.toggle('on', !!p.noHj); noBtn.setAttribute('aria-pressed', p.noHj ? 'true' : 'false'); }
+      if (noBtn) { noBtn.classList.toggle('on', !!p.noHj); noBtn.setAttribute('aria-pressed', p.noHj ? 'true' : 'false'); noBtn.disabled = !!p.skip; }
+      const blk = document.getElementById(k === 'dad' ? 'famDadBlock' : 'famMomBlock');
+      if (blk) blk.classList.toggle('skip', !!p.skip);
+      const skipBtn = document.getElementById(k === 'dad' ? 'famDadSkip' : 'famMomSkip');
+      if (skipBtn) { skipBtn.classList.toggle('on', !!p.skip); skipBtn.setAttribute('aria-pressed', p.skip ? 'true' : 'false'); }
+      if (kr) kr.disabled = !!p.skip;
+      if (d) d.disabled = !!p.skip;
+      if (t) t.disabled = !!p.skip;
       if (d && d.value !== dateVal(p)) d.value = dateVal(p);
       if (t && t.value !== timeVal(p)) t.value = timeVal(p);
       const cal = document.getElementById(m.cal);
       if (cal) $$('button', cal).forEach(function (b) { b.classList.toggle('on', (b.dataset.famcal === 'lunar') === !!p.lunar); });
       const sum = document.getElementById(m.sum);
       const hjTxt = (p.hj && p.hj.length === (p.kr || '').length) ? ' ' + p.hj : '';
-      if (sum) sum.textContent = p.kr ? (p.kr + hjTxt + ' · ' + p.y + '.' + pad2(p.m) + '.' + pad2(p.d) + ' ' + timeVal(p) + (p.lunar ? ' 음력' : '')) : '정보 없음';
+      if (sum) sum.textContent = p.skip ? '비워 둠 · 이 칸 제외'
+        : (p.kr ? (p.kr + hjTxt + ' · ' + p.y + '.' + pad2(p.m) + '.' + pad2(p.d) + ' ' + timeVal(p) + (p.lunar ? ' 음력' : '')) : '정보 없음');
     });
     const kd = family.kid, km = FAM_META.kid;
     const d = document.getElementById(km.date), t = document.getElementById(km.time);
@@ -5030,6 +5439,8 @@ window.FORTUNE_DEEP = (function () {
     if (sum) sum.textContent = kd.set
       ? (kd.gender === 'girl' ? '여아' : '남아') + ' · ' + kd.y + '.' + pad2(kd.m) + '.' + pad2(kd.d) + ' ' + timeVal(kd) + (kd.lunar ? ' 음력' : '')
       : '생년월일을 넣어 주세요';
+    normalizeBabySur();
+    syncBabySurUI();
   }
 
   function readFamilyField(key, markTouched) {
@@ -5064,16 +5475,22 @@ window.FORTUNE_DEEP = (function () {
     const kd = family.kid;
     if (!kd.set || !kd.y || !kd.m || !kd.d) { pToast('아이 생년월일을 먼저 넣어 주세요'); return; }
     if (kd.y < 1930 || kd.y > 2040) { pToast('1930~2040년 사이로 넣어 주세요'); return; }
+    normalizeBabySur();
     const fn = familyNeeds();
     familyMode = true;
     familyNeed = fn.el;
     renderNames(CUR ? CUR.me : null);
     const bits = S.EL.map(function (e) { return e + ' ' + fn.totals[e]; }).join(' · ');
+    const parents = fn.members.filter(function (m) { return m.key !== 'kid'; });
     const names = fn.members.map(function (m) { return m.label; }).join('·');
+    const surInf = namingSurInfo();
     const fr = document.getElementById('famResult');
     if (fr) fr.textContent = names + ' ' + fn.members.length + '명 사주를 합산했을 때 가장 얇은 기운은 ' +
-      fn.el + '(' + S.EL_HANJA[fn.el] + ')입니다 (' + bits + '). 이 기운을 채우는 이름을 위로 올렸어요.';
-    pToast('가족 기운으로 이름을 다시 골랐어요');
+      fn.el + '(' + S.EL_HANJA[fn.el] + ')입니다 (' + bits + '). 이 기운을 채우는 이름을 위로 올렸어요. ' +
+      '아기 성씨는 ' + surInf.kr + (surInf.hj ? '(' + surInf.hj + ')' : '') + '로 계산했습니다' +
+      (parents.length === 1 ? ' · 한부모라 계신 분 한 분과 아이 사주만 반영했습니다' : '') + '.';
+    pToast(parents.length === 0 ? '아이 사주만으로 이름을 골랐어요'
+      : (parents.length === 1 ? '한부모 사주로 이름을 골랐어요' : '가족 기운으로 이름을 다시 골랐어요'));
   }
 
   const nameFilters = {
@@ -5088,16 +5505,28 @@ window.FORTUNE_DEEP = (function () {
 
   function candidateList(r) {
     const bo = needElement();
+    const surKr = namingSurInfo().kr;
+    const surEl = soundElOf(surKr.charAt(0));
     return NAME_POOL.map(function (c) {
       const syl = c.n.length - 1;                 // 성 제외
-      const score = Math.min(99, Math.round(c.score * 0.86) + (c.el === bo ? 20 : 0) + (nameReaction[c.n] === 'like' ? 5 : nameReaction[c.n] === 'nope' ? -8 : 0));
-      return Object.assign({}, c, { syl: syl, adj: score, boost: c.el === bo, given: c.n.slice(1) });
+      // 성씨 첫소리 → 이름 첫소리 → 이름 끝소리 발음오행 상생·비화·상극
+      const chain = [surEl].concat(Array.prototype.slice.call(c.n.slice(1)).map(soundElOf)).filter(Boolean);
+      let saeng = 0, geuk = 0, same = 0;
+      for (let i = 0; i < chain.length - 1; i++) {
+        const a = chain[i], b = chain[i + 1];
+        if (a === b) same++;
+        else if (EL_NEXT[a] === b || EL_NEXT[b] === a) saeng++;
+        else geuk++;
+      }
+      const sAdj = geuk ? (-9 * geuk) : (saeng ? 6 : 2);
+      const score = Math.min(99, Math.round(c.score * 0.86) + (c.el === bo ? 20 : 0) + sAdj + (nameReaction[c.n] === 'like' ? 5 : nameReaction[c.n] === 'nope' ? -8 : 0));
+      return Object.assign({}, c, { syl: syl, adj: score, boost: c.el === bo, given: c.n.slice(1), chain: chain, sAdj: sAdj });
     });
   }
 
   function parseKinNames(v) {
     return String(v || '').split(/[,、\s]+/).map(function (t) { return t.trim(); }).filter(Boolean).map(function (t) {
-      return (t.length > 1 && t.charAt(0) === surnameOf()) ? t.slice(1) : t;
+      return (t.length > 1 && t.charAt(0) === namingSurInfo().kr) ? t.slice(1) : t;
     });
   }
 
@@ -5127,7 +5556,8 @@ window.FORTUNE_DEEP = (function () {
     const rows = filterNames(r);
     const bo = needElement();
     const famCtx = familyMembers();
-    const surHj = SURNAME_HANJA[surnameOf()] || '';
+    const surInf = namingSurInfo();
+    const surHj = surInf.hj || '';
     const et = document.getElementById('elemTag');
     if (et) et.textContent = (familyMode ? '가족 ' : '현재 ') + bo + '(' + S.EL_HANJA[bo] + ')';
     const kinEl = document.getElementById('kinLabel');
@@ -5146,7 +5576,7 @@ window.FORTUNE_DEEP = (function () {
       const pickIdx = Math.max(0, Math.min(nameHanjaChoice[c.n] || 0, combos.length - 1));
       const combo = combos[pickIdx] || { hj: c.hj || '', mean: c.hjMean || '' };
       return '<div class="name-card" data-name="' + c.n + '">' +
-        '<div style="flex:1;min-width:0"><div class="nm">' + fullNameOf(c.given) +
+        '<div style="flex:1;min-width:0"><div class="nm">' + surInf.kr + c.given +
         (c.boost ? ' <span style="font-size:11.5px;color:#6EE7B7;font-weight:700">+' + bo + '</span>' : '') + '</div>' +
         '<div class="nm-hjpick"><span class="nm-hjfix">(' + surHj + '</span>' +
         (combos.length > 1
@@ -5157,7 +5587,7 @@ window.FORTUNE_DEEP = (function () {
           : '<span class="nm-hjfix">' + (c.hj || '') + '</span>') +
         '<span class="nm-hjfix">)</span></div>' +
         '<div class="nm-hjmean">' + (combo.mean ? combo.mean + ' — ' : '') + c.mean + '</div>' +
-        '<div class="mean">발음오행 ' + c.el + ' · 사주 적합 ' + c.adj + '</div>' +
+        '<div class="mean">발음오행 ' + (c.chain || []).join('→') + ' · 사주 적합 ' + c.adj + '</div>' +
         '<div class="name-basis">' + familyBasis(c, famCtx) + '</div>' +
         '<button type="button" class="np-open" data-name="' + c.n + '">상세 풀이 보기' +
         '<svg width="10" height="10" viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>' +
@@ -5270,7 +5700,7 @@ window.FORTUNE_DEEP = (function () {
     const idx = Math.max(0, Math.min(nameHanjaChoice[entry.n] || 0, combos.length - 1));
     const combo = combos[idx] || { hj: entry.hj };
     openNameReport(entry.given, combo.hj,
-      '작명 추천 · ' + entry.mean + (familyMode && family.kid && family.kid.set ? ' · 가족 사주 기준' : ' · 내 사주 기준'), '이름 풀이');
+      '작명 추천 · ' + entry.mean + (familyMode && family.kid && family.kid.set ? ' · 가족 사주 기준' : ' · 내 사주 기준'), '이름 풀이', namingSurInfo());
   }
   (function bindReportOpen() {
     const list = document.getElementById('nameList');
@@ -5387,17 +5817,18 @@ window.FORTUNE_DEEP = (function () {
     const top = cands[0] || { n: '서하람', given: '하람', el: '목', adj: 92 };
     const given = top.given || String(top.n).slice(1);
     const score = top.adj || 92;
+    const surInf = namingSurInfo();
     const boName = bi ? bi.name : '';
     const boCnt = r ? r.counts[bo] : 0;
     const letter = { 목: '하늘이 내린 나무처럼', 화: '해가 뜨듯 환하게', 토: '큰 산처럼 든든하게', 금: '벼려 낸 쇠처럼 단단하게', 수: '큰 물처럼 넓게' }[bo] || '깊이 뿌리내리라고';
     return `
       <button class="close" data-close aria-label="닫기"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
       <div class="kicker" style="letter-spacing:.16em;color:#FCD34D">Premium Report · 미리보기 1장</div>
-      <h4 style="margin-top:8px">${fullNameOf(given)} · 작명 리포트</h4>
+      <h4 style="margin-top:8px">${surInf.kr + given} · 작명 리포트</h4>
       <p style="margin:6px 0 14px;font-size:14px;color:#8DA0B8">사주 적합 ${score}점 · 발음오행 ${top.el} · ${needLabel} ${elTag} 보강</p>
       <div class="rep-line"><span>사주 적합도</span><b>${score} / 100 (${score >= 90 ? '매우 좋음' : score >= 82 ? '좋음' : '무난함'})</b></div>
-      <div class="rep-line"><span>${needLabel} ${elTag} 보완</span><b>${given}${top.hj ? ' (' + surHjOf() + top.hj + ')' : ''} · ${top.el} 계열</b></div>
-      <div class="rep-line"><span>발음오행</span><b>${surnameOf()} → ${given}(${top.el})</b></div>
+      <div class="rep-line"><span>${needLabel} ${elTag} 보완</span><b>${given}${top.hj ? ' (' + surInf.hj + top.hj + ')' : ''} · ${top.el} 계열</b></div>
+      <div class="rep-line"><span>발음오행</span><b>${surInf.kr} → ${given}(${top.el})</b></div>
       <div class="rep-line"><span>보완 수호신</span><b>${boName} · ${bo} ${boCnt}개</b></div>
       <div style="margin-top:16px;padding:14px;border-radius:14px;background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.2)">
         <div style="font-size:13px;letter-spacing:.14em;color:#FCD34D;font-weight:800">조부모님께 드리는 한 장</div>
