@@ -546,6 +546,70 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
   background:linear-gradient(135deg,#2A2114,#181A22 62%,#121A29)}
 .premium .lockline{font-size:14px;color:#EFDCB6;line-height:1.7;filter:blur(3.2px);opacity:.75;user-select:none}
 .premium .cta{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:14px;font-weight:800;color:#FDE68A}
+/* ============ 작명 모드 · 성인 개명 · 프리미엄 시안 ============ */
+.nmode{display:flex;gap:5px;background:#0A1120;border:1px solid var(--line);border-radius:14px;padding:4px;margin-top:14px}
+.nmode button{flex:1 1 0;min-width:0;min-height:46px;display:flex;align-items:center;justify-content:center;gap:6px;
+  background:none;border:0;border-radius:11px;color:#8DA0B8;font-family:inherit;font-size:15px;font-weight:800;
+  letter-spacing:-.02em;cursor:pointer;transition:.2s}
+.nmode button.on{background:linear-gradient(135deg,#34D399,#10B981);color:#04231A;box-shadow:0 10px 22px -14px rgba(16,185,129,.9)}
+.nmode button .em{font-size:16px;line-height:1}
+#adCompare,#adultCard{display:none}
+#screen-naming.adult #adCompare,#screen-naming.adult #adultCard{display:block}
+#screen-naming.adult .invite,#screen-naming.adult .people,#screen-naming.adult #familyCard{display:none}
+#adultCard .ad-cur{font-family:var(--serif);font-size:22px;letter-spacing:-.02em;line-height:1.35;margin-top:8px}
+#adultCard .ad-cur .em{color:#6EE7B7;font-family:var(--sans);font-size:14.5px;font-weight:800}
+.ad-cmp{margin-top:10px;padding:11px 12px;border-radius:13px;background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.22)}
+.ad-cmp b{color:#A7F3D0;font-weight:800}
+.ad-cmp p{margin:0;font-size:14.5px;line-height:1.62;color:#A9BACD}
+.ad-cmp p+p{margin-top:6px}
+.ad-note{margin:9px 2px 0;font-size:13px;line-height:1.6;color:#64748B}
+.name-card.lockcard{cursor:pointer;border-color:rgba(245,158,11,.34);background:linear-gradient(180deg,#1E2537,#161C2A)}
+.name-card.lockcard .nm{color:#B7C3D6}
+.name-card.lockcard .blur{filter:blur(3.6px);opacity:.72;user-select:none;pointer-events:none}
+.locktag{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px;margin-top:8px;padding:5px 9px;border-radius:8px;
+  background:rgba(245,158,11,.13);border:1px solid rgba(245,158,11,.34);color:#FDE68A;font-size:13px;font-weight:800;letter-spacing:-.01em}
+.locktag i{font-style:normal;font-weight:600;color:#C8A96A;font-size:12px}
+.freebadge{display:inline-flex;align-items:center;gap:4px;padding:2.5px 7px;border-radius:999px;background:rgba(16,185,129,.16);
+  border:1px solid rgba(16,185,129,.4);color:#A7F3D0;font-size:13px;font-weight:800;vertical-align:middle;margin-left:5px}
+.listhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 9px}
+.listhead .t{font-size:14.5px;font-weight:800;color:#EAF0F9}
+.listhead .s{font-size:13px;color:#64748B}
+.unlockall{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:6px;padding:14px 12px;
+  border-radius:14px;border:1px dashed rgba(245,158,11,.42);background:rgba(245,158,11,.08);color:#FDE68A;
+  font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;line-height:1.4;text-align:center}
+.unlockall i{font-style:normal;font-weight:600;color:#C8A96A;font-size:12.5px}
+.np-lock{width:36px;height:36px;border-radius:11px;border:1px solid rgba(245,158,11,.34);background:rgba(245,158,11,.1);
+  display:grid;place-items:center;color:#FCD34D}
+/* 인앱결제 기획 시안 모달 */
+.paywrap{position:absolute;inset:0;z-index:120;display:none}
+.paywrap.open{display:block}
+.paywrap .scrim{position:absolute;inset:0;background:rgba(3,6,12,.74);backdrop-filter:blur(6px);animation:fadeIn .24s ease both}
+.paysheet{position:absolute;left:0;right:0;bottom:0;max-height:92%;overflow-y:auto;border-radius:26px 26px 0 0;
+  background:linear-gradient(180deg,#1B2336,#101725 55%,#0B1220);border-top:1px solid rgba(255,255,255,.14);
+  padding:8px 18px 24px;animation:up .34s cubic-bezier(.2,.85,.25,1) both;scrollbar-width:none}
+.paysheet::-webkit-scrollbar{display:none}
+.pay-head{display:flex;align-items:center;gap:8px}
+.pay-flag{font-size:11.5px;font-weight:900;letter-spacing:.1em;color:#04231A;background:#FCD34D;border-radius:6px;padding:4px 8px}
+.pay-x{margin-left:auto;width:34px;height:34px;border-radius:11px;border:1px solid var(--line);background:#172032;
+  color:#9FB0C4;font-size:15px;line-height:1;display:grid;place-items:center;cursor:pointer}
+.pay-title{margin:13px 0 0;font-family:var(--serif);font-size:24px;letter-spacing:-.02em}
+.pay-price{display:flex;align-items:baseline;gap:7px;margin-top:7px;flex-wrap:wrap}
+.pay-price b{font-size:26px;font-family:var(--serif);color:#FDE68A}
+.pay-price span{font-size:13px;color:#8DA0B8}
+.pay-items{margin:15px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:11px}
+.pay-items li{display:flex;gap:10px;font-size:14.5px;line-height:1.58;color:#CFDAE8}
+.pay-items li .ck{flex:0 0 19px;width:19px;height:19px;border-radius:6px;background:rgba(16,185,129,.18);
+  border:1px solid rgba(16,185,129,.4);display:grid;place-items:center;margin-top:2px;color:#6EE7B7;font-size:12px;font-weight:900}
+.pay-items li b{color:#fff;font-weight:800;display:block}
+.pay-items li span.d{display:block;margin-top:2px;font-size:13.5px;color:#93A6BC}
+.pay-note{margin:14px 0 0;padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.04);
+  border:1px solid var(--line);font-size:13px;line-height:1.65;color:#93A6BC}
+.pay-cta{margin-top:15px;width:100%;min-height:54px;border-radius:15px;border:0;
+  background:linear-gradient(135deg,#34D399,#10B981);color:#03241A;font-family:inherit;font-size:16px;font-weight:900;
+  letter-spacing:-.01em;cursor:pointer;box-shadow:0 14px 30px -16px rgba(16,185,129,.9)}
+.pay-buy{margin:11px auto 0;display:block;background:none;border:0;color:#8DA0B8;font-family:inherit;
+  font-size:13.5px;font-weight:700;text-decoration:underline;cursor:pointer}
+.pay-sub{margin:10px 0 0;text-align:center;font-size:12.5px;color:#5E7189;line-height:1.55}
 /* ============ sheet / modal ============ */
 .sheet-wrap{position:absolute;inset:0;z-index:80;display:none}
 .sheet-wrap.open{display:block}
@@ -863,6 +927,63 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
   .best-why{margin:8px 0 0;font-size:13.5px;line-height:1.68;color:#A9BACD;word-break:keep-all}
   .best-btn{margin-top:10px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.32);
     color:#8FE3C0;font-size:12.5px;font-weight:750;padding:8px 12px;border-radius:10px;cursor:pointer;font-family:inherit}
+
+/* ============================================================
+   가독성 상향 (2026-12-01) — 본문·라벨 한 단계 확대
+   ============================================================ */
+.screen p{font-size:15.5px;line-height:1.7}
+.screen .chem-p,.screen .saju-p,.screen .rep-txt,#guardDesc,#bochanWhy{font-size:16px;line-height:1.72}
+p.bo-why,p.best-why,p.vsub,p.p-hint,.sos-s,.yin-t,.fb-sum,.change p,.rx .d,.chem-fix,.boch-why{font-size:15.5px;line-height:1.68}
+p.footnote{font-size:14px;line-height:1.65}
+.ad-note,.fam-result,.bsur-cur,.hj-hint,.hj-count{font-size:13.5px;line-height:1.62}
+p.hj-hint,p.hj-count{font-size:13.5px;line-height:1.6}
+p.fam-note{font-size:14.5px;line-height:1.66}
+.screen p[style]{font-size:15.5px !important;line-height:1.7 !important}
+.name-basis{font-size:15px;line-height:1.58}
+.nm-hjmean{font-size:15px;line-height:1.5}
+.name-card .mean{font-size:15.5px}
+.fex-l,.fam-sum{font-size:13px}
+.fam-skip{font-size:13px;line-height:1.35}
+.kicker{font-size:13px;letter-spacing:.12em}
+.tag,.tag.em,.tag.gold{font-size:13.5px}
+#nameModeTag{max-width:46%;white-space:normal;text-align:center;line-height:1.35}
+.fchip{font-size:14px}
+.np-open{font-size:13.5px}
+.np-link{font-size:14px}
+.best-rank{font-size:13px}
+.best-btn{font-size:13.5px}
+.best-rank,.best-guard{font-size:13.5px}
+.dim{font-size:13.5px;line-height:1.6}
+.guard-sub{font-size:14.5px}
+.chem-score{font-size:14px}
+.vbadge,.scorebadge{font-size:13px}
+.bo-badge,.boch-note,.bo-energy,.push-note,.gauge-num,.url,.copy{font-size:13px}
+.si-k,.si-edit{font-size:12.5px}
+.si-name{font-size:13.5px}
+.pillar .pl,.pillar .rd,.pillar .el{font-size:13px}
+.dist .nm{font-size:14px}
+.learn .top{font-size:14px}
+.step p,.vcheck,.read p{font-size:15px;line-height:1.65}
+.fb-t{font-size:14px}
+.fb-n{font-size:12px}
+/* 상세 이름 풀이 리포트 */
+.np-sub{font-size:13px}
+.np-meta{font-size:13.5px}
+.np-mean{font-size:16px}
+.np-dim,.np-sep{font-size:13.5px}
+.np-birth{font-size:15.5px;line-height:1.68}
+.np-k{font-size:16px;line-height:1.55}
+.np-p{font-size:16px;line-height:1.75}
+.np-su-t{font-size:17px}
+.np-su-k{font-size:14px;line-height:1.55}
+.np-foot{font-size:13px;line-height:1.7}
+.np-gzh{font-size:13px}
+.rep-line{font-size:15px}
+.rep-line b{font-size:15px}
+/* 인라인으로 박혀 있는 작은 라벨(11~13.5px)은 14px까지 */
+.screen [style*="font-size:11px"],.screen [style*="font-size:11.5px"],
+.screen [style*="font-size:12px"],.screen [style*="font-size:12.5px"],
+.screen [style*="font-size:13px"],.screen [style*="font-size:13.5px"]{font-size:14px !important}
 </style>
 </head>
 <body class="onboarding">
@@ -1615,8 +1736,48 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
                 <div class="kicker">Naming</div>
                 <h1 class="h2" style="margin-top:9px;font-size:28px">작명 <span style="font-family:var(--sans);font-size:16px;font-weight:600;color:#8DA0B8;letter-spacing:-.01em">(나를 지키는 이름)</span></h1>
               </div>
-              <span class="tag em" style="font-size:13px">부부 공동 작명방</span>
+              <span class="tag em" id="nameModeTag">부부 공동 작명방</span>
             </div>
+          </div>
+
+          <!-- 작명 / 개명 모드 전환 -->
+          <div class="nmode" id="nameModeSeg" role="group" aria-label="작명 모드 선택">
+            <button type="button" class="on" data-nmode="baby" aria-pressed="true"><span class="em">👶</span>신생아 작명</button>
+            <button type="button" data-nmode="adult" aria-pressed="false"><span class="em">✨</span>성인 개명</button>
+          </div>
+
+          <!-- 성인 개명: 현재 이름 진단 -->
+          <div class="card" id="adCompare" style="margin-top:14px;padding:16px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <span class="kicker" style="letter-spacing:.14em;color:#FCD34D">Current Name</span>
+              <span style="font-size:13px;color:#64748B">개명 전 진단</span>
+            </div>
+            <div class="ad-cur" id="adCurName">현재 이름 '서제이'</div>
+            <div class="ad-cmp" id="adCmpBody"><p>내 사주와 현재 이름을 견주고 있어요.</p></div>
+            <p class="ad-note">추천 이름마다 <b style="color:#A7F3D0">현재 이름 대비</b> 무엇이 좋아지는지 함께 적었습니다.</p>
+          </div>
+
+          <!-- 성인 개명: 개명 대상자(본인) 사주 -->
+          <div class="card" id="adultCard" style="margin-top:12px;padding:16px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <span class="kicker" style="letter-spacing:.14em;color:#6EE7B7">Adult Saju</span>
+              <span style="font-size:13px;color:#64748B">온보딩 정보 자동 연동</span>
+            </div>
+            <h3 style="margin:8px 0 0;font-family:var(--serif);font-size:20px;letter-spacing:-.02em">개명 대상자(본인) 사주</h3>
+            <p style="margin:7px 0 0;font-size:14.5px;line-height:1.62;color:#8DA0B8">내 사주 정보를 그대로 불러왔어요. 이름·생년월일시를 고치면 추천과 비교가 바로 바뀝니다.</p>
+
+            <div class="fam-row2" style="grid-template-columns:1fr">
+              <label class="fam-field"><span>현재 이름 (한글)</span><input id="adName" type="text" placeholder="서제이" maxlength="12" autocomplete="off" spellcheck="false"></label>
+            </div>
+            <div class="fam-row2" style="grid-template-columns:1fr">
+              <label class="fam-field"><span>한문 이름 (선택)</span><input id="adHanja" type="text" placeholder="예: 徐濟伊" maxlength="4" autocomplete="off" spellcheck="false"></label>
+            </div>
+            <div class="fam-row2">
+              <label class="fam-field"><span>생년월일</span><input id="adDate" type="date" aria-label="본인 생년월일"></label>
+              <label class="fam-field"><span>태어난 시간</span><input id="adTime" type="time" aria-label="본인 태어난 시간"></label>
+            </div>
+            <div class="fam-seg" id="adCal"><button type="button" data-adcal="solar">양력</button><button type="button" data-adcal="lunar">음력</button></div>
+            <div class="fam-seg" id="adGender"><button type="button" data-adgender="male">남성</button><button type="button" data-adgender="female">여성</button></div>
           </div>
 
           <div class="invite" style="margin-top:16px">
@@ -1741,7 +1902,7 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
               <input class="fex" id="kinInput" type="text" value="지후, 예린, 준, 현우" placeholder="예: 도윤, 서연 (쉼표로 구분)" autocomplete="off" spellcheck="false" aria-label="친인척 이름">
             </div>
             <div style="margin-top:11px;display:flex;align-items:center;gap:8px">
-              <span style="font-size:13px;color:#8DA0B8">아기 성씨</span>
+              <span style="font-size:13px;color:#8DA0B8" id="surLabel">아기 성씨</span>
               <span style="font-size:15px;font-weight:800;color:#EAF0F9" id="surNameText">서(徐)</span>
               <span style="margin-left:auto;font-size:13px;color:#64748B" id="candCount">후보 0명</span>
             </div>
@@ -1782,7 +1943,7 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
               <span style="font-size:12.5px;font-weight:800;letter-spacing:.16em;color:#FCD34D">PREMIUM REPORT</span>
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="10" rx="2.5" stroke="#FCD34D" stroke-width="1.8"/><path d="M8.5 10V7.5a3.5 3.5 0 017 0V10" stroke="#FCD34D" stroke-width="1.8"/></svg>
             </div>
-            <div style="font-size:16px;font-weight:800;margin-top:8px">작명 리포트 + 조부모님 설득 1장</div>
+            <div style="font-size:16px;font-weight:800;margin-top:8px" id="premTitle">작명 리포트 + 조부모님 설득 1장</div>
             <p class="lockline" id="premLine" style="margin:8px 0 0">사주 적합도 92점 · 소리와 뜻, 획수까지 한 장으로 정리해 할머니께 그대로 보여 드릴 수 있는 편지 형식의 리포트입니다.</p>
             <button class="cta" id="reportBtn" style="background:none;border:0;font-family:inherit;cursor:pointer;padding:0">
               미리보기 1장 열기
@@ -1832,6 +1993,31 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
           <span class="nprep-title">나의 이름 풀이</span>
         </div>
         <div class="nprep-scroll" id="npScroll"><div id="npBody"></div></div>
+      </div>
+
+      <!-- 프리미엄 작명 리포트 · 인앱결제 기획 시안 -->
+      <div class="paywrap" id="payWrap" role="dialog" aria-modal="true" aria-label="프리미엄 작명 리포트 기획 시안">
+        <div class="scrim" data-payclose></div>
+        <div class="paysheet">
+          <div class="grab"></div>
+          <div class="pay-head">
+            <span class="pay-flag">인앱결제 기획 시안</span>
+            <span style="font-size:12.5px;color:#8DA0B8">실제 결제 없음</span>
+            <button type="button" class="pay-x" data-payclose aria-label="닫기">✕</button>
+          </div>
+          <h4 class="pay-title">프리미엄 작명 리포트</h4>
+          <div class="pay-price"><b>3,900원</b><span>1회 결제 · 평생 소장 (기획 시안)</span></div>
+          <ul class="pay-items">
+            <li><span class="ck">✓</span><span><b>81수리 · 자원오행 정밀 풀이</b><span class="d">원격·형격·이격·정격 4격과 글자별 자원오행, 부족한 기운을 채우는 정도까지</span></span></li>
+            <li><span class="ck">✓</span><span><b>맞춤 한자 10선</b><span class="d">뜻·획수·자원오행이 맞는 인명용 한자 조합을 이름마다 10가지</span></span></li>
+            <li><span class="ck">✓</span><span><b>개명 신청 절차 안내</b><span class="d">법원 개명 허가 신청서 작성, 가족관계등록부 정정, 필요 서류까지 순서대로</span></span></li>
+            <li><span class="ck">✓</span><span><b>평생 소장 리포트</b><span class="d">PDF로 저장해 가족과 함께 보고, 개명 후에도 다시 열람</span></span></li>
+          </ul>
+          <p class="pay-note">작명·개명만 유료로 두는 구조입니다. 사주·궁합·수호신은 지금처럼 무료로 쓰고, 결제는 앱 출시 후 앱스토어·플레이스토어 인앱결제로 연결됩니다. 이 화면은 이수호 님께 전달할 기획 시안이며 실제 결제는 일어나지 않습니다.</p>
+          <button type="button" class="pay-cta" id="payFree">체험용 무료로 열어보기</button>
+          <button type="button" class="pay-buy" id="payBuy">3,900원으로 결제하기 (시안)</button>
+          <p class="pay-sub">체험용으로 열면 이번 실행에서만 잠금이 풀려 추천 이름 전체와 상세 풀이를 볼 수 있어요.</p>
+        </div>
       </div>
 
       <div class="toast" id="toast">복사했어요</div>
@@ -2299,7 +2485,10 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
   window.SUHOSHIN_OPEN_SHEET = openSheet;
   $('#sosBtn').addEventListener('click',()=>openSheet('sos'));
   $('#shareBtn').addEventListener('click',()=>openSheet('share'));
-  $('#reportBtn').addEventListener('click',()=>openSheet('report'));
+  $('#reportBtn').addEventListener('click',()=>{
+    if (window.SUHOSHIN_NAMING_IS_ADULT && window.SUHOSHIN_NAMING_IS_ADULT() && window.SUHOSHIN_OPEN_PAY) { window.SUHOSHIN_OPEN_PAY(); return; }
+    openSheet('report');
+  });
   $('#rankBtn').addEventListener('click',()=>openSheet('rank'));
   document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeSheet(); });
 
@@ -5600,6 +5789,10 @@ window.FORTUNE_DEEP = (function () {
   }
   function namingSurInfo() {
     let r = null, src = 'me';
+    if (namingMode === 'adult') {
+      const me = adultSelf();
+      return { kr: me.kr, hj: me.hj, mode: 'self', src: 'me', from: '' };
+    }
     if (babySur.mode === 'mom') { r = surFromPerson(family.mom); src = 'mom'; }
     else if (babySur.mode === 'dad') { r = surFromPerson(family.dad); src = 'dad'; }
     else {
@@ -5901,6 +6094,265 @@ window.FORTUNE_DEEP = (function () {
     }).sort((x, y) => y.adj - x.adj || y.score - x.score);
   }
 
+  /* ============================================================
+     작명 모드 (신생아 작명 ↔ 성인 개명) + 프리미엄 작명 리포트 시안
+     ============================================================ */
+  let namingMode = 'baby';
+  let namePremium = false;
+
+  const SURI_GOOD = { 1:'태초운',3:'명예운',5:'성공운',6:'덕후운',7:'독립운',8:'근면운',11:'신성운',13:'지모운',15:'복수운',16:'덕망운',17:'건창운',18:'발전운',21:'두목운',23:'왕성운',24:'입신운',25:'건실운',29:'성공운',31:'융창운',32:'요행운',33:'승천운',35:'평화운',37:'인덕운',39:'장성운',41:'대공운',45:'순풍운',47:'점진운',48:'유덕운',52:'능직운',57:'노력운',61:'영화운',63:'순성운',65:'휘양운',67:'통달운',68:'명지운',81:'환원운' };
+  const SURI_MID = { 27:1,30:1,38:1,42:1,43:1,51:1,53:1,55:1,58:1,71:1,73:1,75:1,77:1,78:1 };
+
+  function suriInfo(n) {
+    if (!n) return null;
+    if (SURI_GOOD[n]) return { n: n, grade: '길', label: SURI_GOOD[n] };
+    if (SURI_MID[n]) return { n: n, grade: '중길', label: '중길' };
+    return { n: n, grade: '흉', label: '흉수' };
+  }
+  function strokeOfHanja(syl, ch) {
+    if (!ch) return 0;
+    const list = hanjaChoices(syl);
+    for (let i = 0; i < list.length; i++) if (list[i].h === ch) return Number(list[i].s) || 0;
+    return 0;
+  }
+  /* 주어진 한자(없으면 그 음절의 대표 한자)로 획수 합계 */
+  function hanjaStrokes(given, hjStr) {
+    const syls = Array.prototype.slice.call(given || '');
+    const hj = Array.prototype.slice.call(String(hjStr || '').replace(/[^\u3400-\u9FFF\uF900-\uFAFF]/g, ''));
+    let total = 0, assumed = false, known = syls.length > 0;
+    syls.forEach(function (syl, i) {
+      let ch = hj[i] || '';
+      if (!ch || !strokeOfHanja(syl, ch)) {
+        const list = hanjaChoices(syl).filter(function (o) { return !o.x; });
+        ch = list.length ? list[0].h : '';
+        if (ch) assumed = true;
+      }
+      const st = strokeOfHanja(syl, ch);
+      if (!st) known = false;
+      total += st;
+    });
+    return { total: total, assumed: assumed, known: known };
+  }
+  function chainStats(chain) {
+    let saeng = 0, geuk = 0, same = 0;
+    for (let i = 0; i < chain.length - 1; i++) {
+      const a = chain[i], b = chain[i + 1];
+      if (!a || !b) continue;
+      if (a === b) same++;
+      else if (EL_NEXT[a] === b || EL_NEXT[b] === a) saeng++;
+      else geuk++;
+    }
+    return { saeng: saeng, geuk: geuk, same: same };
+  }
+  function flowWord(st) { return st.geuk ? '상극' : (st.saeng ? '상생' : '비화'); }
+
+  /* 개명 대상자(본인) — 온보딩 state 그대로 */
+  function adultSelf() {
+    const full = (state.name || '').trim();
+    const kr = full ? full.charAt(0) : DEFAULT_SURNAME;
+    const hjFull = Array.prototype.slice.call(String(state.hanjaName || '').replace(/[^\u3400-\u9FFF\uF900-\uFAFF]/g, ''));
+    let hj = hjFull[0] || '';
+    hj = (hj && surHanjaOf(kr, hj)) || SURNAME_HANJA[kr] || defaultSurHj(kr);
+    const given = full.indexOf(kr) === 0 ? full.slice(1) : full;
+    const hjGiven = hjFull.length ? (hjFull[0] === hj ? hjFull.slice(1).join('') : hjFull.join('')) : '';
+    return { full: full, kr: kr, hj: hj, given: given, hjGiven: hjGiven };
+  }
+
+  function adultCurrent() {
+    const me = adultSelf();
+    const chain = (function () {
+      const arr = [soundElOf(me.kr)];
+      Array.prototype.slice.call(me.given).forEach(function (ch) { const e = soundElOf(ch); if (e) arr.push(e); });
+      return arr;
+    })();
+    const st = chainStats(chain);
+    const hs = hanjaStrokes(me.given, me.hjGiven);
+    const total = strokeOfHanja(me.kr, me.hj) + hs.total;
+    const bo = needElement();
+    return {
+      self: me, chain: chain, saeng: st.saeng, geuk: st.geuk, same: st.same,
+      total: hs.known ? total : 0, suri: hs.known ? suriInfo(total) : null,
+      assumed: hs.assumed, hasBo: chain.indexOf(bo) >= 0, bo: bo
+    };
+  }
+
+  /* 후보 카드의 '현재 이름 대비' 비교 한 줄 */
+  function adultBasis(c, combo, cur) {
+    cur = cur || adultCurrent();
+    const bo = cur.bo || needElement();
+    const st = chainStats(c.chain || []);
+    const hs = hanjaStrokes(c.given, (combo && combo.hj) || c.hj || '');
+    const total = strokeOfHanja(cur.self.kr, cur.self.hj) + hs.total;
+    const cand = hs.known ? suriInfo(total) : null;
+    const parts = [];
+    parts.push(c.el === bo
+      ? bo + '(' + S.EL_HANJA[bo] + ') 기운을 채움'
+      : bo + '(' + S.EL_HANJA[bo] + ') 대신 ' + c.el + '(' + S.EL_HANJA[c.el] + ')으로 보강');
+    const curFlow = flowWord({ geuk: cur.geuk, saeng: cur.saeng }), newFlow = flowWord(st);
+    if (curFlow === newFlow) parts.push('발음오행 ' + newFlow + ' 유지');
+    else parts.push('발음오행 ' + curFlow + '→' + newFlow);
+    if (cur.suri && cand) {
+      if (cur.suri.grade === '흉' && cand.grade !== '흉') parts.push('81수리 ' + cur.suri.n + '획→' + cand.n + '획(' + cand.label + ') 개선');
+      else parts.push('81수리 ' + cur.suri.n + '획(' + cur.suri.label + ')→' + cand.n + '획(' + cand.label + ')');
+    } else if (cand) {
+      parts.push('81수리 ' + cand.n + '획(' + cand.label + ')');
+    }
+    return '현재 이름 대비 · ' + parts.join(' · ') + (hs.assumed ? ' · 대표 한자 기준' : '');
+  }
+
+  function renderAdultCompare(rows) {
+    const box = document.getElementById('adCurName');
+    const body = document.getElementById('adCmpBody');
+    if (!box || !body) return;
+    const cur = adultCurrent();
+    const bo = cur.bo, H = S.EL_HANJA[bo];
+    const full = cur.self.full || (state.name || '').trim() || '내 이름';
+    box.innerHTML = "현재 이름 '<b style=\"font-family:var(--serif);font-size:22px;letter-spacing:-.02em\">" + full + "</b>' · " +
+      '<span class="em">' + bo + '(' + H + ')' + (cur.hasBo ? ' 기운은 있음 · 수리·발음 비교' : ' 기운 보강 필요') + '</span>';
+    const bits = [];
+    bits.push('지금 이름의 발음오행은 ' + (cur.chain.length ? cur.chain.join('→') : '—') + '로 ' + flowWord(cur) + ' 흐름');
+    if (cur.suri) bits.push('81수리는 ' + cur.suri.n + '획(' + cur.suri.label + ')' + (cur.assumed ? ' · 한자를 고르지 않아 대표 한자 기준' : ''));
+    else bits.push('한자 이름이 없어 81수리는 후보끼리 비교');
+    let tail = '';
+    const top = rows && rows[0];
+    if (top) {
+      const combos = nameHanjaCombos(top.given, top.hj, top.hjMean);
+      const combo = combos[0] || { hj: top.hj };
+      const hs = hanjaStrokes(top.given, combo.hj);
+      const cand = hs.known ? suriInfo(strokeOfHanja(cur.self.kr, cur.self.hj) + hs.total) : null;
+      const topName = namingSurInfo().kr + top.given;
+      tail = '추천 1순위 <b>' + topName + '</b>' + (hasJong(topName) ? '은' : '는') + (cand ? ' 81수리 ' + cand.n + '획(' + cand.label + ')에 ' : ' ') +
+        (cur.hasBo ? '' : bo + '(' + H + ') 기운까지 채우는 이름입니다.');
+    }
+    body.innerHTML = '<p>' + bits.join(', ') + '입니다. ' + tail + '</p>';
+  }
+
+  function openPayModal() {
+    const w = document.getElementById('payWrap');
+    if (!w) return;
+    w.classList.add('open');
+    const sh = w.querySelector('.paysheet'); if (sh) sh.scrollTop = 0;
+  }
+  function closePayModal() { const w = document.getElementById('payWrap'); if (w) w.classList.remove('open'); }
+  function unlockPremium() {
+    namePremium = true;
+    closePayModal();
+    renderNames(CUR ? CUR.me : null);
+    pToast('체험용으로 프리미엄 리포트를 열었어요');
+  }
+  window.SUHOSHIN_OPEN_PAY = openPayModal;
+  window.SUHOSHIN_NAMING_IS_ADULT = function () { return namingMode === 'adult'; };
+
+  function syncAdultCard() {
+    const setv = function (id, v) { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = v; };
+    setv('adName', state.name || '');
+    setv('adHanja', state.hanjaName || '');
+    setv('adDate', state.birth.y + '-' + pad2(state.birth.m) + '-' + pad2(state.birth.d));
+    setv('adTime', pad2(state.birth.h) + ':' + pad2(state.birth.mi));
+    $$('#adCal button').forEach(function (b) { b.classList.toggle('on', (b.dataset.adcal === 'lunar') === !!state.birth.lunar); });
+    $$('#adGender button').forEach(function (b) { b.classList.toggle('on', b.dataset.adgender === state.gender); });
+  }
+
+  function pushAdultToOnboarding() {
+    const g = function (id) { const el = document.getElementById(id); return el ? el.value : ''; };
+    const nm = g('adName').trim();
+    if (!nm) { pToast('이름을 먼저 넣어 주세요'); syncAdultCard(); return; }
+    state.name = nm;
+    state.hanjaName = g('adHanja').replace(/[^\u3400-\u9FFF\uF900-\uFAFF]/g, '');
+    const d = g('adDate'), t = g('adTime');
+    if (d) { const a = d.split('-').map(Number); state.birth.y = a[0]; state.birth.m = a[1]; state.birth.d = a[2]; }
+    if (t) { const a = t.split(':').map(Number); state.birth.h = a[0]; state.birth.mi = a[1]; }
+    const uN = document.getElementById('userName'); if (uN) uN.value = state.name;
+    const uH = document.getElementById('userHanja'); if (uH) uH.value = state.hanjaName;
+    const bD = document.getElementById('birthDate'); if (bD && d) bD.value = d;
+    const bT = document.getElementById('birthTime'); if (bT && t) bT.value = t;
+    if (document.getElementById('dateFace') && d) { const a = d.split('-'); document.getElementById('dateFace').textContent = a[0] + '. ' + a[1] + '. ' + a[2] + '.'; }
+    if (document.getElementById('timeFace') && t) {
+      const a = t.split(':').map(Number); const half = a[0] < 12 ? '오전' : '오후';
+      let hh = a[0] % 12; if (!hh) hh = 12;
+      document.getElementById('timeFace').textContent = half + ' ' + hh + ':' + String(a[1]).padStart(2, '0');
+    }
+    $$('.seg button[data-gender]').forEach(function (b) { b.classList.toggle('on', b.dataset.gender === state.gender); });
+    $$('.seg button[data-cal]').forEach(function (b) { b.classList.toggle('on', b.dataset.cal === (state.birth.lunar ? 'lunar' : 'solar')); });
+    readOnboarding();
+    syncFamilyFromMe(); syncFamilyInputs();
+    render();
+    syncAdultCard();
+  }
+
+  function setNamingMode(mode) {
+    namingMode = (mode === 'adult') ? 'adult' : 'baby';
+    const sec = document.getElementById('screen-naming');
+    if (sec) sec.classList.toggle('adult', namingMode === 'adult');
+    $$('#nameModeSeg button').forEach(function (b) {
+      const on = b.dataset.nmode === namingMode;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    const tag = document.getElementById('nameModeTag');
+    if (tag) tag.textContent = namingMode === 'adult' ? '개명 리포트' : '부부 공동 작명방';
+    const sl = document.getElementById('surLabel');
+    if (sl) sl.textContent = namingMode === 'adult' ? '내 성씨' : '아기 성씨';
+    const gl = namingMode === 'adult'
+      ? { boy: '남성', girl: '여성', neutral: '중성' }
+      : { boy: '남아', girl: '여아', neutral: '중성' };
+    $$('#fGender .fchip').forEach(function (b) { const k = b.dataset.filter; if (gl[k]) b.textContent = gl[k]; });
+    const pt = document.getElementById('premTitle');
+    if (pt) pt.textContent = namingMode === 'adult' ? '개명 리포트 + 개명 신청 절차 1장' : '작명 리포트 + 조부모님 설득 1장';
+    syncAdultCard();
+    renderNames(CUR ? CUR.me : null);
+  }
+
+  (function bindNamingMode() {
+    const seg = document.getElementById('nameModeSeg');
+    if (seg) seg.addEventListener('click', function (e) {
+      const b = e.target.closest('button[data-nmode]');
+      if (!b || b.dataset.nmode === namingMode) return;
+      setNamingMode(b.dataset.nmode);
+      const sc = document.getElementById('screen-naming');
+      if (sc && sc.scrollTo) sc.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    const apply = function () { pushAdultToOnboarding(); };
+    ['adName', 'adHanja'].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', function () {
+        if (id === 'adName') {
+          state.name = el.value.trim();
+          const uN = document.getElementById('userName'); if (uN) uN.value = state.name;
+        } else {
+          state.hanjaName = el.value.replace(/[^\u3400-\u9FFF\uF900-\uFAFF]/g, '');
+          const uH = document.getElementById('userHanja'); if (uH) uH.value = state.hanjaName;
+        }
+        renderNames(CUR ? CUR.me : null);
+      });
+      el.addEventListener('change', apply);
+    });
+    ['adDate', 'adTime'].forEach(function (id) { const el = document.getElementById(id); if (el) el.addEventListener('change', apply); });
+    $$('#adCal button').forEach(function (b) {
+      b.addEventListener('click', function () { state.birth.lunar = b.dataset.adcal === 'lunar'; pushAdultToOnboarding(); });
+    });
+    $$('#adGender button').forEach(function (b) {
+      b.addEventListener('click', function () { state.gender = b.dataset.adgender === 'female' ? 'female' : 'male'; pushAdultToOnboarding(); });
+    });
+    const nl = document.getElementById('nameList');
+    if (nl) {
+      nl.addEventListener('click', function (e) { if (e.target.closest('.unlockall')) openPayModal(); });
+      nl.addEventListener('keydown', function (e) {
+        const card = e.target.closest && e.target.closest('.name-card.lockcard');
+        if (card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openPayModal(); }
+      });
+    }
+    const w = document.getElementById('payWrap');
+    if (w) {
+      $$('[data-payclose]', w).forEach(function (b) { b.addEventListener('click', closePayModal); });
+      const free = document.getElementById('payFree'); if (free) free.addEventListener('click', unlockPremium);
+      const buy = document.getElementById('payBuy');
+      if (buy) buy.addEventListener('click', function () { pToast('기획 시안이라 실제 결제는 진행하지 않습니다'); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && w.classList.contains('open')) closePayModal(); });
+    }
+  })();
+
   function renderNames(r) {
     const list = document.getElementById('nameList');
     if (!list) return;
@@ -5910,7 +6362,7 @@ window.FORTUNE_DEEP = (function () {
     const surInf = namingSurInfo();
     const surHj = surInf.hj || '';
     const et = document.getElementById('elemTag');
-    if (et) et.textContent = (familyMode ? '가족 ' : '현재 ') + bo + '(' + S.EL_HANJA[bo] + ')';
+    if (et) et.textContent = (namingMode === 'adult' ? '내 사주 ' : (familyMode ? '가족 ' : '현재 ')) + bo + '(' + S.EL_HANJA[bo] + ')';
     const kinEl = document.getElementById('kinLabel');
     if (kinEl) kinEl.textContent = '친인척 이름 제외 · ' + nameFilters.kinNames.length + '명';
     const dolEl = document.getElementById('dolrimLabel');
@@ -5919,34 +6371,66 @@ window.FORTUNE_DEEP = (function () {
     if (kinRow) kinRow.classList.toggle('show', nameFilters.kin);
     const dolRow = document.getElementById('dolrimRow');
     if (dolRow) dolRow.classList.toggle('show', nameFilters.dolrim);
+    const adult = namingMode === 'adult';
+    const curAd = adult ? adultCurrent() : null;
+    const adultLocked = adult && !namePremium;
     const prem = document.getElementById('premLine');
-    if (prem) prem.textContent = '사주 적합도 ' + (rows[0] ? rows[0].adj : 92) + '점 · ' + (familyMode ? '가족에게 필요한 ' : '부족한 ') + bo + '(' + S.EL_HANJA[bo] +
-      ') 보강 · 한자 뜻과 획수까지 한 장으로 정리한 편지 형식의 리포트입니다.';
-    list.innerHTML = rows.length ? rows.map(function (c) {
-      const combos = nameHanjaCombos(c.given, c.hj, c.hjMean);
-      const pickIdx = Math.max(0, Math.min(nameHanjaChoice[c.n] || 0, combos.length - 1));
-      const combo = combos[pickIdx] || { hj: c.hj || '', mean: c.hjMean || '' };
-      return '<div class="name-card" data-name="' + c.n + '">' +
-        '<div style="flex:1;min-width:0"><div class="nm">' + surInf.kr + c.given +
-        (c.boost ? ' <span style="font-size:11.5px;color:#6EE7B7;font-weight:700">+' + bo + '</span>' : '') + '</div>' +
-        '<div class="nm-hjpick"><span class="nm-hjfix">(' + surHj + '</span>' +
-        (combos.length > 1
-          ? '<select class="nm-hjsel" data-name="' + c.n + '" aria-label="' + c.given + ' 한자 조합 선택">' +
-            combos.map(function (o, i) {
-              return '<option value="' + i + '" label="' + o.hj + '"' + (i === pickIdx ? ' selected' : '') + '>' + o.hj + ' · ' + o.mean + '</option>';
-            }).join('') + '</select>'
-          : '<span class="nm-hjfix">' + (c.hj || '') + '</span>') +
-        '<span class="nm-hjfix">)</span></div>' +
-        '<div class="nm-hjmean">' + (combo.mean ? combo.mean + ' — ' : '') + c.mean + '</div>' +
-        '<div class="mean">발음오행 ' + (c.chain || []).join('→') + ' · 사주 적합 ' + c.adj + '</div>' +
-        '<div class="name-basis">' + familyBasis(c, famCtx) + '</div>' +
-        '<button type="button" class="np-open" data-name="' + c.n + '">상세 풀이 보기' +
-        '<svg width="10" height="10" viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>' +
-        '<div class="reacts">' +
-        '<button class="react like' + (nameReaction[c.n] === 'like' ? ' on' : '') + '" data-act="like" aria-label="좋아요"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.4-7-9.3A4 4 0 0112 7.6 4 4 0 0119 10.7c0 4.9-7 9.3-7 9.3z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></button>' +
-        '<button class="react nope' + (nameReaction[c.n] === 'nope' ? ' on' : '') + '" data-act="nope" aria-label="싫어요"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>' +
-        '</div></div>';
-    }).join('') : '<div class="card tight" style="text-align:center;color:#8DA0B8;font-size:14px">조건에 맞는 후보가 없습니다. 필터를 하나 풀어 보세요.</div>';
+    if (prem) prem.textContent = adult
+      ? '현재 이름 진단에 개명 후보 전체 · 81수리·자원오행 정밀 풀이, 맞춤 한자 10선, 개명 신청 절차까지 한 장으로 정리합니다.'
+      : '사주 적합도 ' + (rows[0] ? rows[0].adj : 92) + '점 · ' + (familyMode ? '가족에게 필요한 ' : '부족한 ') + bo + '(' + S.EL_HANJA[bo] +
+        ') 보강 · 한자 뜻과 획수까지 한 장으로 정리한 편지 형식의 리포트입니다.';
+    if (adult) renderAdultCompare(rows);
+
+    let listHtml = '';
+    if (!rows.length) {
+      listHtml = '<div class="card tight" style="text-align:center;color:#8DA0B8;font-size:14.5px">조건에 맞는 후보가 없습니다. 필터를 하나 풀어 보세요.</div>';
+    } else {
+      if (adult) {
+        listHtml += '<div class="listhead"><span class="t">' + (namePremium ? '추천 이름 전체' : '추천 이름') + '</span><span class="s"' +
+          (namePremium ? ' style="color:#6EE7B7"' : '') + '>' +
+          (namePremium ? '체험용 잠금 해제됨' : '1번은 무료 미리보기') + '</span></div>';
+      }
+      listHtml += rows.map(function (c, i) {
+        const combos = nameHanjaCombos(c.given, c.hj, c.hjMean);
+        const pickIdx = Math.max(0, Math.min(nameHanjaChoice[c.n] || 0, combos.length - 1));
+        const combo = combos[pickIdx] || { hj: c.hj || '', mean: c.hjMean || '' };
+        const basis = adult ? adultBasis(c, combo, curAd) : familyBasis(c, famCtx);
+        if (adultLocked && i > 0) {
+          return '<div class="name-card lockcard" data-name="' + c.n + '">' +
+            '<div style="flex:1;min-width:0"><div class="nm">' + surInf.kr + c.given +
+            ' <svg width="12" height="12" viewBox="0 0 24 24" fill="none" style="vertical-align:2px"><rect x="5" y="10" width="14" height="10" rx="2.5" stroke="#FCD34D" stroke-width="1.9"/><path d="M8.5 10V7.5a3.5 3.5 0 017 0V10" stroke="#FCD34D" stroke-width="1.9"/></svg></div>' +
+            '<div class="nm-hjmean blur">' + (combo.mean ? combo.mean + ' — ' : '') + c.mean + '</div>' +
+            '<div class="mean blur">81수리 · 자원오행 · 발음오행 정밀 풀이 · 맞춤 한자 10선</div>' +
+            '<div class="locktag">🔒 프리미엄 작명 리포트 · 3,900원 <i>(기획 시안)</i></div></div>' +
+            '<div class="reacts"><span class="np-lock" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="10" rx="2.5" stroke="currentColor" stroke-width="1.9"/><path d="M8.5 10V7.5a3.5 3.5 0 017 0V10" stroke="currentColor" stroke-width="1.9"/></svg></span></div></div>';
+        }
+        return '<div class="name-card" data-name="' + c.n + '">' +
+          '<div style="flex:1;min-width:0"><div class="nm">' + surInf.kr + c.given +
+          (c.boost ? ' <span style="font-size:12.5px;color:#6EE7B7;font-weight:700">+' + bo + '</span>' : '') +
+          (adultLocked && i === 0 ? '<span class="freebadge">무료 미리보기</span>' : '') + '</div>' +
+          '<div class="nm-hjpick"><span class="nm-hjfix">(' + surHj + '</span>' +
+          (combos.length > 1
+            ? '<select class="nm-hjsel" data-name="' + c.n + '" aria-label="' + c.given + ' 한자 조합 선택">' +
+              combos.map(function (o, i) {
+                return '<option value="' + i + '" label="' + o.hj + '"' + (i === pickIdx ? ' selected' : '') + '>' + o.hj + ' · ' + o.mean + '</option>';
+              }).join('') + '</select>'
+            : '<span class="nm-hjfix">' + (c.hj || '') + '</span>') +
+          '<span class="nm-hjfix">)</span></div>' +
+          '<div class="nm-hjmean">' + (combo.mean ? combo.mean + ' — ' : '') + c.mean + '</div>' +
+          '<div class="mean">발음오행 ' + (c.chain || []).join('→') + ' · 사주 적합 ' + c.adj + '</div>' +
+          '<div class="name-basis">' + basis + '</div>' +
+          '<button type="button" class="np-open" data-name="' + c.n + '">상세 풀이 보기' +
+          '<svg width="10" height="10" viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>' +
+          '<div class="reacts">' +
+          '<button class="react like' + (nameReaction[c.n] === 'like' ? ' on' : '') + '" data-act="like" aria-label="좋아요"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.4-7-9.3A4 4 0 0112 7.6 4 4 0 0119 10.7c0 4.9-7 9.3-7 9.3z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></button>' +
+          '<button class="react nope' + (nameReaction[c.n] === 'nope' ? ' on' : '') + '" data-act="nope" aria-label="싫어요"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>' +
+          '</div></div>';
+      }).join('');
+      if (adultLocked && rows.length > 1) {
+        listHtml += '<button type="button" class="unlockall" id="unlockAll">🔒 심화 작명·개명 리포트 전체 열기<i>3,900원 · 기획 시안</i></button>';
+      }
+    }
+    list.innerHTML = listHtml;
 
     const cnt = document.getElementById('candCount');
     if (cnt) cnt.textContent = '후보 ' + rows.length + '명';
@@ -6044,6 +6528,7 @@ window.FORTUNE_DEEP = (function () {
   /* ---------- 작명 후보 카드: 상세 이름 풀이 ---------- */
   function reportForCard(card) {
     if (!card) return;
+    if (card.classList && card.classList.contains('lockcard')) { if (window.SUHOSHIN_OPEN_PAY) window.SUHOSHIN_OPEN_PAY(); return; }
     const nm = card.dataset.name;
     const entry = candidateList(CUR ? CUR.me : null).filter(function (x) { return x.n === nm; })[0];
     if (!entry) return;
@@ -6194,6 +6679,16 @@ window.FORTUNE_DEEP = (function () {
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
+
+  /* 스크린샷·검증용 딥링크 (?nmode=adult&pay=1 / &unlock=1) */
+  (function namingDeepLink() {
+    try {
+      const q = new URLSearchParams(location.search);
+      if (q.get('nmode') === 'adult') setTimeout(function () { setNamingMode('adult'); }, 60);
+      if (q.get('unlock') === '1') setTimeout(function () { setNamingMode('adult'); unlockPremium(); }, 120);
+      if (q.get('pay') === '1') setTimeout(openPayModal, 280);
+    } catch (e) {}
+  })();
 })();
 
 </script>
