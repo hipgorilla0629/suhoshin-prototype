@@ -281,6 +281,14 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
 .seg button.on{background:rgba(245,158,11,.16);color:var(--gold2)}
 /* ============ home ============ */
 .app-head{display:flex;align-items:center;justify-content:space-between;padding:10px 0 2px}
+.saju-info{display:inline-flex;align-items:center;gap:7px;min-width:0;max-width:100%;padding:5px 6px 5px 9px;
+  border-radius:999px;border:1px solid rgba(255,255,255,.10);background:rgba(20,29,46,.86);font-family:inherit;cursor:pointer}
+.saju-info .si-k{font-size:11.5px;color:#7E90A6;font-weight:700;white-space:nowrap}
+.saju-info .si-sep{width:1px;height:11px;background:rgba(255,255,255,.16);flex:0 0 1px}
+.saju-info .si-name{font-size:12.5px;color:#DCE6F5;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:96px}
+.saju-info .si-edit{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;background:rgba(245,158,11,.16);
+  border:1px solid rgba(245,158,11,.35);color:#FCD34D;font-size:11.5px;font-weight:800;white-space:nowrap}
+.saju-info:active{transform:scale(.98)}
 .chip-btn{display:inline-flex;align-items:center;gap:5px;font-family:inherit;font-size:13.5px;font-weight:700;color:#C9D6E8;
   background:#141D2E;border:1px solid var(--line);border-radius:999px;padding:6px 10px;cursor:pointer}
 .chip-btn:active{transform:scale(.97)}
@@ -1218,9 +1226,11 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.1 7.4L22 12l-7.9 2.6L12 22l-2.1-7.4L2 12l7.9-2.6L12 2z" fill="#F59E0B"/></svg>
               수호신
             </div>
-            <button class="chip-btn" id="storyBtn">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M4 5.5A2.5 2.5 0 016.5 3H19v15H6.5A2.5 2.5 0 004 20.5V5.5z" stroke="#C9D6E8" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 7h7M8 11h5" stroke="#C9D6E8" stroke-width="1.7" stroke-linecap="round"/></svg>
-              스토리 다시 보기
+            <button class="saju-info" id="sajuInfoBtn" type="button" aria-label="사주 정보 바꾸기">
+              <span class="si-k">사주정보</span>
+              <span class="si-sep"></span>
+              <span class="si-name" id="homeUserInfo">서제이</span>
+              <span class="si-edit">변경</span>
             </button>
           </div>
 
@@ -1793,7 +1803,10 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
     const sc = $('#screen-'+id); if(sc) sc.scrollTop = 0;
   }
   $$('.tab').forEach(t=>t.addEventListener('click',()=>show(t.dataset.tab)));
-  $('#storyBtn').addEventListener('click',()=>show('onboard'));
+  (function bindSajuInfo(){
+    const b = document.getElementById('sajuInfoBtn');
+    if (b) b.addEventListener('click', ()=>show('onboard'));
+  })();
 
   /* 홈 '나의 수호신' 카드 → 수호신 탭 */
   (function bindHomeGuardCard(){
@@ -4383,6 +4396,7 @@ window.FORTUNE_DEEP = (function () {
       greet.style.fontSize = nm.length > 6 ? '22px' : '';
     }
     setT('meName', dispName() + ' (나)');
+    setT('homeUserInfo', myName() || '서제이');
     setT('meAvatar', nm ? (nm.length >= 2 ? nm.charAt(1) : nm.charAt(0)) : '나');
     const bsInf = namingSurInfo();
     setT('surNameText', bsInf.kr + (bsInf.hj ? '(' + bsInf.hj + ')' : ''));
