@@ -1937,9 +1937,26 @@ p.footnote{font-size:18px;line-height:1.74}
             <div class="fam-row2" style="grid-template-columns:1fr">
               <label class="fam-field"><span>현재 이름 (한글)</span><input id="adName" type="text" placeholder="서제이" maxlength="12" autocomplete="off" spellcheck="false"></label>
             </div>
-            <div class="fam-row2" style="grid-template-columns:1fr">
-              <label class="fam-field"><span>한문 이름 (선택)</span><input id="adHanja" type="text" placeholder="예: 徐濟伊" maxlength="4" autocomplete="off" spellcheck="false"></label>
+            <div class="hj-pick" id="adHjPick" style="margin-top:10px">
+              <div class="hj-pick-head">
+                <span class="hj-pick-l">한문 이름 <span class="hj-opt">선택</span></span>
+                <span class="hj-out" id="adHjOut">한자 미선택</span>
+              </div>
+              <div class="hj-row" id="adHjRow" role="group" aria-label="개명 대상자 글자별 한자 선택"></div>
+              <div class="hj-custom-row" id="adHjCustomRow" hidden>
+                <span class="hj-custom-l" id="adHjCustomSyl">한자</span>
+                <input id="adHjCustom" type="text" maxlength="1" placeholder="한자 1글자" aria-label="한자 직접 입력" autocomplete="off" spellcheck="false">
+                <span class="hj-custom-h">1글자</span>
+              </div>
+              <p class="hj-hint" id="adHjMeaning">한글 이름을 넣으면 글자마다 한자를 고를 수 있어요.</p>
             </div>
+            <div style="display:flex;justify-content:flex-end;margin:8px 0 2px">
+              <button type="button" class="hj-none" id="adHanjaNone" aria-pressed="false">
+                <span class="tk"><svg width="8" height="8" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#04231A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                한문 이름 없음
+              </button>
+            </div>
+            <input id="adHanja" type="hidden" value="" aria-label="개명 대상자 한문 이름">
             <div class="fam-row2">
               <label class="fam-field"><span>생년월일</span>
                 <div class="face"><span id="adDateFace">1980. 06. 29.</span>
@@ -5125,6 +5142,9 @@ window.FORTUNE_DEEP = (function () {
     const btn = document.getElementById('userHanjaNone');
     if (btn) { btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
     if (hjPickMe) hjPickMe.setDisabled(on);
+    if (adPick) { adPick.setDisabled(on); if (!on) adPick.refresh(); }
+    const adNone = document.getElementById('adHanjaNone');
+    if (adNone) { adNone.classList.toggle('on', on); adNone.setAttribute('aria-pressed', on ? 'true' : 'false'); }
     const hEl = document.getElementById('userHanja');
     if (hEl && on) hEl.value = '';
   }
@@ -5198,6 +5218,7 @@ window.FORTUNE_DEEP = (function () {
           if (b) { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); }
           hjPickMe.setDisabled(false);
         }
+        syncAdultHanjaMirror(v);
         syncFamilyFromMe(); syncFamilyInputs();
         renderNames(CUR ? CUR.me : null);
       }
@@ -5252,6 +5273,7 @@ window.FORTUNE_DEEP = (function () {
       nameEl.addEventListener('input', function () {
         state.name = nameEl.value.trim();
         if (hjPickMe) { hjPickMe.syncKr(); state.hanjaName = hjPickMe.getValue(); }
+        if (adPick) { adPick.setKr(nameEl.value); adPick.setValue(state.hanjaName || ''); }
         syncFamilyFromMe(); syncFamilyInputs();
         applyName(CUR ? CUR.me : null);
         renderNames(CUR ? CUR.me : null);
@@ -6293,6 +6315,13 @@ window.FORTUNE_DEEP = (function () {
     for (let i = 0; i < list.length; i++) if (list[i].h === ch) return Number(list[i].s) || 0;
     return 0;
   }
+  /* 선택한 한자의 자원오행 (없으면 '') */
+  function hjElOf(syl, ch) {
+    if (!ch) return '';
+    const list = hanjaChoices(syl);
+    for (let i = 0; i < list.length; i++) if (list[i].h === ch) return list[i].e || '';
+    return '';
+  }
   /* 주어진 한자(없으면 그 음절의 대표 한자)로 획수 합계 */
   function hanjaStrokes(given, hjStr) {
     const syls = Array.prototype.slice.call(given || '');
@@ -6385,11 +6414,15 @@ window.FORTUNE_DEEP = (function () {
     const cur = adultCurrent();
     const bo = cur.bo, H = S.EL_HANJA[bo];
     const full = cur.self.full || (state.name || '').trim() || '내 이름';
-    box.innerHTML = "현재 이름 '<b style=\"font-family:var(--serif);font-size:22px;letter-spacing:-.02em\">" + full + "</b>' · " +
+    const hjFull = ((cur.self.hj || '') + (cur.self.hjGiven || '')).trim();
+    const hjPicked = hjFull.length > cur.self.kr.length;
+    box.innerHTML = "현재 이름 '<b style=\"font-family:var(--serif);font-size:22px;letter-spacing:-.02em\">" + full + "</b>'" +
+      (hjPicked ? ' <span style="font-family:var(--serif);font-size:19px;color:#F3E2BE;letter-spacing:.05em">' + hjFull + '</span>' : '') + ' · ' +
       '<span class="em">' + bo + '(' + H + ')' + (cur.hasBo ? ' 기운은 있음 · 수리·발음 비교' : ' 기운 보강 필요') + '</span>';
     const bits = [];
     bits.push('지금 이름의 발음오행은 ' + (cur.chain.length ? cur.chain.join('→') : '—') + '로 ' + flowWord(cur) + ' 흐름');
-    if (cur.suri) bits.push('81수리는 ' + cur.suri.n + '획(' + cur.suri.label + ')' + (cur.assumed ? ' · 한자를 고르지 않아 대표 한자 기준' : ''));
+    if (cur.resEls && cur.resEls.length) bits.push('한자 자원오행은 ' + cur.resEls.join('→') + (cur.resAssumed ? '(일부 대표 한자)' : ''));
+    if (cur.suri) bits.push('81수리는 ' + cur.suri.n + '획(' + cur.suri.label + ')' + (cur.assumed ? ' · 한자를 고르면 실제 획수로 다시 계산' : ' · 고른 한자 실제 획수'));
     else bits.push('한자 이름이 없어 81수리는 후보끼리 비교');
     let tail = '';
     const top = rows && rows[0];
@@ -6421,10 +6454,52 @@ window.FORTUNE_DEEP = (function () {
   window.SUHOSHIN_OPEN_PAY = openPayModal;
   window.SUHOSHIN_NAMING_IS_ADULT = function () { return namingMode === 'adult'; };
 
+  /* ---------- 개명 대상자(본인) 한문 이름 — 글자별 한자 셀렉트 (온보딩과 양방향 동기화) ---------- */
+  var adPick = null;
+
+  /* 개명 카드 ↔ 온보딩/전체 상태 미러링 */
+  function syncAdultHanjaMirror(v) {
+    const val = v || '';
+    if (adPick && adPick.getValue() !== val) adPick.setValue(val);
+    const hEl = document.getElementById('adHanja'); if (hEl) hEl.value = val;
+    const uH = document.getElementById('userHanja'); if (uH) uH.value = val;
+    const b = document.getElementById('adHanjaNone');
+    if (b) { b.classList.toggle('on', !!state.noHanja); b.setAttribute('aria-pressed', state.noHanja ? 'true' : 'false'); }
+  }
+
+  /* 개명 카드에서 한자를 고르면 진단·추천이 즉시 다시 계산된다 */
+  function applyAdultHanja(v) {
+    state.hanjaName = String(v || '').replace(/[^\u3400-\u9FFF\uF900-\uFAFF]/g, '');
+    if (state.hanjaName) state.noHanja = false;
+    syncAdultHanjaMirror(state.hanjaName);
+    if (hjPickMe) {
+      hjPickMe.setDisabled(!!state.noHanja);
+      if (hjPickMe.getValue() !== state.hanjaName) hjPickMe.setValue(state.hanjaName);
+    }
+    const ob = document.getElementById('userHanjaNone');
+    if (ob) { ob.classList.toggle('on', !!state.noHanja); ob.setAttribute('aria-pressed', state.noHanja ? 'true' : 'false'); }
+    syncFamilyFromMe(); syncFamilyInputs();
+    renderNames(CUR ? CUR.me : null);
+  }
+
+  function setAdultNoHanja(on) {
+    state.noHanja = !!on;
+    if (state.noHanja) state.hanjaName = '';
+    if (adPick) { adPick.setDisabled(!!state.noHanja); if (!state.noHanja) adPick.refresh(); }
+    applyAdultHanja(state.hanjaName);
+  }
+
   function syncAdultCard() {
     const setv = function (id, v) { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = v; };
     setv('adName', state.name || '');
     setv('adHanja', state.hanjaName || '');
+    if (adPick) {
+      adPick.setKr(state.name || '');
+      adPick.setValue(state.hanjaName || '');
+      adPick.setDisabled(!!state.noHanja);
+    }
+    const adNone = document.getElementById('adHanjaNone');
+    if (adNone) { adNone.classList.toggle('on', !!state.noHanja); adNone.setAttribute('aria-pressed', state.noHanja ? 'true' : 'false'); }
     setv('adDate', state.birth.y + '-' + pad2(state.birth.m) + '-' + pad2(state.birth.d));
     setv('adTime', pad2(state.birth.h) + ':' + pad2(state.birth.mi));
     const df = document.getElementById('adDateFace');
@@ -6498,6 +6573,20 @@ window.FORTUNE_DEEP = (function () {
       const sc = document.getElementById('screen-naming');
       if (sc && sc.scrollTo) sc.scrollTo({ top: 0, behavior: 'smooth' });
     });
+    adPick = createHanjaPicker({
+      row: 'adHjRow', out: 'adHjOut', hint: 'adHjMeaning',
+      customRow: 'adHjCustomRow', customInput: 'adHjCustom', customSyl: 'adHjCustomSyl',
+      block: 'adHjPick', hidden: 'adHanja',
+      kr: function () { const el = document.getElementById('adName'); return el ? el.value : (state.name || ''); },
+      hintOff: '한문 이름을 쓰지 않기로 했어요. 다시 쓰려면 아래 ‘한문 이름 없음’을 풀어 주세요.',
+      onChange: function (v) { applyAdultHanja(v); }
+    });
+    adPick.setKr(state.name || '');
+    adPick.setValue(state.hanjaName || '');
+    adPick.setDisabled(!!state.noHanja);
+    const adNoneBtn = document.getElementById('adHanjaNone');
+    if (adNoneBtn) adNoneBtn.addEventListener('click', function () { setAdultNoHanja(!state.noHanja); });
+
     const apply = function () { pushAdultToOnboarding(); };
     ['adName', 'adHanja'].forEach(function (id) {
       const el = document.getElementById(id);
@@ -6506,6 +6595,7 @@ window.FORTUNE_DEEP = (function () {
         if (id === 'adName') {
           state.name = el.value.trim();
           const uN = document.getElementById('userName'); if (uN) uN.value = state.name;
+          if (adPick) { adPick.setKr(state.name); adPick.setValue(state.hanjaName || ''); }
         } else {
           state.hanjaName = el.value.replace(/[^\u3400-\u9FFF\uF900-\uFAFF]/g, '');
           const uH = document.getElementById('userHanja'); if (uH) uH.value = state.hanjaName;
