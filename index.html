@@ -4186,7 +4186,14 @@ window.FORTUNE_DEEP = (function () {
         ((res.brInfo.yuk + res.brInfo.sam + res.brInfo.bang) > (res.brInfo.chung + res.brInfo.hyeong)
           ? '붙는 힘이 부딪히는 힘보다 커서, 다투고도 금방 돌아오는 편입니다.'
           : '부딪히는 힘이 조금 더 커서, 한 번 어긋나면 회복에 시간이 걸립니다.');
-      const s3 = '오행으로 보면 내 사주에 ' + a.bochan + '(' + S.EL_HANJA[a.bochan] + ')이 ' + a.counts[a.bochan] + '개 있는데, 상대가 ' + res.fillByMe + '개를 더해 줍니다. 반대로 상대의 ' + b.bochan + '(' + S.EL_HANJA[b.bochan] + ') ' + b.counts[b.bochan] + '개에는 내 ' + res.fillByYou + '개가 보태집니다. ' +
+      const myCnt = a.counts[a.bochan], yoCnt = b.counts[b.bochan];
+      const myPhrase = myCnt === 0
+        ? '내 사주에는 ' + a.bochan + '(' + S.EL_HANJA[a.bochan] + ')이 아예 없는데 상대가 ' + res.fillByMe + '개를 채워 줍니다'
+        : '내 사주에 ' + a.bochan + '(' + S.EL_HANJA[a.bochan] + ')이 ' + myCnt + '개 있는데 상대가 ' + res.fillByMe + '개를 더해 ' + (myCnt + res.fillByMe) + '개가 됩니다';
+      const yoPhrase = res.fillByYou === 0
+        ? '상대의 ' + b.bochan + '(' + S.EL_HANJA[b.bochan] + ') ' + yoCnt + '개에는 내 기운이 거의 보태지지 않습니다'
+        : '반대로 상대의 ' + b.bochan + '(' + S.EL_HANJA[b.bochan] + ') ' + yoCnt + '개에는 내 ' + res.fillByYou + '개가 보태집니다';
+      const s3 = '오행으로 보면 ' + myPhrase + '. ' + yoPhrase + '. ' +
         (res.fillByMe > 0 ? '내 빈자리를 상대가 직접 데워 주는 구조입니다.' : '내 빈자리는 내가 채워야 하고, 상대는 다른 방식으로 곁을 지킵니다.');
       const s4 = (res.cheonA + res.cheonB) > 0
         ? '여기에 천을귀인이 ' + (res.cheonA + res.cheonB) + '번 맞물려, 큰일 앞에서 서로가 이상하게 힘이 되는 순간이 있습니다. 그래서 이 관계는 좋을 때보다 어려울 때 진가가 드러납니다.'
@@ -4196,7 +4203,7 @@ window.FORTUNE_DEEP = (function () {
         '<div class="sum-tags">' +
         '<span class="tag em">' + REL_LABEL[rel] + ' 궁합</span>' +
         '<span class="tag">일간 ' + res.dayRel + '</span>' +
-        '<span class="tag">' + a.bochan + ' ' + res.fillByMe + ' · ' + b.bochan + ' ' + res.fillByYou + ' 보완</span>' +
+        '<span class="tag">내 빈자리 +' + res.fillByMe + ' · 상대 빈자리 +' + res.fillByYou + '</span>' +
         '<span class="tag">' + weakest + ' 기운 가장 얇음</span>' +
         '</div>';
     }
