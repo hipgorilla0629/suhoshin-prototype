@@ -4210,7 +4210,7 @@ window.FORTUNE_DEEP = (function () {
       { ok: fillByMe > 0, b: (a.counts[a.bochan] === 0 ? '내 부족한 ' : '내 사주에서 가장 얇은 ') + a.bochan + '(' + S.EL_HANJA[a.bochan] + ') ' + a.counts[a.bochan] + '개',
         d: fillByMe > 0 ? '상대가 ' + fillByMe + '개를 채워 줍니다 (상대 보완 수호신 ' + b.bochan + ')'
           : '상대도 이 자리가 비어 있어, 함께 채워야 합니다' },
-      { ok: cheonA + cheonB > 0, b: '상대는 ' + b.name.animal + '(' + S.BRANCHES[b.pillars.year.branch] + ')띠',
+      { ok: cheonA + cheonB > 0, b: '상대는 ' + S.ZODIAC[b.pillars.year.branch] + '(' + S.BRANCHES[b.pillars.year.branch] + ')띠',
         d: cheonA + cheonB > 0 ? (cheonA > 0 ? '내 천을귀인 자리와 겹칩니다 — 위기의 순간에 힘이 됩니다' : '내 띠가 상대의 천을귀인이라, 내가 상대를 살립니다')
           : '천을귀인은 아니지만, 오행으로 서로를 받칩니다' },
       { ok: yuk + sam + bang + banhap - chung - hyeong >= 0, b: '지지 관계 합 ' + (yuk + sam + bang + banhap) + ' · 충 ' + chung + ' · 형 ' + hyeong,
