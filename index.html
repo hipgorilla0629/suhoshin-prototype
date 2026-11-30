@@ -1695,7 +1695,9 @@ body.onboarding .tabbar,body.onboarding .adslot{display:none}
     const rt=$('#readTalk'); if(rt) rt.textContent = d.talk;
     const ring=$('#chemRing'); if(ring) ring.style.strokeDashoffset = (C*(1-d.pct/100)).toFixed(1);
   }
-  $$('.chip[data-rel]').forEach(c=>c.addEventListener('click',()=>setRel(c.dataset.rel)));
+  /* 관계 칩은 아래 궁합 섹션의 단일 리스너(state.rel 갱신 → renderCouple)가 처리합니다.
+     레거시 setRel()은 REL 객체에 없는 관계(lover·family·friend·acquaintance)에서
+     early return 해 .on 클래스까지 막았기 때문에 리스너를 제거했습니다. */
 
   /* ---------- naming ---------- */
   let learn = 48;
@@ -3726,6 +3728,10 @@ window.FORTUNE_DEEP = (function () {
   }
 
   function renderCouple(a, b) {
+    /* 관계 유형 칩 7개를 현재 state.rel 과 항상 맞춘다 */
+    $$('.chip[data-rel]').forEach(function (btn) {
+      btn.classList.toggle('on', btn.dataset.rel === state.rel);
+    });
     const res = compatibility(a, b);
     setT('pAvatar', S.BRANCHES[b.pillars.year.branch]);
     const pnm = (state.partner.name || '').trim();
